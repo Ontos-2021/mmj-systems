@@ -17,12 +17,12 @@
     return errores;
   }
 
-  // Aviso (no bloquea): Abu es solo en Chile porque la 1.ª clase es presencial.
+  // Aviso (no bloquea): Abu es solo en Santiago porque la 1.ª clase es presencial; avisa si el país no es Chile.
   function avisoPais(d) {
     if (limpiar(d.curso) !== ABU) return '';
     var p = limpiar(d.pais).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z ]/g, ' ');
-    if (!p || /\bchile\b/.test(p) || /^ *cl *$/.test(p)) return '';
-    return 'Ojo: Abu aprende IA por ahora es solo en Chile (la primera clase es presencial). Si inscribes a alguien que vive en Chile, igual te contactamos para coordinar.';
+    if (!p || /\b(chile|chilena|chileno|santiago)\b/.test(p) || /^ *(cl|rm) *$/.test(p)) return '';
+    return 'Ojo: Abu aprende IA por ahora es solo en Santiago (la primera clase es presencial). Si inscribes a alguien que vive en Santiago, igual te contactamos para coordinar.';
   }
 
   function construirMensaje(d) {
@@ -224,11 +224,12 @@
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     Array.prototype.forEach.call(aparecen, function (el) { io.observe(el); });
-    if (seccionForm) {
-      new IntersectionObserver(function (es) { formVisible = es[0].isIntersecting; alScroll(); }, { threshold: 0.05 })
-        .observe(seccionForm);
-    }
   } else {
     Array.prototype.forEach.call(aparecen, function (el) { el.classList.add('visto'); });
+  }
+  // La barra fija se oculta con el formulario a la vista, también con movimiento reducido.
+  if ('IntersectionObserver' in window && seccionForm) {
+    new IntersectionObserver(function (es) { formVisible = es[0].isIntersecting; alScroll(); }, { threshold: 0.05 })
+      .observe(seccionForm);
   }
 })();

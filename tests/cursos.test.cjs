@@ -41,8 +41,8 @@ test('Abu no bloquea por país (un nieto de afuera puede inscribir a su abuelo) 
 });
 test('avisoPais: avisa sin bloquear si Abu viene de fuera de Chile; acepta variantes de Chile', () => {
   const abu = { ...ok, curso: 'Abu aprende IA', modalidad: 'mixta' };
-  for (const p of ['Chile', 'Chile.', 'Santiago, Chile', ' CHILE ', 'CL', '']) assert.strictEqual(c.avisoPais({ ...abu, pais: p }), '', p);
-  assert.match(c.avisoPais({ ...abu, pais: 'España' }), /solo en Chile/);
+  for (const p of ['Chile', 'Chile.', 'Santiago, Chile', ' CHILE ', 'CL', '', 'Santiago', 'RM', 'chilena']) assert.strictEqual(c.avisoPais({ ...abu, pais: p }), '', p);
+  assert.match(c.avisoPais({ ...abu, pais: 'España' }), /solo en Santiago/);
   assert.deepStrictEqual(c.validar({ ...abu, pais: 'España' }), []);
   assert.strictEqual(c.avisoPais({ ...ok, pais: 'España' }), '');
 });

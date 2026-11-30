@@ -54,6 +54,7 @@
     .flecha::after{content:"→";transition:transform .2s}
     .btn:hover .flecha::after,.btn.flecha:hover::after{transform:translateX(3px)}
     a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--mineral);outline-offset:3px}
+    #abu :focus-visible,.hero :focus-visible,.cierre :focus-visible,footer :focus-visible,header.top:not(.solido) :focus-visible{outline-color:var(--clay-light)}
 
     /* Encabezado */
     header.top{position:fixed;inset:0 0 auto;z-index:20;height:var(--header);transition:background .3s,box-shadow .3s,color .3s;color:var(--white)}
