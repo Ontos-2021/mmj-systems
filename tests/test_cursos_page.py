@@ -42,6 +42,8 @@ class PaginaCursos(unittest.TestCase):
         self.assertFalse(find("input", name="modalidad", value="presencial"))
         self.assertNotIn("presencial $", HTML)
         self.assertNotIn("79.990", HTML)  # ex precio presencial ($59.990 sigue como online)
+        self.assertNotIn("en tu oficina", HTML)
+        self.assertNotIn("cursos-presencial.webp", HTML)
 
     def test_abu_modalidad_mixta_y_temario(self):
         self.assertTrue(find("input", name="modalidad", value="mixta"))
