@@ -18,6 +18,15 @@ test('mailto va a clientes@ con asunto y cuerpo codificados', () => {
   assert.match(texto, /País: México/);
   assert.match(texto, /Curso: IA para el día a día/);
 });
+test('modalidad mixta es válida y se describe en el mensaje', () => {
+  assert.deepStrictEqual(c.validar({ ...ok, modalidad: 'mixta' }), []);
+  assert.match(c.construirMensaje({ ...ok, modalidad: 'mixta' }).cuerpo, /Modalidad: Mixta/);
+});
+test('Abu aprende IA fuerza modalidad mixta y otro curso la devuelve a online', () => {
+  assert.strictEqual(c.modalidadPara('Abu aprende IA', 'online'), 'mixta');
+  assert.strictEqual(c.modalidadPara('IA para el trabajo', 'mixta'), 'online');
+  assert.strictEqual(c.modalidadPara('IA para el trabajo', 'presencial'), 'presencial');
+});
 test('presencial indica Santiago', () =>
   assert.match(c.construirMensaje({ ...ok, modalidad: 'presencial' }).cuerpo, /Presencial \(Santiago\)/));
 test('WhatsApp va al número de MMJ con el mensaje codificado', () => {

@@ -34,7 +34,22 @@ class PaginaCursos(unittest.TestCase):
         self.assertTrue(find("section", id="abu"))
         self.assertTrue(find("article", **{"data-curso": "Abu aprende IA"}))
         self.assertTrue(find("option", value="Abu aprende IA"))
-        self.assertNotIn("boleta", HTML.lower())
+        for palabra in ("boleta", "factura", "sii"):
+            self.assertNotRegex(HTML.lower(), r"\b" + palabra + r"\b")
+
+    def test_abu_modalidad_mixta_y_temario(self):
+        self.assertTrue(find("input", name="modalidad", value="mixta"))
+        self.assertTrue(find("article", id="curso-abu"))
+        self.assertTrue(find("a", href="#curso-abu", **{"data-abrir": "curso-abu"}))
+
+    def test_sin_afirmaciones_absolutas(self):
+        for frase in ("no se rompe nada", "no cambia tu cuenta", "si yo aprendí"):
+            self.assertNotIn(frase, HTML.lower())
+
+    def test_cada_boton_elegir_tiene_opcion(self):
+        botones = {a["data-elegir"] for t, a in P.tags if "data-elegir" in a}
+        opciones = {a.get("value") for t, a in P.tags if t == "option" and a.get("value")}
+        self.assertTrue(botones <= opciones, botones - opciones)
 
     def test_formulario_completo(self):
         self.assertTrue(find("form", id="preinscripcion"))

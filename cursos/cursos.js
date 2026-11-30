@@ -10,7 +10,7 @@
     if (limpiar(d.nombre).length < 2) errores.push('nombre');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(limpiar(d.correo))) errores.push('correo');
     if (!limpiar(d.curso)) errores.push('curso');
-    if (d.modalidad !== 'online' && d.modalidad !== 'presencial') errores.push('modalidad');
+    if (['online', 'presencial', 'mixta'].indexOf(d.modalidad) < 0) errores.push('modalidad');
     return errores;
   }
 
@@ -23,7 +23,7 @@
         'Correo: ' + limpiar(d.correo),
         'País: ' + (limpiar(d.pais) || 'No indicado'),
         'Curso: ' + limpiar(d.curso),
-        'Modalidad: ' + (d.modalidad === 'presencial' ? 'Presencial (Santiago)' : 'Online en vivo'),
+        'Modalidad: ' + ({ presencial: 'Presencial (Santiago)', mixta: 'Mixta (1.ª clase presencial, lugar a confirmar; resto online)' }[d.modalidad] || 'Online en vivo'),
         'Comentario: ' + (limpiar(d.comentario) || '—')
       ].join('\n')
     };
@@ -40,7 +40,12 @@
     return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(m.asunto + '\n\n' + m.cuerpo);
   }
 
-  var api = { validar: validar, construirMensaje: construirMensaje, mailtoUrl: mailtoUrl, whatsappUrl: whatsappUrl };
+  function modalidadPara(curso, actual) {
+    if (curso === 'Abu aprende IA') return 'mixta';
+    return actual === 'mixta' ? 'online' : actual;
+  }
+
+  var api = { validar: validar, construirMensaje: construirMensaje, mailtoUrl: mailtoUrl, whatsappUrl: whatsappUrl, modalidadPara: modalidadPara };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
 
   document.documentElement.classList.remove('no-js');
@@ -79,8 +84,25 @@
   if (btnWa) btnWa.addEventListener('click', function () { enviar('wa'); });
   Array.prototype.forEach.call(document.querySelectorAll('[data-elegir]'), function (b) {
     b.addEventListener('click', function () {
-      form.querySelector('[name="curso"]').value = b.getAttribute('data-elegir');
+      var sel = form.querySelector('[name="curso"]');
+      sel.value = b.getAttribute('data-elegir');
+      sincronizarModalidad();
       document.getElementById('inscripcion').scrollIntoView({ behavior: 'smooth' });
+      sel.focus({ preventScroll: true });
+    });
+  });
+  function sincronizarModalidad() {
+    var curso = form.querySelector('[name="curso"]').value;
+    var marcada = form.querySelector('[name="modalidad"]:checked');
+    var nueva = modalidadPara(curso, marcada ? marcada.value : 'online');
+    var radio = form.querySelector('[name="modalidad"][value="' + nueva + '"]');
+    if (radio) radio.checked = true;
+  }
+  form.querySelector('[name="curso"]').addEventListener('change', sincronizarModalidad);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-abrir]'), function (a) {
+    a.addEventListener('click', function () {
+      var det = document.querySelector('#' + a.getAttribute('data-abrir') + ' details');
+      if (det) det.open = true;
     });
   });
 })();
