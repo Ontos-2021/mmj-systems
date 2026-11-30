@@ -43,7 +43,7 @@
     .pasos li{background:var(--card);border-radius:var(--r);padding:18px}.pasos li::before{counter-increment:p;content:counter(p);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;margin-bottom:8px}
     form{background:var(--card);border-radius:var(--r);padding:22px;display:grid;gap:14px;max-width:560px}
     label{font-weight:600;display:grid;gap:6px}input,select,textarea{font:inherit;padding:.7em;border:1.5px solid #d9c9b9;border-radius:10px;background:#fff;width:100%;color:var(--ink)}
-    fieldset{border:0;padding:0;margin:0}legend{font-weight:600;margin-bottom:6px}.radios{display:flex;gap:16px;flex-wrap:wrap}.radios label{font-weight:400;display:flex;gap:8px;align-items:center}.radios input{width:auto}
+    fieldset{border:0;padding:0;margin:0}legend{font-weight:600;margin-bottom:6px}.radios{display:flex;gap:16px;flex-wrap:wrap}.radios label{font-weight:400;display:flex;gap:8px;align-items:center}.radios input{width:auto}.radios label:has(input:disabled){opacity:.5;text-decoration:line-through;cursor:not-allowed}
     #form-estado{min-height:1.4em;color:var(--acc);font-weight:600;margin:0}
     .nota{font-size:.85rem;color:var(--muted)}
     .faq details{background:var(--card);margin-bottom:10px;padding:14px 16px}
@@ -76,7 +76,7 @@
     </div></section>
 
     <section id="abu"><div class="wrap"><div class="destacado">
-      <span class="chip">Nuevo · grupos pequeños para personas grandes</span>
+      <span class="chip">Nuevo · grupos pequeños para personas grandes · solo en Chile</span>
       <h2>Abu aprende IA</h2>
       <p class="lead">Para personas grandes que tienen curiosidad por la inteligencia artificial pero no se atreven, o a quienes les da vergüenza pedirle ayuda a un hijo o a un nieto. Nunca es tarde: aquí nadie te apura y no estás solo.</p>
       <ul>
@@ -163,7 +163,7 @@
       <div class="grid">
         <div class="card"><h3>💻 Online en vivo</h3><p class="para">Clases por videollamada con un instructor, hasta 20 personas. Desde cualquier país hispanohablante: publicamos el horario de Chile y, al confirmar tu cupo, te enviamos el de tu país. Incluye la grabación de cada clase.</p></div>
         <div class="card"><h3>📍 Presencial en Santiago</h3><p class="para">Grupos de hasta 12 personas, con práctica guiada en tu propio celular o notebook. El lugar exacto se confirma antes del inicio.</p></div>
-        <div class="card"><h3>🤝 Mixta (Abu aprende IA)</h3><p class="para">La primera clase es presencial, con grupo pequeño; el lugar se confirma con tu grupo. Las demás son online en vivo. Necesitas computador.</p></div>
+        <div class="card"><h3>🤝 Mixta (Abu aprende IA)</h3><p class="para">Solo en Chile. La primera clase es presencial, con grupo pequeño; el lugar se confirma con tu grupo. Las demás son online en vivo. Necesitas computador.</p></div>
       </div>
     </div></section>
 
@@ -186,7 +186,7 @@
           <select name="curso" required>
             <option value="">Elige un curso</option>
             <option value="Taller gratuito: ¿Qué es la IA?">Taller gratuito: ¿Qué es la IA?</option>
-            <option value="Abu aprende IA">Abu aprende IA (personas grandes)</option>
+            <option value="Abu aprende IA">Abu aprende IA (personas grandes, solo en Chile)</option>
             <option value="IA para el día a día">IA para el día a día</option>
             <option value="IA para el trabajo">IA para el trabajo</option>
             <option value="IA para emprender">IA para emprender</option>
@@ -195,7 +195,7 @@
         <fieldset><legend>Modalidad</legend><div class="radios">
           <label><input type="radio" name="modalidad" value="online" checked> Online en vivo</label>
           <label><input type="radio" name="modalidad" value="presencial"> Presencial en Santiago</label>
-          <label><input type="radio" name="modalidad" value="mixta"> Mixta (Abu aprende IA: 1.ª clase presencial y el resto online)</label>
+          <label><input type="radio" name="modalidad" value="mixta"> Mixta (Abu aprende IA, solo en Chile: 1.ª clase presencial y el resto online)</label>
         </div></fieldset>
         <label>Comentario (opcional)<textarea name="comentario" rows="3" placeholder="Horario que te acomoda, dudas…"></textarea></label>
         <button class="btn wa" type="button" id="btn-whatsapp" hidden>Enviar por WhatsApp</button>

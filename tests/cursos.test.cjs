@@ -19,13 +19,33 @@ test('mailto va a clientes@ con asunto y cuerpo codificados', () => {
   assert.match(texto, /Curso: IA para el día a día/);
 });
 test('modalidad mixta es válida y se describe en el mensaje', () => {
-  assert.deepStrictEqual(c.validar({ ...ok, modalidad: 'mixta' }), []);
+  assert.deepStrictEqual(c.validar({ ...ok, pais: 'Chile', curso: 'Abu aprende IA', modalidad: 'mixta' }), []);
   assert.match(c.construirMensaje({ ...ok, modalidad: 'mixta' }).cuerpo, /Modalidad: Mixta/);
 });
 test('Abu aprende IA fuerza modalidad mixta y otro curso la devuelve a online', () => {
   assert.strictEqual(c.modalidadPara('Abu aprende IA', 'online'), 'mixta');
   assert.strictEqual(c.modalidadPara('IA para el trabajo', 'mixta'), 'online');
   assert.strictEqual(c.modalidadPara('IA para el trabajo', 'presencial'), 'presencial');
+});
+test('Abu exige modalidad mixta y la mixta es solo para Abu', () => {
+  const abu = { ...ok, pais: 'Chile', curso: 'Abu aprende IA' };
+  assert.deepStrictEqual(c.validar({ ...abu, modalidad: 'mixta' }), []);
+  assert.deepStrictEqual(c.validar({ ...abu, modalidad: 'online' }), ['modalidad']);
+  assert.deepStrictEqual(c.validar({ ...ok, modalidad: 'mixta' }), ['modalidad']);
+});
+test('Abu es solo en Chile: rechaza otro país y acepta vacío o «chile»', () => {
+  const abu = { ...ok, curso: 'Abu aprende IA', modalidad: 'mixta' };
+  assert.deepStrictEqual(c.validar({ ...abu, pais: 'México' }), ['pais']);
+  assert.deepStrictEqual(c.validar({ ...abu, pais: '' }), []);
+  assert.deepStrictEqual(c.validar({ ...abu, pais: ' chile ' }), []);
+  assert.deepStrictEqual(c.validar({ ...ok, pais: 'México' }), []);
+});
+test('estadoModalidades: Abu deshabilita online y presencial; otro curso deshabilita mixta', () => {
+  assert.deepStrictEqual(c.estadoModalidades('Abu aprende IA', 'presencial'),
+    { marcada: 'mixta', deshabilitadas: ['online', 'presencial'] });
+  assert.deepStrictEqual(c.estadoModalidades('IA para el trabajo', 'mixta'),
+    { marcada: 'online', deshabilitadas: ['mixta'] });
+  assert.deepStrictEqual(c.estadoModalidades('', null), { marcada: 'online', deshabilitadas: ['mixta'] });
 });
 test('presencial indica Santiago', () =>
   assert.match(c.construirMensaje({ ...ok, modalidad: 'presencial' }).cuerpo, /Presencial \(Santiago\)/));

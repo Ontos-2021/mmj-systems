@@ -3,6 +3,8 @@
   var DESTINO = 'clientes@mmjsystems.cl';
   var WHATSAPP = '56995391961'; // Solo dígitos con código de país. Vacío = sin botón.
 
+  var ABU = 'Abu aprende IA';
+
   function limpiar(v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, 300); }
 
   function validar(d) {
@@ -11,6 +13,9 @@
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(limpiar(d.correo))) errores.push('correo');
     if (!limpiar(d.curso)) errores.push('curso');
     if (['online', 'presencial', 'mixta'].indexOf(d.modalidad) < 0) errores.push('modalidad');
+    else if ((limpiar(d.curso) === ABU) !== (d.modalidad === 'mixta')) errores.push('modalidad');
+    var pais = limpiar(d.pais).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    if (limpiar(d.curso) === ABU && pais && pais !== 'chile') errores.push('pais');
     return errores;
   }
 
@@ -41,11 +46,21 @@
   }
 
   function modalidadPara(curso, actual) {
-    if (curso === 'Abu aprende IA') return 'mixta';
-    return actual === 'mixta' ? 'online' : actual;
+    if (curso === ABU) return 'mixta';
+    return actual === 'mixta' || !actual ? 'online' : actual;
   }
 
-  var api = { validar: validar, construirMensaje: construirMensaje, mailtoUrl: mailtoUrl, whatsappUrl: whatsappUrl, modalidadPara: modalidadPara };
+  // Qué radio queda marcado y cuáles se deshabilitan según el curso elegido.
+  function estadoModalidades(curso, actual) {
+    var marcada = modalidadPara(curso, actual);
+    var deshabilitadas = ['online', 'presencial', 'mixta'].filter(function (v) {
+      return (marcada === 'mixta') !== (v === 'mixta');
+    });
+    return { marcada: marcada, deshabilitadas: deshabilitadas };
+  }
+
+  var api = { validar: validar, construirMensaje: construirMensaje, mailtoUrl: mailtoUrl, whatsappUrl: whatsappUrl,
+    modalidadPara: modalidadPara, estadoModalidades: estadoModalidades };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
 
   document.documentElement.classList.remove('no-js');
@@ -54,7 +69,8 @@
   var estado = document.getElementById('form-estado');
   var btnWa = document.getElementById('btn-whatsapp');
   if (btnWa && WHATSAPP) btnWa.hidden = false;
-  var etiquetas = { nombre: 'tu nombre', correo: 'tu correo', curso: 'el curso', modalidad: 'la modalidad' };
+  var etiquetas = { nombre: 'tu nombre', correo: 'tu correo', curso: 'el curso', modalidad: 'la modalidad',
+    pais: 'el país (Abu aprende IA por ahora es solo en Chile)' };
 
   function datos() {
     var f = new FormData(form);
@@ -94,11 +110,11 @@
   function sincronizarModalidad() {
     var curso = form.querySelector('[name="curso"]').value;
     var marcada = form.querySelector('[name="modalidad"]:checked');
-    var nueva = modalidadPara(curso, marcada ? marcada.value : 'online');
+    var e = estadoModalidades(curso, marcada ? marcada.value : 'online');
     Array.prototype.forEach.call(form.querySelectorAll('[name="modalidad"]'), function (r) {
-      r.disabled = (nueva === 'mixta') !== (r.value === 'mixta');
+      r.disabled = e.deshabilitadas.indexOf(r.value) >= 0;
     });
-    var radio = form.querySelector('[name="modalidad"][value="' + nueva + '"]');
+    var radio = form.querySelector('[name="modalidad"][value="' + e.marcada + '"]');
     if (radio) radio.checked = true;
   }
   sincronizarModalidad();

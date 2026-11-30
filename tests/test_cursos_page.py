@@ -44,6 +44,11 @@ class PaginaCursos(unittest.TestCase):
 
     def test_abu_precio_y_alcance(self):
         self.assertIn("$49.990 CLP</b> · solo en Chile", HTML)
+        # «solo en Chile» también en el destacado, la modalidad mixta, la opción y el radio
+        self.assertGreaterEqual(HTML.lower().count("solo en chile"), 5)
+
+    def test_radios_deshabilitados_se_distinguen(self):
+        self.assertIn(".radios label:has(input:disabled)", HTML)
 
     def test_foco_formulario_no_usa_amarillo(self):
         import re
