@@ -22,6 +22,6 @@ test('presencial indica Santiago', () =>
   assert.match(c.construirMensaje({ ...ok, modalidad: 'presencial' }).cuerpo, /Presencial \(Santiago\)/));
 test('WhatsApp va al número de MMJ con el mensaje codificado', () => {
   const u = c.whatsappUrl(ok);
-  assert.ok(u.startsWith('https://wa.me/56996391961?text='));
+  assert.ok(u.startsWith('https://wa.me/56995391961?text='));
   assert.match(decodeURIComponent(u), /Nombre: Ana Pérez/);
 });

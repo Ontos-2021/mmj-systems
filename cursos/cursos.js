@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   var DESTINO = 'clientes@mmjsystems.cl';
-  var WHATSAPP = '56996391961'; // Solo dígitos con código de país. Vacío = sin botón.
+  var WHATSAPP = '56995391961'; // Solo dígitos con código de país. Vacío = sin botón.
 
   function limpiar(v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, 300); }
 
