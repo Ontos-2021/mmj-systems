@@ -49,6 +49,13 @@
     .faq details{background:var(--card);margin-bottom:10px;padding:14px 16px}
     footer{padding:30px 0 50px;color:var(--muted);font-size:.9rem;border-top:1px solid #eadfd3}
     .aviso{background:var(--acc2);border-radius:10px;padding:10px 14px;font-size:.9rem}
+    .destacado{background:var(--ink);color:#fff;border-radius:24px;padding:32px 26px}
+    .destacado h2{color:#fff}.destacado .lead{color:#f1e6dc;font-size:1.1rem;max-width:40em}
+    .destacado .chip{background:#4a3a30;color:#fff}
+    .destacado ul{padding-left:1.2em;margin:.4em 0 1.2em}.destacado li{margin:.35em 0}
+    .destacado .cita{border-left:4px solid var(--acc);padding:.2em 0 .2em 14px;font-style:italic;color:#f1e6dc;margin:18px 0}
+    .card.abu{border:2px solid var(--acc)}
+    .etiqueta{align-self:flex-start;background:var(--acc);color:#fff;border-radius:999px;padding:.15em .8em;font-size:.8rem;font-weight:700}
     [hidden]{display:none!important}
   </style>
 </head>
@@ -66,6 +73,21 @@
       <div class="chips"><span class="chip">💻 Online en vivo, para todo el mundo hispanohablante</span><span class="chip">📍 Presencial en Santiago</span><span class="chip">👥 Grupos pequeños</span></div>
       <div class="acciones"><a class="btn" href="#cursos">Ver cursos</a><a class="btn sec" href="#inscripcion">Preinscribirme</a></div>
     </div></section>
+
+    <section id="abu"><div class="wrap"><div class="destacado">
+      <span class="chip">Nuevo · grupos pequeños para personas grandes</span>
+      <h2>Abu aprende IA</h2>
+      <p class="lead">Para personas grandes que tienen curiosidad por la inteligencia artificial pero no se atreven, o a quienes les da vergüenza pedirle ayuda a un hijo o a un nieto. Nunca es tarde: aquí nadie te apura y no estás solo.</p>
+      <ul>
+        <li><b>Le hablas en vez de escribirle.</b> Si no te entiende, se lo repites. No pasa nada.</li>
+        <li><b>Con cosas de tu vida:</b> encontrar un correo perdido, comprar entradas, comparar precios, organizar un viaje o el cumpleaños de tu nieta.</li>
+        <li><b>Sin miedo a echar a perder algo:</b> conversar con la IA no cambia tu cuenta ni tus archivos.</li>
+        <li><b>Aprendes a aprender:</b> la propia IA te explica paso a paso, como a ti te acomoda.</li>
+        <li><b>Clases en vivo con personas</b>, nunca videos pregrabados. La primera es presencial, con tu propio computador.</li>
+      </ul>
+      <p class="cita">«Si yo aprendí, tú también puedes.»</p>
+      <div class="acciones"><button class="btn" type="button" data-elegir="Abu aprende IA">Quiero preinscribirme</button><a class="btn sec" style="color:#fff;border-color:#fff" href="#cursos">Ver el temario</a></div>
+    </div></div></section>
 
     <section id="para-quien"><div class="wrap">
       <h2>¿Es para ti?</h2>
@@ -85,6 +107,19 @@
           <p class="para">45 minutos online para perderle el miedo, ver qué puede hacer la IA y elegir tu curso.</p>
           <div class="precio"><span class="gratis">Gratis</span> · online en vivo</div>
           <button class="btn" type="button" data-elegir="Taller gratuito: ¿Qué es la IA?">Quiero ir</button>
+        </article>
+        <article class="card abu" data-curso="Abu aprende IA">
+          <span class="etiqueta">Para personas grandes</span>
+          <h3>Abu aprende IA</h3>
+          <p class="para">Perderle el miedo a la IA, a tu ritmo y en grupo pequeño. Primero práctica, después teoría.</p>
+          <details><summary>Temario · llamada de prueba + 4 clases de 90 min</summary><ol>
+            <li>Antes de empezar: una llamada corta para probar juntos la videollamada, la cámara y el micrófono.</li>
+            <li>Presencial, con tu computador: crear tu cuenta gratis y conversar con la IA hablándole. No se rompe nada.</li>
+            <li>La IA como profesora: que te explique paso a paso y conectarte solo a la clase online.</li>
+            <li>Cosas del día a día: correos, cupones, entradas, compras, viajes y celebraciones.</li>
+            <li>Con criterio: estafas, datos personales, cuándo verificar y tu propio proyecto.</li></ol></details>
+          <div class="precio">Precio de preventa: <b>te lo confirmamos al armar tu grupo</b>. No pagas nada para preinscribirte.</div>
+          <button class="btn" type="button" data-elegir="Abu aprende IA">Preinscribirme</button>
         </article>
         <article class="card" data-curso="IA para el día a día">
           <h3>IA para el día a día</h3>
@@ -150,6 +185,7 @@
           <select name="curso" required>
             <option value="">Elige un curso</option>
             <option value="Taller gratuito: ¿Qué es la IA?">Taller gratuito: ¿Qué es la IA?</option>
+            <option value="Abu aprende IA">Abu aprende IA (personas grandes)</option>
             <option value="IA para el día a día">IA para el día a día</option>
             <option value="IA para el trabajo">IA para el trabajo</option>
             <option value="IA para emprender">IA para emprender</option>
@@ -170,6 +206,8 @@
     <section id="preguntas" class="faq"><div class="wrap">
       <h2>Preguntas frecuentes</h2>
       <details><summary>¿Necesito saber computación?</summary><p>No. Basta con usar WhatsApp y un navegador. Partimos desde cero.</p></details>
+      <details><summary>¿Soy muy grande para aprender esto?</summary><p>No. Nunca es tarde. Abu aprende IA está pensado para personas grandes: vamos de a poco, en grupos pequeños y con ejemplos de tu vida. Puedes preguntar todas las veces que quieras.</p></details>
+      <details><summary>¿Y si echo a perder algo?</summary><p>Conversar con la IA no cambia tu cuenta, tus correos ni tus planillas. En la primera clase practicamos juntos para que veas que no se rompe nada.</p></details>
       <details><summary>¿Qué necesito para el curso?</summary><p>Un celular o computador con internet. Las herramientas que usamos tienen versión gratuita.</p></details>
       <details><summary>¿Y si me pierdo una clase?</summary><p>En los cursos online queda la grabación. En los presenciales te enviamos el material.</p></details>
       <details><summary>¿Cómo pago desde fuera de Chile?</summary><p>Al confirmar tu cupo te enviamos un link de pago en dólares.</p></details>

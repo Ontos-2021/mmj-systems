@@ -27,8 +27,14 @@ class PaginaCursos(unittest.TestCase):
         self.assertTrue(find("html", lang="es"))
         self.assertTrue(find("meta", name="robots", content="noindex, nofollow"))
 
-    def test_cuatro_cursos(self):
-        self.assertEqual(len([a for t, a in P.tags if t == "article" and "data-curso" in a]), 4)
+    def test_cinco_cursos(self):
+        self.assertEqual(len([a for t, a in P.tags if t == "article" and "data-curso" in a]), 5)
+
+    def test_abu_aprende_ia(self):
+        self.assertTrue(find("section", id="abu"))
+        self.assertTrue(find("article", **{"data-curso": "Abu aprende IA"}))
+        self.assertTrue(find("option", value="Abu aprende IA"))
+        self.assertNotIn("boleta", HTML.lower())
 
     def test_formulario_completo(self):
         self.assertTrue(find("form", id="preinscripcion"))
