@@ -42,6 +42,9 @@ class PaginaCursos(unittest.TestCase):
         self.assertTrue(find("article", id="curso-abu"))
         self.assertTrue(find("a", href="#curso-abu", **{"data-abrir": "curso-abu"}))
 
+    def test_abu_precio_y_alcance(self):
+        self.assertIn("$49.990 CLP</b> · solo en Chile", HTML)
+
     def test_foco_formulario_no_usa_amarillo(self):
         import re
         regla = re.search(r"#preinscripcion :focus-visible\{([^}]*)\}", HTML)
