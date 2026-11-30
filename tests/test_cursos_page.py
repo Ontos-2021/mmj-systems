@@ -76,6 +76,33 @@ class PaginaCursos(unittest.TestCase):
         opciones = {a.get("value") for t, a in P.tags if t == "option" and a.get("value")}
         self.assertTrue(tarjetas <= opciones, tarjetas - opciones)
 
+    def test_imagenes_locales_con_alt_y_tamano(self):
+        raiz = Path(__file__).resolve().parent.parent
+        imgs = [a for t, a in P.tags if t == "img"]
+        self.assertGreaterEqual(len(imgs), 7)
+        for a in imgs:
+            self.assertIn("alt", a, a)
+            self.assertTrue(a.get("width") and a.get("height"), a)
+            self.assertTrue(a["src"].startswith("/assets/"), a)
+            self.assertTrue((raiz / a["src"].lstrip("/")).is_file(), a["src"])
+        self.assertTrue((raiz / "assets/cursos-og.jpg").is_file())
+
+    def test_parallax_respeta_movimiento_reducido(self):
+        self.assertTrue([a for t, a in P.tags if "data-parallax" in a])
+        self.assertIn("prefers-reduced-motion:reduce", HTML.replace(" ", ""))
+
+    def test_fotos_declaradas_ilustrativas(self):
+        # Las fotos son generadas: no se presentan como alumnos reales ni hay testimonios
+        self.assertIn("Fotografías ilustrativas", HTML)
+        for frase in ("testimonio", "nuestros alumnos", "alumnos felices"):
+            self.assertNotIn(frase, HTML.lower())
+
+    def test_selector_por_perfil_lleva_a_cada_curso(self):
+        destinos = {a.get("href") for t, a in P.tags if t == "a" and "perfil" in (a.get("class") or "")}
+        self.assertEqual(destinos, {"#curso-abu", "#curso-dia", "#curso-trabajo", "#curso-emprender"})
+        ids = {a.get("id") for t, a in P.tags if t == "article"}
+        self.assertTrue({d[1:] for d in destinos} <= ids)
+
     def test_sin_recursos_externos(self):
         for t, a in P.tags:
             self.assertFalse((a.get("src") or "").startswith("http"), a)

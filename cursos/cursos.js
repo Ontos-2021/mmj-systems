@@ -57,8 +57,33 @@
     return { marcada: marcada, deshabilitadas: deshabilitadas };
   }
 
+  // Enlaces por subnicho para anuncios: /cursos/?curso=abu|dia|trabajo|emprender|taller|medida
+  var CURSOS_URL = { abu: ABU, dia: 'IA para el día a día', trabajo: 'IA para el trabajo', emprender: 'IA para emprender',
+    taller: 'Taller gratuito: ¿Qué es la IA?', medida: 'Curso a medida para mi empresa o grupo' };
+  var ANCLAS_URL = { abu: 'curso-abu', dia: 'curso-dia', trabajo: 'curso-trabajo', emprender: 'curso-emprender',
+    taller: 'curso-taller', medida: 'como' };
+
+  function claveDesdeUrl(search) {
+    var m = /[?&]curso=([a-z]+)(?:&|$)/.exec(String(search || ''));
+    return m && Object.prototype.hasOwnProperty.call(CURSOS_URL, m[1]) ? m[1] : '';
+  }
+
+  function cursoDesdeUrl(search) {
+    var k = claveDesdeUrl(search);
+    return k ? CURSOS_URL[k] : '';
+  }
+
+  // Desplazamiento vertical (px) de una capa con parallax: 0 cuando el elemento está centrado en la pantalla,
+  // en sentido contrario al scroll y con un tope para no destapar los bordes de la imagen.
+  function desplazamientoParallax(top, alto, altoPantalla, factor, tope) {
+    var d = -((top + alto / 2) - altoPantalla / 2) * factor;
+    d = Math.max(-tope, Math.min(tope, d));
+    return Math.round(d * 10) / 10 || 0;
+  }
+
   var api = { validar: validar, construirMensaje: construirMensaje, mailtoUrl: mailtoUrl, whatsappUrl: whatsappUrl,
-    modalidadPara: modalidadPara, estadoModalidades: estadoModalidades };
+    modalidadPara: modalidadPara, estadoModalidades: estadoModalidades, cursoDesdeUrl: cursoDesdeUrl,
+    desplazamientoParallax: desplazamientoParallax };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
 
   document.documentElement.classList.remove('no-js');
@@ -122,4 +147,79 @@
       if (det) det.open = true;
     });
   });
+  // Botones tipo enlace que también eligen curso (p. ej., «Inscribir a mi mamá o mi papá»)
+  Array.prototype.forEach.call(document.querySelectorAll('[data-elegir-enlace]'), function (a) {
+    a.addEventListener('click', function () {
+      form.querySelector('[name="curso"]').value = a.getAttribute('data-elegir-enlace');
+      sincronizarModalidad();
+      var com = form.querySelector('[name="comentario"]');
+      if (com && !com.value) com.value = 'Inscribo a otra persona: ';
+    });
+  });
+
+  // ?curso=… preselecciona el curso y lleva a su sección
+  var clave = claveDesdeUrl(window.location.search);
+  if (clave) {
+    form.querySelector('[name="curso"]').value = CURSOS_URL[clave];
+    sincronizarModalidad();
+    var ancla = document.getElementById(ANCLAS_URL[clave]);
+    if (ancla && !window.location.hash) setTimeout(function () { ancla.scrollIntoView(); }, 60);
+  }
+
+  // Encabezado sólido al bajar y barra fija en celular
+  var header = document.querySelector('header.top');
+  var barra = document.getElementById('barra-movil');
+  var portada = document.querySelector('.hero');
+  var seccionForm = document.getElementById('inscripcion');
+  var formVisible = false;
+  function alScroll() {
+    var y = window.scrollY || window.pageYOffset;
+    var limite = portada ? portada.offsetHeight * 0.75 : 200;
+    if (header) header.classList.toggle('solido', y > 40);
+    if (barra) {
+      var mostrar = y > limite && !formVisible;
+      barra.classList.toggle('visible', mostrar);
+      barra.setAttribute('aria-hidden', mostrar ? 'false' : 'true');
+      var enlace = barra.querySelector('a');
+      if (enlace) enlace.tabIndex = mostrar ? 0 : -1;
+    }
+  }
+
+  // Parallax suave (se desactiva con «reducir movimiento»)
+  var reducir = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var capas = reducir ? [] : Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
+  var pendiente = false;
+  function pintar() {
+    pendiente = false;
+    var vh = window.innerHeight;
+    capas.forEach(function (el) {
+      var caja = (el.parentElement || el).getBoundingClientRect();
+      if (caja.bottom < -200 || caja.top > vh + 200) return;
+      var f = parseFloat(el.getAttribute('data-parallax')) || 0.1;
+      var tope = caja.height * 0.11;
+      el.style.transform = 'translate3d(0,' + desplazamientoParallax(caja.top, caja.height, vh, f, tope) + 'px,0)';
+    });
+    alScroll();
+  }
+  function pedir() { if (!pendiente) { pendiente = true; window.requestAnimationFrame(pintar); } }
+  window.addEventListener('scroll', pedir, { passive: true });
+  window.addEventListener('resize', pedir);
+  pintar();
+
+  // Aparición de bloques al entrar en pantalla
+  var aparecen = document.querySelectorAll('.aparece');
+  if ('IntersectionObserver' in window && !reducir) {
+    var io = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    Array.prototype.forEach.call(aparecen, function (el) { io.observe(el); });
+    if (seccionForm) {
+      new IntersectionObserver(function (es) { formVisible = es[0].isIntersecting; alScroll(); }, { threshold: 0.05 })
+        .observe(seccionForm);
+    }
+  } else {
+    Array.prototype.forEach.call(aparecen, function (el) { el.classList.add('visto'); });
+  }
 })();

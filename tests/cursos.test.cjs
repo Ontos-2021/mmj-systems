@@ -53,3 +53,20 @@ test('WhatsApp va al número de MMJ con el mensaje codificado', () => {
   assert.ok(u.startsWith('https://wa.me/56995391961?text='));
   assert.match(decodeURIComponent(u), /Nombre: Ana Pérez/);
 });
+
+test('cursoDesdeUrl: ?curso= preselecciona el curso de cada subnicho', () => {
+  assert.strictEqual(c.cursoDesdeUrl('?curso=abu'), 'Abu aprende IA');
+  assert.strictEqual(c.cursoDesdeUrl('?curso=dia'), 'IA para el día a día');
+  assert.strictEqual(c.cursoDesdeUrl('?utm_source=ig&curso=trabajo'), 'IA para el trabajo');
+  assert.strictEqual(c.cursoDesdeUrl('?curso=emprender'), 'IA para emprender');
+  assert.strictEqual(c.cursoDesdeUrl('?curso=taller'), 'Taller gratuito: ¿Qué es la IA?');
+  assert.strictEqual(c.cursoDesdeUrl('?curso=medida'), 'Curso a medida para mi empresa o grupo');
+  assert.strictEqual(c.cursoDesdeUrl('?curso=<script>'), '');
+  assert.strictEqual(c.cursoDesdeUrl(''), '');
+});
+test('desplazamientoParallax: 0 al centro, sentido contrario al scroll y con tope', () => {
+  assert.strictEqual(c.desplazamientoParallax(300, 400, 1000, 0.2, 80), 0);
+  assert.strictEqual(c.desplazamientoParallax(500, 400, 1000, 0.2, 80), -40);
+  assert.strictEqual(c.desplazamientoParallax(100, 400, 1000, 0.2, 80), 40);
+  assert.strictEqual(c.desplazamientoParallax(-2000, 400, 1000, 0.2, 80), 80);
+});

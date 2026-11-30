@@ -4,183 +4,498 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>IA desde Cero — cursos de inteligencia artificial para principiantes | MMJ Systems</title>
-  <meta name="description" content="Aprende a usar la inteligencia artificial desde cero, sin tecnicismos. Cursos online en vivo para todo el mundo hispanohablante y presenciales en Santiago.">
+  <meta name="description" content="Aprende a usar la inteligencia artificial sin tecnicismos, en clases en vivo y grupos pequeños. Online para todo el mundo hispanohablante y presencial en Santiago.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://cursos.mmjsystems.cl/">
-  <meta name="theme-color" content="#30241D">
+  <meta name="theme-color" content="#211b16">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MMJ Systems">
-  <meta property="og:title" content="IA desde Cero — aprende IA sin tecnicismos">
-  <meta property="og:description" content="Cursos de IA para principiantes. Online en vivo o presencial en Santiago. Preinscripción abierta.">
-  <meta property="og:image" content="https://mmjsystems.cl/assets/og-recorrido.jpg">
+  <meta property="og:title" content="IA desde Cero — la IA sin tecnicismos, en clases en vivo">
+  <meta property="og:description" content="Cursos cortos para principiantes: vida diaria, trabajo, emprendimiento y personas grandes. Online o presencial en Santiago. Preventa abierta.">
+  <meta property="og:image" content="https://mmjsystems.cl/assets/cursos-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <link rel="icon" href="/assets/convergencia-iii.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="/assets/cursos-hero.webp" type="image/webp">
   <style>
-    :root{--ink:#30241D;--paper:#FBF7F1;--card:#fff;--acc:#C2552B;--acc2:#F3E3D3;--muted:#6B5B50;--r:16px}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}
-    body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper)}
-    a{color:var(--acc)}.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-    header.top{position:sticky;top:0;z-index:5;background:rgba(251,247,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid #eadfd3}
-    header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-    .marca{font-weight:800;text-decoration:none;color:var(--ink);line-height:1.2}.marca small{display:block;font-weight:500;font-size:.72rem;color:var(--muted)}
-    .btn{display:inline-block;background:var(--acc);color:#fff;border:0;border-radius:999px;padding:.8em 1.3em;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
-    .btn.sec{background:transparent;color:var(--ink);border:2px solid var(--ink)}
-    .btn.wa{background:#1F8F4E}
-    .btn.sm{padding:.5em 1em;font-size:.9rem}
-    .hero{padding:48px 0 32px}.hero h1{font-size:clamp(2rem,7vw,3.4rem);line-height:1.08;margin:.3em 0}
-    .hero p.lead{font-size:1.15rem;color:var(--muted);max-width:38em}
-    .chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}.chip{display:inline-block;background:var(--acc2);border-radius:999px;padding:.3em .9em;font-size:.9rem}
-    .acciones{display:flex;gap:12px;flex-wrap:wrap}
-    section{padding:40px 0;scroll-margin-top:60px}h2{font-size:clamp(1.5rem,5vw,2.2rem);margin:0 0 .5em}
-    .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-    .card{background:var(--card);border-radius:var(--r);padding:22px;box-shadow:0 1px 0 #eadfd3,0 8px 24px rgba(48,36,29,.06);display:flex;flex-direction:column;gap:10px}
-    .card h3{margin:0;font-size:1.25rem}.card .para{color:var(--muted);margin:0}
-    .precio{border-top:1px dashed #e2d3c4;padding-top:10px;font-size:.95rem}.precio b{font-size:1.1rem}
-    .gratis{color:#2E7D4F;font-weight:800}
-    details{background:#faf5ef;border-radius:10px;padding:8px 12px}summary{cursor:pointer;font-weight:600}
-    details ol{margin:.5em 0 .2em;padding-left:1.2em}
-    .card .btn{margin-top:auto;text-align:center}
-    .pasos{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-    .pasos li{background:var(--card);border-radius:var(--r);padding:18px}.pasos li::before{counter-increment:p;content:counter(p);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;margin-bottom:8px}
-    form{background:var(--card);border-radius:var(--r);padding:22px;display:grid;gap:14px;max-width:560px}
-    label{font-weight:600;display:grid;gap:6px}input,select,textarea{font:inherit;padding:.7em;border:1.5px solid #d9c9b9;border-radius:10px;background:#fff;width:100%;color:var(--ink)}
-    fieldset{border:0;padding:0;margin:0}legend{font-weight:600;margin-bottom:6px}.radios{display:flex;gap:16px;flex-wrap:wrap}.radios label{font-weight:400;display:flex;gap:8px;align-items:center}.radios input{width:auto}.radios label:has(input:disabled){opacity:.5;text-decoration:line-through;cursor:not-allowed}
-    #form-estado{min-height:1.4em;color:var(--acc);font-weight:600;margin:0}
-    .nota{font-size:.85rem;color:var(--muted)}
-    .faq details{background:var(--card);margin-bottom:10px;padding:14px 16px}
-    footer{padding:30px 0 50px;color:var(--muted);font-size:.9rem;border-top:1px solid #eadfd3}
-    .aviso{background:var(--acc2);border-radius:10px;padding:10px 14px;font-size:.9rem}
-    .destacado{background:var(--ink);color:#fff;border-radius:24px;padding:32px 26px}
-    .destacado h2{color:#fff}.destacado .lead{color:#f1e6dc;font-size:1.1rem;max-width:40em}
-    .destacado .chip{background:#4a3a30;color:#fff}
-    .destacado ul{padding-left:1.2em;margin:.4em 0 1.2em}.destacado li{margin:.35em 0}
-    .card.abu{border:2px solid var(--acc)}
-    .etiqueta{align-self:flex-start;background:#8f3b1c;color:#fff;border-radius:999px;padding:.2em .9em;font-size:.95rem;font-weight:700}
-    .destacado a:focus-visible,.destacado button:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
-    #preinscripcion :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+    @font-face{font-family:Manrope;src:url("/assets/fonts/manrope-700.woff2") format("woff2");font-weight:700;font-display:swap}
+    @font-face{font-family:"IBM Plex Sans";src:url("/assets/fonts/ibm-plex-sans-400-600.woff2") format("woff2");font-weight:400 600;font-display:swap}
+    :root{
+      --paper:#f3ead9;--paper-light:#faf5e9;--paper-deep:#e6d9bd;--ink:#211b16;--ink-soft:#54483e;--muted:#6b5d50;
+      --line:#d8cab3;--clay:#a64327;--clay-dark:#74301f;--clay-light:#e28b6d;--coffee:#30241d;--mineral:#42676a;
+      --white:#fffdf7;--on-dark:#e7d9ca;--line-on-dark:#5e4d40;
+      --display:Manrope,"Helvetica Neue",Arial,sans-serif;--sans:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+      --gutter:clamp(1.1rem,4vw,3.5rem);--max:76rem;--sec:clamp(4rem,9vw,7.5rem);--r:.6rem;--header:4.25rem
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+    body{margin:0;font:400 1.0625rem/1.6 var(--sans);color:var(--ink);background:var(--paper-light);overflow-x:hidden}
+    img{display:block;max-width:100%;height:auto}
+    a{color:var(--clay-dark);text-underline-offset:.18em}
+    h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.02em;line-height:1.08;margin:0}
+    p{margin:0}
+    .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+    .kicker{display:inline-flex;align-items:center;gap:.6em;font:600 .78rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--clay)}
+    .kicker::before{content:"";width:1.6em;height:1px;background:currentColor}
+    section,article{scroll-margin-top:var(--header)}
     [hidden]{display:none!important}
+
+    /* Botones */
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:3rem;padding:.8em 1.45em;border-radius:999px;border:1.5px solid var(--clay);background:var(--clay);color:var(--white);font:600 1rem/1.1 var(--sans);text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+    .btn:hover{background:var(--clay-dark);border-color:var(--clay-dark)}
+    .btn:active{transform:translateY(1px)}
+    .btn.sec{background:transparent;color:var(--ink);border-color:var(--ink)}
+    .btn.sec:hover{background:var(--ink);color:var(--white)}
+    .btn.claro{background:transparent;color:var(--white);border-color:rgba(255,253,247,.7)}
+    .btn.claro:hover{background:var(--white);color:var(--ink)}
+    .btn.wa{background:#1d7a47;border-color:#1d7a47}
+    .btn.wa:hover{background:#155c35;border-color:#155c35}
+    .btn.sm{min-height:2.5rem;padding:.55em 1.1em;font-size:.92rem}
+    .flecha::after{content:"→";transition:transform .2s}
+    .btn:hover .flecha::after,.btn.flecha:hover::after{transform:translateX(3px)}
+    a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--mineral);outline-offset:3px}
+
+    /* Encabezado */
+    header.top{position:fixed;inset:0 0 auto;z-index:20;height:var(--header);transition:background .3s,box-shadow .3s,color .3s;color:var(--white)}
+    header.top.solido{background:rgba(250,245,233,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);color:var(--ink)}
+    header.top .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;max-width:none}
+    .marca{color:inherit;text-decoration:none;font:700 1.05rem/1.1 var(--display);letter-spacing:-.01em}
+    .marca small{display:block;font:400 .72rem/1.3 var(--sans);letter-spacing:.02em;opacity:.8}
+    nav.menu{display:none;gap:1.6rem}
+    nav.menu a{color:inherit;text-decoration:none;font-size:.95rem;opacity:.85}
+    nav.menu a:hover{opacity:1;text-decoration:underline}
+    header.top:not(.solido) .btn.sm{background:transparent;border-color:rgba(255,253,247,.75)}
+    @media(min-width:900px){nav.menu{display:flex}}
+
+    /* Portada con parallax */
+    .hero{position:relative;min-height:min(100svh,58rem);display:flex;align-items:flex-end;color:var(--white);overflow:hidden;background:var(--coffee)}
+    .hero .fondo{position:absolute;inset:-12% 0 -12%;will-change:transform}
+    .hero .fondo img{width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+    .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,17,13,.88) 0%,rgba(23,17,13,.62) 45%,rgba(23,17,13,.15) 100%),linear-gradient(0deg,rgba(23,17,13,.7) 0%,rgba(23,17,13,0) 45%)}
+    .hero .wrap{position:relative;z-index:1;width:100%;padding-top:calc(var(--header) + 4rem);padding-bottom:clamp(3rem,8vw,5.5rem)}
+    .hero .kicker{color:var(--clay-light)}
+    .hero h1{font-size:clamp(2.35rem,6.4vw,4.75rem);max-width:15ch;margin:1.1rem 0 1.25rem}
+    .hero .lead{font-size:clamp(1.05rem,1.6vw,1.25rem);max-width:36rem;color:var(--on-dark)}
+    .hero .acciones{display:flex;flex-wrap:wrap;gap:.75rem;margin:2rem 0 1.4rem}
+    .hero .garantia{font-size:.92rem;color:var(--on-dark);display:flex;flex-wrap:wrap;gap:.35rem 1.2rem}
+    .hero .garantia span::before{content:"✓";color:var(--clay-light);margin-right:.45em;font-weight:600}
+
+    /* Franja de confianza */
+    .franja{background:var(--ink);color:var(--on-dark)}
+    .franja ul{list-style:none;margin:0;padding:clamp(1.8rem,4vw,2.6rem) 0;display:grid;gap:1.4rem 2.5rem;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}
+    .franja b{display:block;color:var(--white);font:700 1.05rem/1.2 var(--display);margin-bottom:.3rem}
+    .franja li{font-size:.93rem;line-height:1.5;border-top:1px solid var(--line-on-dark);padding-top:.9rem}
+
+    /* Encabezados de sección */
+    .bloque{padding:var(--sec) 0}
+    .titular{display:grid;gap:1rem;max-width:46rem;margin-bottom:clamp(2.2rem,5vw,3.5rem)}
+    .titular h2{font-size:clamp(2rem,4.4vw,3.25rem)}
+    .titular p{font-size:1.12rem;color:var(--ink-soft)}
+
+    /* Selector por perfil */
+    .perfiles{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr))}
+    .perfil{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:24rem;border-radius:var(--r);overflow:hidden;color:var(--white);text-decoration:none;background:var(--coffee);isolation:isolate}
+    .perfil img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+    .perfil::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(23,17,13,.92) 0%,rgba(23,17,13,.55) 45%,rgba(23,17,13,.05) 75%)}
+    .perfil:hover img{transform:scale(1.05)}
+    .perfil .txt{padding:1.4rem 1.4rem 1.5rem;display:grid;gap:.55rem}
+    .perfil .caso{font:700 1.3rem/1.15 var(--display)}
+    .perfil .curso{font-size:.9rem;color:var(--on-dark)}
+    .perfil .curso::after{content:" →";color:var(--clay-light)}
+    .nota-taller{margin-top:1.6rem;color:var(--ink-soft)}
+
+    /* Cursos */
+    .curso-fila{display:grid;gap:clamp(2rem,5vw,4.5rem);align-items:center;padding:clamp(3rem,7vw,5.5rem) 0;border-top:1px solid var(--line)}
+    .curso-fila:first-of-type{border-top:0;padding-top:0}
+    @media(min-width:900px){.curso-fila{grid-template-columns:1fr 1fr;align-items:start}.curso-fila.inversa .foto{order:2}.curso-fila .foto{position:sticky;top:calc(var(--header) + 2rem)}}
+    .foto{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3.3;background:var(--paper-deep)}
+    .foto img{position:absolute;inset:-9% 0;width:100%;height:118%;object-fit:cover;will-change:transform}
+    .contenido{display:grid;gap:1.25rem}
+    .etiqueta{font:600 .78rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--clay)}
+    .contenido h3{font-size:clamp(1.85rem,3.4vw,2.6rem)}
+    .promesa{font-size:1.15rem;color:var(--ink-soft);max-width:34rem}
+    .listas{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+    .listas h4{margin:0 0 .5rem;font:600 .95rem/1.3 var(--sans)}
+    .listas ul{margin:0;padding:0;list-style:none;display:grid;gap:.45rem}
+    .listas li{position:relative;padding-left:1.3rem;font-size:.98rem;color:var(--ink-soft)}
+    .listas li::before{content:"";position:absolute;left:0;top:.62em;width:.5rem;height:1px;background:var(--clay)}
+    details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.85rem 0}
+    summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+    summary::-webkit-details-marker{display:none}
+    summary::after{content:"+";font:400 1.4rem/1 var(--sans);color:var(--clay)}
+    details[open] summary::after{content:"−"}
+    details ol{margin:.8rem 0 .2rem;padding-left:1.3rem;display:grid;gap:.4rem;color:var(--ink-soft)}
+    .precio{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem 1.5rem;background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem 1.25rem}
+    .precio .montos{display:grid;gap:.15rem;font-size:.95rem;color:var(--ink-soft)}
+    .precio b{font:700 1.45rem/1.15 var(--display);color:var(--ink);letter-spacing:-.01em}
+    .precio .detalle{font-size:.85rem;color:var(--muted)}
+
+    /* Abu aprende IA */
+    #abu{background:var(--coffee);color:var(--on-dark)}
+    #abu .curso-fila{border-top:0;padding:0}
+    #abu .etiqueta{color:var(--clay-light)}
+    #abu h2{color:var(--white);font-size:clamp(2.2rem,4.8vw,3.6rem)}
+    #abu .promesa{color:var(--on-dark)}
+    #abu .chip{justify-self:start;border:1px solid var(--line-on-dark);border-radius:999px;padding:.35em .95em;font-size:.85rem;color:var(--white)}
+    #abu ul.claves{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+    #abu ul.claves li{padding-left:1.3rem;position:relative}
+    #abu ul.claves li::before{content:"";position:absolute;left:0;top:.7em;width:.5rem;height:1px;background:var(--clay-light)}
+    #abu ul.claves b{color:var(--white)}
+    #abu details{border-color:var(--line-on-dark)}
+    #abu details ol{color:var(--on-dark)}
+    #abu .precio{background:rgba(255,253,247,.06);border-color:var(--line-on-dark);color:var(--on-dark)}
+    #abu .precio .montos{color:var(--on-dark)}
+    #abu .precio b{color:var(--white)}
+    #abu .precio .detalle{color:var(--on-dark)}
+    #abu .acciones{display:flex;flex-wrap:wrap;gap:.75rem}
+    #abu a:not(.btn){color:var(--clay-light)}
+
+    /* Banda con parallax */
+    .banda{position:relative;min-height:clamp(22rem,60vw,36rem);display:flex;align-items:center;color:var(--white);overflow:hidden;background:var(--coffee)}
+    .banda .fondo{position:absolute;inset:-15% 0;will-change:transform}
+    .banda .fondo img{width:100%;height:100%;object-fit:cover}
+    .banda::after{content:"";position:absolute;inset:0;background:rgba(23,17,13,.62)}
+    .banda .wrap{position:relative;z-index:1}
+    .banda blockquote{margin:0;max-width:44rem;font:700 clamp(1.7rem,3.8vw,2.9rem)/1.15 var(--display);letter-spacing:-.02em}
+    .banda blockquote span{color:var(--clay-light)}
+
+    /* Taller gratis */
+    .taller{display:grid;gap:1.25rem;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:clamp(1.5rem,4vw,2.5rem)}
+    @media(min-width:800px){.taller{grid-template-columns:1fr auto}}
+    .taller h3{font-size:clamp(1.5rem,2.6vw,2rem);margin:.4rem 0 .5rem}
+    .taller p{color:var(--ink-soft);max-width:40rem}
+    .gratis{color:#2b6b45;font-weight:600}
+
+    /* Modalidades */
+    .modalidades{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+    .modalidad{background:var(--paper-light);padding:1.6rem 1.5rem;display:grid;gap:.6rem;align-content:start}
+    .modalidad h3{font-size:1.3rem}
+    .modalidad p{color:var(--ink-soft);font-size:.98rem}
+    .modalidad .n{font:700 .8rem/1 var(--sans);letter-spacing:.14em;color:var(--clay)}
+    .foto-ancha{margin-top:1rem;border-radius:var(--r);overflow:hidden;aspect-ratio:21/9;position:relative;background:var(--paper-deep)}
+    .foto-ancha img{position:absolute;inset:-10% 0;width:100%;height:120%;object-fit:cover;will-change:transform}
+
+    /* Cómo funciona */
+    .pasos{counter-reset:p;list-style:none;margin:0;padding:0;display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+    .pasos li{border-top:2px solid var(--ink);padding-top:1.2rem;color:var(--ink-soft)}
+    .pasos li::before{counter-increment:p;content:"0" counter(p);display:block;font:700 2.4rem/1 var(--display);color:var(--clay);margin-bottom:.8rem}
+    .pasos b{display:block;color:var(--ink);font:700 1.2rem/1.25 var(--display);margin-bottom:.4rem}
+    .empresas{margin-top:3rem;display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:2rem}
+    .empresas p{max-width:40rem;color:var(--ink-soft)}
+    .empresas b{color:var(--ink)}
+
+    /* Preinscripción */
+    #inscripcion{background:var(--paper)}
+    .inscripcion{display:grid;gap:clamp(2rem,5vw,4rem)}
+    @media(min-width:960px){.inscripcion{grid-template-columns:.9fr 1.1fr;align-items:start}}
+    .inscripcion .lado{display:grid;gap:1.2rem;align-content:start}
+    .inscripcion .lado h2{font-size:clamp(2rem,4.2vw,3rem)}
+    .inscripcion .lado>p{color:var(--ink-soft);font-size:1.08rem}
+    .despues{list-style:none;margin:.5rem 0 0;padding:0;display:grid;gap:1rem}
+    .despues li{display:grid;grid-template-columns:2rem 1fr;gap:.8rem;color:var(--ink-soft)}
+    .despues li span{font:700 1rem/1.6 var(--display);color:var(--clay)}
+    .contacto-directo{font-size:.95rem;color:var(--muted)}
+    form{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:clamp(1.3rem,3.5vw,2.2rem);display:grid;gap:1.05rem;box-shadow:0 20px 50px -30px rgba(33,27,22,.35)}
+    .doble{display:grid;gap:1.05rem}
+    @media(min-width:560px){.doble{grid-template-columns:1fr 1fr}}
+    label{font-weight:600;font-size:.95rem;display:grid;gap:.4rem}
+    input,select,textarea{font:inherit;font-weight:400;padding:.75em .85em;border:1px solid #c9b9a2;border-radius:.45rem;background:var(--paper-light);width:100%;color:var(--ink)}
+    input:focus,select:focus,textarea:focus{border-color:var(--ink);background:#fff}
+    fieldset{border:0;padding:0;margin:0}
+    legend{font-weight:600;font-size:.95rem;margin-bottom:.5rem}
+    .radios{display:grid;gap:.5rem}
+    .radios label{font-weight:400;display:flex;gap:.65rem;align-items:flex-start;border:1px solid var(--line);border-radius:.45rem;padding:.7rem .85rem;cursor:pointer;background:var(--paper-light)}
+    .radios label:has(input:checked){border-color:var(--ink);background:#fff}
+    .radios input{width:auto;margin-top:.3em;accent-color:var(--clay)}
+    .radios label:has(input:disabled){opacity:.5;text-decoration:line-through;cursor:not-allowed}
+    .envios{display:grid;gap:.6rem}
+    @media(min-width:560px){.envios{grid-template-columns:1fr 1fr}}
+    #form-estado{min-height:1.4em;color:var(--clay-dark);font-weight:600}
+    #preinscripcion :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+    .nota{font-size:.85rem;color:var(--muted)}
+
+    /* Preguntas */
+    .faq{max-width:52rem}
+    .faq details{padding:1.1rem 0}
+    .faq summary{font:700 1.08rem/1.35 var(--display);letter-spacing:-.01em}
+    .faq details p{margin-top:.7rem;color:var(--ink-soft)}
+
+    /* Cierre */
+    .cierre{background:var(--ink);color:var(--on-dark);text-align:center}
+    .cierre h2{color:var(--white);font-size:clamp(2rem,4.6vw,3.4rem);max-width:20ch;margin:1rem auto 1rem}
+    .cierre p{max-width:38rem;margin:0 auto 2rem}
+    .cierre .acciones{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center}
+    footer{background:var(--ink);color:#a8998a;font-size:.88rem;border-top:1px solid var(--line-on-dark);padding:2rem 0 calc(2rem + env(safe-area-inset-bottom))}
+    footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-between}
+    footer a{color:var(--on-dark)}
+
+    /* Barra fija en celular */
+    .barra-movil{position:fixed;left:0;right:0;bottom:0;z-index:15;padding:.7rem var(--gutter) calc(.7rem + env(safe-area-inset-bottom));background:rgba(250,245,233,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 -1px 0 var(--line);display:flex;gap:.8rem;align-items:center;justify-content:space-between;transform:translateY(110%);transition:transform .35s}
+    .barra-movil.visible{transform:none}
+    .barra-movil span{font-size:.85rem;color:var(--ink-soft);line-height:1.3}
+    .barra-movil .btn{flex-shrink:0}
+    @media(min-width:900px){.barra-movil{display:none}}
+    @media(max-width:899px){footer{padding-bottom:calc(5.5rem + env(safe-area-inset-bottom))}header.top.solido .btn.sm{display:none}}
+
+    /* Aparición al hacer scroll (solo con JS) */
+    html:not(.no-js) .aparece{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+    html:not(.no-js) .aparece.visto{opacity:1;transform:none}
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      html:not(.no-js) .aparece{opacity:1;transform:none;transition:none}
+      .hero .fondo,.banda .fondo,.foto img,.foto-ancha img{transform:none!important}
+      .perfil img{transition:none}
+    }
   </style>
 </head>
 <body>
-  <header class="top"><div class="wrap">
+  <header class="top" id="arriba"><div class="wrap">
     <a class="marca" href="#inicio">IA desde Cero<small>un servicio de MMJ Systems</small></a>
-    <a class="btn sm" href="#inscripcion">Preinscríbete</a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#elige">Cursos</a>
+      <a href="#modalidades">Modalidades</a>
+      <a href="#como">Cómo funciona</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="btn sm" href="#inscripcion">Reservar cupo</a>
   </div></header>
 
   <main id="inicio">
-    <section class="hero"><div class="wrap">
-      <span class="chip">Preinscripción abierta · primeras clases en enero de 2027</span>
-      <h1>Aprende a usar la inteligencia artificial desde cero.</h1>
-      <p class="lead">Cursos para personas que nunca han usado ChatGPT, Gemini u otras herramientas de IA, o que las probaron y no supieron qué hacer con ellas. Sin tecnicismos, con ejemplos de tu vida y tu trabajo, y a tu ritmo.</p>
-      <div class="chips"><span class="chip">💻 Online en vivo, para todo el mundo hispanohablante</span><span class="chip">📍 Presencial en Santiago</span><span class="chip">👥 Grupos pequeños</span></div>
-      <div class="acciones"><a class="btn" href="#cursos">Ver cursos</a><a class="btn sec" href="#inscripcion">Preinscribirme</a></div>
-    </div></section>
-
-    <section id="abu"><div class="wrap"><div class="destacado">
-      <span class="chip">Nuevo · grupos pequeños para personas grandes · solo en Santiago</span>
-      <h2>Abu aprende IA</h2>
-      <p class="lead">Para personas grandes que tienen curiosidad por la inteligencia artificial pero no se atreven, o a quienes les da vergüenza pedirle ayuda a un hijo o a un nieto. Nunca es tarde: aquí nadie te apura y no estás solo.</p>
-      <ul>
-        <li><b>Le hablas en vez de escribirle.</b> Si no te entiende, se lo repites. No pasa nada.</li>
-        <li><b>Con cosas de tu vida:</b> que la IA te ayude a buscar un correo, comparar precios, organizar un viaje o el cumpleaños de tu nieta. Ella te orienta; tú decides y tú pagas.</li>
-        <li><b>Sin miedo y con cuidado:</b> mientras solo conversas, la IA no borra ni envía nada por su cuenta. Te enseñamos qué permisos no activar y a no pagar ni dar datos sin revisar.</li>
-        <li><b>Aprendes a aprender:</b> la propia IA te explica paso a paso, como a ti te acomoda.</li>
-        <li><b>Clases en vivo con personas</b>, nunca videos pregrabados. La primera es presencial (el lugar lo confirmamos con tu grupo) y las demás online. Necesitas tu propio computador.</li>
-      </ul>
-      <div class="acciones"><button class="btn" type="button" data-elegir="Abu aprende IA">Quiero preinscribirme</button><a class="btn sec" style="color:#fff;border-color:#fff" href="#curso-abu" data-abrir="curso-abu">Ver el temario</a></div>
-    </div></div></section>
-
-    <section id="para-quien"><div class="wrap">
-      <h2>¿Es para ti?</h2>
-      <div class="grid">
-        <div class="card"><h3>Si nunca has usado IA</h3><p class="para">Empezamos por lo básico: cómo crear una cuenta, cómo escribirle a la IA y qué esperar de ella.</p></div>
-        <div class="card"><h3>Si quieres ahorrar tiempo</h3><p class="para">Correos, documentos, planillas, resúmenes y trámites del día a día en minutos.</p></div>
-        <div class="card"><h3>Si tienes un negocio</h3><p class="para">Publicaciones, imágenes, respuestas a clientes e ideas, sin contratar a una agencia.</p></div>
+    <section class="hero" aria-labelledby="titulo-portada">
+      <div class="fondo" data-parallax="0.18"><img src="/assets/cursos-hero.webp" width="2000" height="1131" alt="Un instructor ayuda a un grupo de adultos de distintas edades que practican con sus computadores y celulares" fetchpriority="high"></div>
+      <div class="wrap">
+        <span class="kicker">IA desde Cero · cursos en vivo</span>
+        <h1 id="titulo-portada">La inteligencia artificial, sin tecnicismos y con tus propios ejemplos.</h1>
+        <p class="lead">Cursos cortos y en vivo para quienes nunca la han usado, o la probaron y no supieron qué pedirle. Online para todo el mundo hispanohablante y presenciales en Santiago.</p>
+        <div class="acciones">
+          <a class="btn flecha" href="#elige">Encontrar mi curso</a>
+          <button class="btn claro" type="button" data-elegir="Taller gratuito: ¿Qué es la IA?">Taller gratis de 45 min</button>
+        </div>
+        <p class="garantia"><span>Preventa abierta</span><span>Primeras clases en enero de 2027</span><span>No pagas hasta que confirmemos tu grupo</span></p>
       </div>
+    </section>
+
+    <div class="franja"><div class="wrap">
+      <ul>
+        <li><b>Clases en vivo</b>Con un instructor que responde tus preguntas en el momento.</li>
+        <li><b>Grupos pequeños</b>Hasta 12 personas en presencial y 20 en online.</li>
+        <li><b>Herramientas gratuitas</b>Usamos versiones gratis: no necesitas pagar suscripciones.</li>
+        <li><b>Pagas al confirmar</b>Te preinscribes hoy y pagas cuando tu grupo tiene fecha.</li>
+      </ul>
+    </div></div>
+
+    <section class="bloque" id="elige"><div class="wrap">
+      <div class="titular aparece">
+        <span class="kicker">Elige tu punto de partida</span>
+        <h2>¿Qué quieres resolver con la IA?</h2>
+        <p>Cada curso está pensado para un tipo de persona distinto, con ejemplos de su día a día. Elige el que más se parece a ti.</p>
+      </div>
+      <div class="perfiles">
+        <a class="perfil aparece" href="#curso-abu" data-abrir="curso-abu">
+          <img src="/assets/cursos-abu.webp" width="1600" height="1195" alt="Una mujer mayor se ríe mientras usa un computador junto a una instructora" loading="lazy">
+          <span class="txt"><span class="caso">Me cuesta la tecnología y quiero perderle el miedo</span><span class="curso">Abu aprende IA · personas grandes</span></span>
+        </a>
+        <a class="perfil aparece" href="#curso-dia">
+          <img src="/assets/cursos-dia.webp" width="1400" height="1045" alt="Una mujer le habla a su celular sentada en la mesa de su cocina" loading="lazy">
+          <span class="txt"><span class="caso">Quiero usarla en mi vida diaria</span><span class="curso">IA para el día a día</span></span>
+        </a>
+        <a class="perfil aparece" href="#curso-trabajo">
+          <img src="/assets/cursos-trabajo.webp" width="1400" height="1045" alt="Dos compañeros de oficina revisan una planilla en un notebook" loading="lazy">
+          <span class="txt"><span class="caso">Quiero hacer mi trabajo más rápido</span><span class="curso">IA para el trabajo</span></span>
+        </a>
+        <a class="perfil aparece" href="#curso-emprender">
+          <img src="/assets/cursos-emprender.webp" width="1400" height="1045" alt="La dueña de una pastelería fotografía uno de sus productos con el celular" loading="lazy">
+          <span class="txt"><span class="caso">Tengo, o quiero tener, un negocio</span><span class="curso">IA para emprender</span></span>
+        </a>
+      </div>
+      <p class="nota-taller aparece">¿No sabes por dónde empezar? <a href="#curso-taller">Ven al taller gratuito de 45 minutos</a> y elige después.</p>
     </div></section>
 
-    <section id="cursos"><div class="wrap">
-      <h2>Cursos</h2>
-      <p class="aviso">Precios de preventa de lanzamiento. Pagas recién cuando confirmamos tu grupo y tu horario.</p>
-      <div class="grid">
-        <article class="card" data-curso="Taller gratuito: ¿Qué es la IA?">
-          <h3>Taller gratuito: ¿Qué es la IA?</h3>
-          <p class="para">45 minutos online para perderle el miedo, ver qué puede hacer la IA y elegir tu curso.</p>
-          <div class="precio"><span class="gratis">Gratis</span> · online en vivo</div>
-          <button class="btn" type="button" data-elegir="Taller gratuito: ¿Qué es la IA?">Quiero ir</button>
-        </article>
-        <article class="card abu" id="curso-abu" data-curso="Abu aprende IA">
-          <span class="etiqueta">Para personas grandes</span>
-          <h3>Abu aprende IA</h3>
-          <p class="para">Perderle el miedo a la IA, a tu ritmo y en grupo pequeño. Primero práctica, después teoría.</p>
+    <section id="abu" class="bloque" aria-labelledby="titulo-abu"><div class="wrap">
+      <article class="curso-fila" id="curso-abu" data-curso="Abu aprende IA">
+        <div class="foto aparece"><img src="/assets/cursos-abu.webp" width="1600" height="1195" alt="Una abuela aprende a usar el computador acompañada por una instructora en un living" loading="lazy" data-parallax="0.08"></div>
+        <div class="contenido aparece">
+          <span class="etiqueta">Para personas grandes · nuevo</span>
+          <h2 id="titulo-abu">Abu aprende IA</h2>
+          <p class="promesa">Para personas grandes que tienen curiosidad por la inteligencia artificial pero no se atreven, o a quienes les da vergüenza pedirle ayuda a un hijo o a un nieto. Nunca es tarde: aquí nadie te apura y no estás solo.</p>
+          <span class="chip">Grupos pequeños · solo en Santiago</span>
+          <ul class="claves">
+            <li><b>Le hablas en vez de escribirle.</b> Si no te entiende, se lo repites. No pasa nada.</li>
+            <li><b>Con cosas de tu vida:</b> que la IA te ayude a buscar un correo, comparar precios, organizar un viaje o el cumpleaños de tu nieta. Ella te orienta; tú decides y tú pagas.</li>
+            <li><b>Sin miedo y con cuidado:</b> mientras solo conversas, la IA no borra ni envía nada por su cuenta. Te enseñamos qué permisos no activar y a no pagar ni dar datos sin revisar.</li>
+            <li><b>Clases en vivo con personas</b>, nunca videos pregrabados. La primera es presencial y las demás online. Necesitas tu propio computador.</li>
+          </ul>
           <details><summary>Temario · llamada de prueba + 4 clases de 90 min</summary><ol>
             <li>Antes de empezar: una llamada corta para probar juntos la videollamada, la cámara y el micrófono.</li>
             <li>Presencial, con tu computador: crear tu cuenta gratis y conversar con la IA hablándole. Practicamos sin miedo, paso a paso.</li>
             <li>La IA como profesora: que te explique paso a paso y conectarte solo a la clase online.</li>
             <li>Cosas del día a día: correos, cupones, entradas, compras, viajes y celebraciones.</li>
             <li>Con criterio: estafas, datos personales, cuándo verificar y tu propio proyecto.</li></ol></details>
-          <div class="precio">Preventa: <b>$49.990 CLP</b> · solo en Santiago<br>Mixto: 1.ª clase presencial en Santiago (lugar por confirmar) y 3 online. Necesitas computador.</div>
-          <button class="btn" type="button" data-elegir="Abu aprende IA">Preinscribirme</button>
-        </article>
-        <article class="card" data-curso="IA para el día a día">
+          <div class="precio">
+            <div class="montos">Preventa: <b>$49.990 CLP</b> · solo en Santiago<br><span class="detalle">Mixto: 1.ª clase presencial en Santiago (lugar por confirmar) y 3 online. Necesitas computador.</span></div>
+          </div>
+          <div class="acciones">
+            <button class="btn" type="button" data-elegir="Abu aprende IA">Quiero preinscribirme</button>
+            <a class="btn claro" href="#inscripcion" data-elegir-enlace="Abu aprende IA">Inscribir a mi mamá o mi papá</a>
+          </div>
+        </div>
+      </article>
+    </div></section>
+
+    <section class="bloque" id="cursos"><div class="wrap">
+      <div class="titular aparece">
+        <span class="kicker">Cursos</span>
+        <h2>Cuatro clases, un objetivo claro.</h2>
+        <p>Cada curso dura cuatro clases en vivo. Terminas usando la IA en tus propias tareas, no solo viendo ejemplos.</p>
+      </div>
+
+      <article class="curso-fila" id="curso-dia" data-curso="IA para el día a día">
+        <div class="foto aparece"><img src="/assets/cursos-dia.webp" width="1400" height="1045" alt="Una mujer conversa con la IA desde su celular en la cocina, con un cuaderno y una taza de té" loading="lazy" data-parallax="0.08"></div>
+        <div class="contenido aparece">
+          <span class="etiqueta">Para tu vida diaria</span>
           <h3>IA para el día a día</h3>
-          <p class="para">El primer paso: usar la IA con confianza para lo cotidiano.</p>
+          <p class="promesa">Usa la IA con confianza para lo cotidiano: preguntas, trámites, viajes, recetas y documentos.</p>
+          <div class="listas">
+            <div><h4>Es para ti si…</h4><ul>
+              <li>Nunca la has usado, o la probaste un par de veces.</li>
+              <li>Quieres pedirle cosas útiles, no solo curiosidades.</li>
+              <li>Te preocupa equivocarte o caer en una estafa.</li></ul></div>
+            <div><h4>Al terminar vas a poder…</h4><ul>
+              <li>Pedirle lo que necesitas con tus palabras, escribiendo o hablando.</li>
+              <li>Resumir un documento, entender una cuenta o preparar un viaje.</li>
+              <li>Reconocer cuándo verificar lo que te responde.</li></ul></div>
+          </div>
           <details><summary>Temario · 4 clases de 90 min</summary><ol>
             <li>Qué es la IA y qué no es. Crear tu cuenta gratis.</li>
             <li>Cómo pedirle las cosas: preguntas, resúmenes y explicaciones.</li>
             <li>Fotos, voz y documentos: trámites, recetas, viajes y salud (con criterio).</li>
             <li>Seguridad: estafas, datos personales y cómo verificar lo que dice.</li></ol></details>
-          <div class="precio">Online: <b>$39.990 CLP</b> · USD 45<br>Presencial: <b>$59.990 CLP</b></div>
-          <button class="btn" type="button" data-elegir="IA para el día a día">Preinscribirme</button>
-        </article>
-        <article class="card" data-curso="IA para el trabajo">
+          <div class="precio">
+            <div class="montos">Online <b>$39.990 CLP</b><span class="detalle">USD 45 fuera de Chile · presencial $59.990 CLP</span></div>
+            <button class="btn" type="button" data-elegir="IA para el día a día">Preinscribirme</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="curso-fila inversa" id="curso-trabajo" data-curso="IA para el trabajo">
+        <div class="foto aparece"><img src="/assets/cursos-trabajo.webp" width="1400" height="1045" alt="Un hombre y una compañera trabajan juntos en una planilla en una oficina" loading="lazy" data-parallax="0.08"></div>
+        <div class="contenido aparece">
+          <span class="etiqueta">Para tu trabajo</span>
           <h3>IA para el trabajo</h3>
-          <p class="para">Ahorra horas en tareas de oficina sin saber programar.</p>
+          <p class="promesa">Deja que la IA haga el primer borrador de correos, informes y planillas, y dedica tu tiempo a revisar y decidir. Sin saber programar.</p>
+          <div class="listas">
+            <div><h4>Es para ti si…</h4><ul>
+              <li>Pasas buena parte del día escribiendo correos o armando informes.</li>
+              <li>Las planillas te quitan más tiempo del que quisieras.</li>
+              <li>En tu trabajo ya se habla de IA y no quieres quedarte atrás.</li></ul></div>
+            <div><h4>Al terminar vas a poder…</h4><ul>
+              <li>Redactar y corregir correos con el tono adecuado.</li>
+              <li>Resumir y comparar documentos largos.</li>
+              <li>Pedirle fórmulas y gráficos, entendiendo lo que hace.</li>
+              <li>Saber qué información de tu empresa no compartir.</li></ul></div>
+          </div>
           <details><summary>Temario · 4 clases de 2 h</summary><ol>
             <li>Correos y mensajes: redactar, responder y corregir el tono.</li>
             <li>Documentos e informes: resumir, comparar y armar presentaciones.</li>
             <li>Planillas: fórmulas, ordenar datos y gráficos explicados por la IA.</li>
             <li>Reuniones y organización, y qué información no compartir.</li></ol></details>
-          <div class="precio">Online: <b>$59.990 CLP</b> · USD 65<br>Presencial: <b>$79.990 CLP</b></div>
-          <button class="btn" type="button" data-elegir="IA para el trabajo">Preinscribirme</button>
-        </article>
-        <article class="card" data-curso="IA para emprender">
+          <div class="precio">
+            <div class="montos">Online <b>$59.990 CLP</b><span class="detalle">USD 65 fuera de Chile · presencial $79.990 CLP</span></div>
+            <button class="btn" type="button" data-elegir="IA para el trabajo">Preinscribirme</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="curso-fila" id="curso-emprender" data-curso="IA para emprender">
+        <div class="foto aparece"><img src="/assets/cursos-emprender.webp" width="1400" height="1045" alt="Una emprendedora fotografía una torta en su pastelería para publicarla en redes" loading="lazy" data-parallax="0.08"></div>
+        <div class="contenido aparece">
+          <span class="etiqueta">Para tu negocio</span>
           <h3>IA para emprender</h3>
-          <p class="para">Para quienes tienen o quieren tener un negocio o un emprendimiento.</p>
+          <p class="promesa">Usa la IA como un equipo de apoyo para tu negocio: ideas, redes sociales, atención a clientes y números simples.</p>
+          <div class="listas">
+            <div><h4>Es para ti si…</h4><ul>
+              <li>Tienes un emprendimiento y haces casi todo tú.</li>
+              <li>Publicar en redes te cuesta o lo dejas para después.</li>
+              <li>Respondes las mismas preguntas de clientes una y otra vez.</li></ul></div>
+            <div><h4>Al terminar vas a poder…</h4><ul>
+              <li>Armar un calendario de publicaciones con textos e imágenes.</li>
+              <li>Tener respuestas listas para tus clientes y un catálogo ordenado.</li>
+              <li>Calcular precios y costos, y salir con un plan de 30 días.</li></ul></div>
+          </div>
           <details><summary>Temario · 4 clases de 2 h</summary><ol>
             <li>Ideas, nombre y propuesta de valor con ayuda de la IA.</li>
             <li>Redes sociales: textos, calendario de publicaciones e imágenes.</li>
             <li>Atención a clientes: respuestas, catálogo y preguntas frecuentes.</li>
             <li>Números simples: precios, costos y un plan de 30 días.</li></ol></details>
-          <div class="precio">Online: <b>$59.990 CLP</b> · USD 65<br>Presencial: <b>$79.990 CLP</b></div>
-          <button class="btn" type="button" data-elegir="IA para emprender">Preinscribirme</button>
-        </article>
-      </div>
-      <p class="nota">¿Empresa, colegio, municipio o grupo? Armamos cursos a medida. Indícalo en la preinscripción.</p>
+          <div class="precio">
+            <div class="montos">Online <b>$59.990 CLP</b><span class="detalle">USD 65 fuera de Chile · presencial $79.990 CLP</span></div>
+            <button class="btn" type="button" data-elegir="IA para emprender">Preinscribirme</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="taller aparece" id="curso-taller" data-curso="Taller gratuito: ¿Qué es la IA?">
+        <div>
+          <span class="etiqueta">¿Todavía no te decides?</span>
+          <h3>Taller gratuito: ¿Qué es la IA?</h3>
+          <p>45 minutos online para perderle el miedo, ver qué puede hacer la IA y elegir tu curso. <span class="gratis">Gratis</span>, en vivo y sin compromiso.</p>
+        </div>
+        <button class="btn sec" type="button" data-elegir="Taller gratuito: ¿Qué es la IA?">Quiero ir al taller</button>
+      </article>
+      <p class="aparece nota" style="margin-top:1.2rem">Precios de preventa de lanzamiento. Pagas recién cuando confirmamos tu grupo y tu horario.</p>
     </div></section>
 
-    <section id="modalidades"><div class="wrap">
-      <h2>Modalidades</h2>
-      <div class="grid">
-        <div class="card"><h3>💻 Online en vivo</h3><p class="para">Clases por videollamada con un instructor, hasta 20 personas. Desde cualquier país hispanohablante: publicamos el horario de Chile y, al confirmar tu cupo, te enviamos el de tu país. Incluye la grabación de cada clase.</p></div>
-        <div class="card"><h3>📍 Presencial en Santiago</h3><p class="para">Grupos de hasta 12 personas, con práctica guiada en tu propio celular o notebook. El lugar exacto se confirma antes del inicio.</p></div>
-        <div class="card"><h3>🤝 Mixta (Abu aprende IA)</h3><p class="para">Solo en Santiago. La primera clase es presencial, con grupo pequeño; el lugar está por confirmar. Las demás son online en vivo. Necesitas computador.</p></div>
+    <section class="banda" aria-label="Cómo son las clases">
+      <div class="fondo" data-parallax="0.22"><img src="/assets/cursos-presencial.webp" width="1600" height="1062" alt="" loading="lazy"></div>
+      <div class="wrap"><blockquote class="aparece">Aprendes haciendo. <span>Cada clase termina con algo resuelto de tu propia vida o trabajo.</span></blockquote></div>
+    </section>
+
+    <section class="bloque" id="modalidades"><div class="wrap">
+      <div class="titular aparece">
+        <span class="kicker">Modalidades</span>
+        <h2>Desde tu casa o en la sala, siempre en vivo.</h2>
       </div>
+      <div class="modalidades aparece">
+        <div class="modalidad"><span class="n">01</span><h3>Online en vivo</h3><p>Clases por videollamada con un instructor, hasta 20 personas. Desde cualquier país hispanohablante: publicamos el horario de Chile y, al confirmar tu cupo, te enviamos el de tu país. Incluye la grabación de cada clase.</p></div>
+        <div class="modalidad"><span class="n">02</span><h3>Presencial en Santiago</h3><p>Grupos de hasta 12 personas, con práctica guiada en tu propio celular o notebook. El lugar exacto se confirma antes del inicio.</p></div>
+        <div class="modalidad"><span class="n">03</span><h3>Mixta · Abu aprende IA</h3><p>Solo en Santiago. La primera clase es presencial, con grupo pequeño; el lugar está por confirmar. Las demás son online en vivo. Necesitas computador.</p></div>
+      </div>
+      <div class="foto-ancha aparece"><img src="/assets/cursos-online.webp" width="1600" height="1062" alt="Una persona sigue una clase online en vivo desde su casa, con un cuaderno de apuntes" loading="lazy" data-parallax="0.06"></div>
     </div></section>
 
-    <section id="como"><div class="wrap">
-      <h2>Cómo funciona</h2>
-      <ol class="pasos">
-        <li><b>Te preinscribes</b> en menos de un minuto. No pagas nada todavía.</li>
-        <li><b>Te escribimos</b> con las fechas, el horario y el lugar cuando se completa tu grupo.</li>
-        <li><b>Confirmas y pagas</b> para asegurar tu cupo. Si las fechas no te sirven, no pagas nada.</li>
+    <section class="bloque" id="como" style="padding-top:0"><div class="wrap">
+      <div class="titular aparece">
+        <span class="kicker">Cómo funciona</span>
+        <h2>Reserva hoy, decide con las fechas en la mano.</h2>
+      </div>
+      <ol class="pasos aparece">
+        <li><b>Te preinscribes</b>En menos de un minuto. No pagas nada todavía.</li>
+        <li><b>Te escribimos</b>Con las fechas, el horario y el lugar cuando se completa tu grupo.</li>
+        <li><b>Confirmas y pagas</b>Para asegurar tu cupo. Si las fechas no te sirven, no pagas nada.</li>
       </ol>
+      <div class="empresas aparece">
+        <p><b>¿Empresa, colegio, municipio o grupo?</b> Armamos cursos a medida, en tu oficina o por videollamada, con ejemplos de tu propio rubro.</p>
+        <button class="btn sec" type="button" data-elegir="Curso a medida para mi empresa o grupo">Pedir un curso a medida</button>
+      </div>
     </div></section>
 
-    <section id="inscripcion"><div class="wrap">
-      <h2>Preinscripción</h2>
-      <form id="preinscripcion" novalidate>
-        <label>Nombre<input name="nombre" autocomplete="name" required></label>
-        <label>Correo<input name="correo" type="email" autocomplete="email" required></label>
+    <section id="inscripcion" class="bloque"><div class="wrap inscripcion">
+      <div class="lado aparece">
+        <span class="kicker">Preinscripción</span>
+        <h2>Reserva tu cupo de preventa.</h2>
+        <p>Toma menos de un minuto. Te contactamos nosotros con las fechas y recién ahí decides.</p>
+        <ul class="despues">
+          <li><span>01</span>Elige tu curso y cómo quieres tomarlo.</li>
+          <li><span>02</span>Envía el mensaje por WhatsApp o por correo, ya viene escrito.</li>
+          <li><span>03</span>Te respondemos con fechas, horario y forma de pago.</li>
+        </ul>
+        <p class="contacto-directo">¿Prefieres conversar? Escríbenos a <a href="https://wa.me/56995391961">WhatsApp +56 9 9539 1961</a> o a <a href="mailto:clientes@mmjsystems.cl">clientes@mmjsystems.cl</a>.</p>
+      </div>
+      <form id="preinscripcion" class="aparece" novalidate>
+        <div class="doble">
+          <label>Nombre<input name="nombre" autocomplete="name" required></label>
+          <label>Correo<input name="correo" type="email" autocomplete="email" required></label>
+        </div>
         <label>País<input name="pais" autocomplete="country-name" placeholder="Chile, México, España…"></label>
         <label>Curso
           <select name="curso" required>
@@ -197,29 +512,51 @@
           <label><input type="radio" name="modalidad" value="presencial"> Presencial en Santiago</label>
           <label><input type="radio" name="modalidad" value="mixta"> Mixta (Abu aprende IA, solo en Santiago: 1.ª clase presencial y el resto online)</label>
         </div></fieldset>
-        <label>Comentario (opcional)<textarea name="comentario" rows="3" placeholder="Horario que te acomoda, dudas…"></textarea></label>
-        <button class="btn wa" type="button" id="btn-whatsapp" hidden>Enviar por WhatsApp</button>
-        <button class="btn sec" type="submit">Enviar por correo</button>
+        <label>Comentario (opcional)<textarea name="comentario" rows="3" placeholder="Horario que te acomoda, si inscribes a otra persona, dudas…"></textarea></label>
+        <div class="envios">
+          <button class="btn wa" type="button" id="btn-whatsapp" hidden>Enviar por WhatsApp</button>
+          <button class="btn sec" type="submit">Enviar por correo</button>
+        </div>
         <p id="form-estado" role="status" aria-live="polite"></p>
         <p class="nota">Al enviar se abre tu WhatsApp o tu correo con el mensaje listo para nosotros. Esta página no guarda tus datos; solo los usamos para contactarte sobre el curso.</p>
       </form>
     </div></section>
 
-    <section id="preguntas" class="faq"><div class="wrap">
-      <h2>Preguntas frecuentes</h2>
-      <details><summary>¿Necesito saber computación?</summary><p>No. Basta con usar WhatsApp y un navegador. Partimos desde cero.</p></details>
-      <details><summary>¿Soy muy grande para aprender esto?</summary><p>No. Nunca es tarde. Abu aprende IA está pensado para personas grandes: vamos de a poco, en grupos pequeños y con ejemplos de tu vida. Puedes preguntar todas las veces que quieras.</p></details>
-      <details><summary>¿Y si echo a perder algo?</summary><p>Mientras solo conversas con la IA, ella no borra ni envía nada por su cuenta. En la primera clase practicamos juntos, paso a paso, y te enseñamos los cuidados importantes: qué permisos no activar, no dar datos personales ni pagar sin revisar, y cuándo verificar lo que te responde.</p></details>
-      <details><summary>¿Qué necesito para el curso?</summary><p>Un celular o computador con internet (en Abu aprende IA, un computador). Las herramientas que usamos tienen versión gratuita.</p></details>
-      <details><summary>¿Y si me pierdo una clase?</summary><p>En los cursos online queda la grabación. En los presenciales te enviamos el material.</p></details>
-      <details><summary>¿Cómo pago desde fuera de Chile?</summary><p>Al confirmar tu cupo te enviamos un link de pago en dólares.</p></details>
-      <details><summary>¿Quién hace las clases?</summary><p>El equipo de MMJ Systems, una empresa chilena que desarrolla software y automatiza procesos con inteligencia artificial. Abu aprende IA lo dictamos junto a una capacitadora con experiencia acompañando a personas grandes.</p></details>
+    <section id="preguntas" class="bloque"><div class="wrap">
+      <div class="titular aparece"><span class="kicker">Preguntas frecuentes</span><h2>Lo que más nos preguntan.</h2></div>
+      <div class="faq aparece">
+        <details><summary>¿Necesito saber computación?</summary><p>No. Basta con usar WhatsApp y un navegador. Partimos desde cero.</p></details>
+        <details><summary>¿Soy muy grande para aprender esto?</summary><p>No. Nunca es tarde. Abu aprende IA está pensado para personas grandes: vamos de a poco, en grupos pequeños y con ejemplos de tu vida. Puedes preguntar todas las veces que quieras.</p></details>
+        <details><summary>¿Y si echo a perder algo?</summary><p>Mientras solo conversas con la IA, ella no borra ni envía nada por su cuenta. En la primera clase practicamos juntos, paso a paso, y te enseñamos los cuidados importantes: qué permisos no activar, no dar datos personales ni pagar sin revisar, y cuándo verificar lo que te responde.</p></details>
+        <details><summary>¿Puedo inscribir a otra persona?</summary><p>Sí. Llena el formulario con tus datos y cuéntanos en el comentario a quién inscribes. Te escribimos a ti para coordinar.</p></details>
+        <details><summary>¿Qué necesito para el curso?</summary><p>Un celular o computador con internet (en Abu aprende IA, un computador). Las herramientas que usamos tienen versión gratuita.</p></details>
+        <details><summary>¿Y si me pierdo una clase?</summary><p>En los cursos online queda la grabación. En los presenciales te enviamos el material.</p></details>
+        <details><summary>¿Qué pasa si no se completa mi grupo?</summary><p>Te avisamos y no pagas nada. Como pagas recién al confirmar fecha y horario, no arriesgas tu dinero por preinscribirte.</p></details>
+        <details><summary>¿Cómo pago desde fuera de Chile?</summary><p>Al confirmar tu cupo te enviamos un link de pago en dólares.</p></details>
+        <details><summary>¿Quién hace las clases?</summary><p>El equipo de MMJ Systems, una empresa chilena que desarrolla software y automatiza procesos con inteligencia artificial. Abu aprende IA lo dictamos junto a una capacitadora con experiencia acompañando a personas grandes.</p></details>
+      </div>
+    </div></section>
+
+    <section class="bloque cierre"><div class="wrap">
+      <span class="kicker">Preventa abierta</span>
+      <h2>Las primeras clases parten en enero de 2027.</h2>
+      <p>Reserva tu cupo hoy y decide cuando tengas las fechas. Si no te acomodan, no pagas nada.</p>
+      <div class="acciones">
+        <a class="btn flecha" href="#inscripcion">Reservar mi cupo</a>
+        <a class="btn claro" href="#elige">Ver los cursos</a>
+      </div>
     </div></section>
   </main>
 
   <footer><div class="wrap">
-    IA desde Cero es un servicio de <a href="https://mmjsystems.cl/">MMJ Systems</a> · <a href="mailto:clientes@mmjsystems.cl">clientes@mmjsystems.cl</a> · <a href="https://wa.me/56995391961">WhatsApp +56 9 9539 1961</a>
+    <span>IA desde Cero es un servicio de <a href="https://mmjsystems.cl/">MMJ Systems</a> · <a href="mailto:clientes@mmjsystems.cl">clientes@mmjsystems.cl</a> · <a href="https://wa.me/56995391961">WhatsApp +56 9 9539 1961</a></span>
+    <span>Fotografías ilustrativas.</span>
   </div></footer>
+
+  <div class="barra-movil" id="barra-movil" aria-hidden="true">
+    <span>Preventa abierta<br>No pagas hasta confirmar</span>
+    <a class="btn sm" href="#inscripcion" tabindex="-1">Reservar cupo</a>
+  </div>
   <script src="/cursos/cursos.js" defer></script>
 </body>
 </html>
