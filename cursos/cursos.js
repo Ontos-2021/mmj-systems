@@ -17,6 +17,14 @@
     return errores;
   }
 
+  // Aviso (no bloquea): Abu es solo en Chile porque la 1.ª clase es presencial.
+  function avisoPais(d) {
+    if (limpiar(d.curso) !== ABU) return '';
+    var p = limpiar(d.pais).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z ]/g, ' ');
+    if (!p || /\bchile\b/.test(p) || /^ *cl *$/.test(p)) return '';
+    return 'Ojo: Abu aprende IA por ahora es solo en Chile (la primera clase es presencial). Si inscribes a alguien que vive en Chile, igual te contactamos para coordinar.';
+  }
+
   function construirMensaje(d) {
     return {
       asunto: 'Preinscripción IA desde Cero: ' + limpiar(d.curso),
@@ -82,7 +90,7 @@
   }
 
   var api = { validar: validar, construirMensaje: construirMensaje, mailtoUrl: mailtoUrl, whatsappUrl: whatsappUrl,
-    modalidadPara: modalidadPara, estadoModalidades: estadoModalidades, cursoDesdeUrl: cursoDesdeUrl,
+    modalidadPara: modalidadPara, estadoModalidades: estadoModalidades, cursoDesdeUrl: cursoDesdeUrl, avisoPais: avisoPais,
     desplazamientoParallax: desplazamientoParallax };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
 
@@ -109,11 +117,12 @@
       if (campo) campo.focus();
       return;
     }
+    var aviso = avisoPais(d);
     if (canal === 'wa') {
-      estado.textContent = 'Abriendo WhatsApp con tu mensaje listo…';
+      estado.textContent = 'Abriendo WhatsApp con tu mensaje listo…' + (aviso ? ' ' + aviso : '');
       window.open(whatsappUrl(d), '_blank', 'noopener');
     } else {
-      estado.textContent = 'Abrimos tu correo con el mensaje listo: solo tienes que enviarlo. Si no se abre, escríbenos a ' + DESTINO + '.';
+      estado.textContent = 'Abrimos tu correo con el mensaje listo: solo tienes que enviarlo. Si no se abre, escríbenos a ' + DESTINO + '.' + (aviso ? ' ' + aviso : '');
       window.location.href = mailtoUrl(d);
     }
   }

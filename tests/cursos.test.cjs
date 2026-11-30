@@ -39,6 +39,13 @@ test('Abu no bloquea por país (un nieto de afuera puede inscribir a su abuelo) 
   assert.deepStrictEqual(c.validar({ ...abu, pais: '' }), []);
   assert.match(c.construirMensaje(abu).cuerpo, /presencial en Santiago, lugar por confirmar/);
 });
+test('avisoPais: avisa sin bloquear si Abu viene de fuera de Chile; acepta variantes de Chile', () => {
+  const abu = { ...ok, curso: 'Abu aprende IA', modalidad: 'mixta' };
+  for (const p of ['Chile', 'Chile.', 'Santiago, Chile', ' CHILE ', 'CL', '']) assert.strictEqual(c.avisoPais({ ...abu, pais: p }), '', p);
+  assert.match(c.avisoPais({ ...abu, pais: 'España' }), /solo en Chile/);
+  assert.deepStrictEqual(c.validar({ ...abu, pais: 'España' }), []);
+  assert.strictEqual(c.avisoPais({ ...ok, pais: 'España' }), '');
+});
 test('estadoModalidades: Abu deshabilita online y presencial; otro curso deshabilita mixta', () => {
   assert.deepStrictEqual(c.estadoModalidades('Abu aprende IA', 'presencial'),
     { marcada: 'mixta', deshabilitadas: ['online', 'presencial'] });
