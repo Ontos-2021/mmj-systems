@@ -12,7 +12,7 @@
     if (limpiar(d.nombre).length < 2) errores.push('nombre');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(limpiar(d.correo))) errores.push('correo');
     if (!limpiar(d.curso)) errores.push('curso');
-    if (['online', 'presencial', 'mixta'].indexOf(d.modalidad) < 0) errores.push('modalidad');
+    if (['online', 'mixta'].indexOf(d.modalidad) < 0) errores.push('modalidad');
     else if ((limpiar(d.curso) === ABU) !== (d.modalidad === 'mixta')) errores.push('modalidad');
     return errores;
   }
@@ -34,7 +34,7 @@
         'Correo: ' + limpiar(d.correo),
         'País: ' + (limpiar(d.pais) || 'No indicado'),
         'Curso: ' + limpiar(d.curso),
-        'Modalidad: ' + ({ presencial: 'Presencial (Santiago)', mixta: 'Mixta (1.ª clase presencial en Santiago, lugar por confirmar; resto online)' }[d.modalidad] || 'Online en vivo'),
+        'Modalidad: ' + ({ mixta: 'Mixta (1.ª clase presencial en Santiago, lugar por confirmar; resto online)' }[d.modalidad] || 'Online en vivo'),
         'Comentario: ' + (limpiar(d.comentario) || '—')
       ].join('\n')
     };
@@ -53,13 +53,13 @@
 
   function modalidadPara(curso, actual) {
     if (curso === ABU) return 'mixta';
-    return actual === 'mixta' || !actual ? 'online' : actual;
+    return 'online'; // Por ahora los demás cursos son solo online (decisión de José, 30-11-2026).
   }
 
   // Qué radio queda marcado y cuáles se deshabilitan según el curso elegido.
   function estadoModalidades(curso, actual) {
     var marcada = modalidadPara(curso, actual);
-    var deshabilitadas = ['online', 'presencial', 'mixta'].filter(function (v) {
+    var deshabilitadas = ['online', 'mixta'].filter(function (v) {
       return (marcada === 'mixta') !== (v === 'mixta');
     });
     return { marcada: marcada, deshabilitadas: deshabilitadas };

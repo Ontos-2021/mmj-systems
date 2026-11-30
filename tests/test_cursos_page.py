@@ -37,6 +37,11 @@ class PaginaCursos(unittest.TestCase):
         for palabra in ("boleta", "factura", "sii"):
             self.assertNotRegex(HTML.lower(), r"\b" + palabra + r"\b")
 
+    def test_otros_cursos_solo_online(self):
+        # Decisión de José (30-11-2026): por ahora solo Abu tiene clase presencial
+        self.assertFalse(find("input", name="modalidad", value="presencial"))
+        self.assertNotIn("presencial $", HTML)
+
     def test_abu_modalidad_mixta_y_temario(self):
         self.assertTrue(find("input", name="modalidad", value="mixta"))
         self.assertTrue(find("article", id="curso-abu"))

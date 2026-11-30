@@ -25,7 +25,8 @@ test('modalidad mixta es válida y se describe en el mensaje', () => {
 test('Abu aprende IA fuerza modalidad mixta y otro curso la devuelve a online', () => {
   assert.strictEqual(c.modalidadPara('Abu aprende IA', 'online'), 'mixta');
   assert.strictEqual(c.modalidadPara('IA para el trabajo', 'mixta'), 'online');
-  assert.strictEqual(c.modalidadPara('IA para el trabajo', 'presencial'), 'presencial');
+  assert.strictEqual(c.modalidadPara('IA para el trabajo', 'presencial'), 'online');
+  assert.deepStrictEqual(c.validar({ ...ok, modalidad: 'presencial' }), ['modalidad']);
 });
 test('Abu exige modalidad mixta y la mixta es solo para Abu', () => {
   const abu = { ...ok, pais: 'Chile', curso: 'Abu aprende IA' };
@@ -48,13 +49,13 @@ test('avisoPais: avisa sin bloquear si Abu viene de fuera de Chile; acepta varia
 });
 test('estadoModalidades: Abu deshabilita online y presencial; otro curso deshabilita mixta', () => {
   assert.deepStrictEqual(c.estadoModalidades('Abu aprende IA', 'presencial'),
-    { marcada: 'mixta', deshabilitadas: ['online', 'presencial'] });
+    { marcada: 'mixta', deshabilitadas: ['online'] });
   assert.deepStrictEqual(c.estadoModalidades('IA para el trabajo', 'mixta'),
     { marcada: 'online', deshabilitadas: ['mixta'] });
   assert.deepStrictEqual(c.estadoModalidades('', null), { marcada: 'online', deshabilitadas: ['mixta'] });
 });
-test('presencial indica Santiago', () =>
-  assert.match(c.construirMensaje({ ...ok, modalidad: 'presencial' }).cuerpo, /Presencial \(Santiago\)/));
+test('los demás cursos son solo online por ahora (decisión de José 30-11)', () =>
+  assert.match(c.construirMensaje(ok).cuerpo, /Modalidad: Online en vivo/));
 test('WhatsApp va al número de MMJ con el mensaje codificado', () => {
   const u = c.whatsappUrl(ok);
   assert.ok(u.startsWith('https://wa.me/56995391961?text='));
