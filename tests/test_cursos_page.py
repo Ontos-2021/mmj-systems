@@ -43,9 +43,10 @@ class PaginaCursos(unittest.TestCase):
         self.assertTrue(find("a", href="#curso-abu", **{"data-abrir": "curso-abu"}))
 
     def test_abu_precio_y_alcance(self):
-        self.assertIn("$49.990 CLP</b> · solo en Chile", HTML)
-        # «solo en Chile» también en el destacado, la modalidad mixta, la opción y el radio
-        self.assertGreaterEqual(HTML.lower().count("solo en chile"), 5)
+        self.assertIn("$49.990 CLP</b> · solo en Santiago", HTML)
+        # Decisión de José (30-11): la parte presencial de Abu es solo en Santiago, lugar por confirmar
+        self.assertGreaterEqual(HTML.lower().count("solo en santiago"), 5)
+        self.assertNotIn("solo en chile", HTML.lower())
 
     def test_radios_deshabilitados_se_distinguen(self):
         self.assertIn(".radios label:has(input:disabled)", HTML)

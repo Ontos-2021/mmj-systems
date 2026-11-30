@@ -14,8 +14,6 @@
     if (!limpiar(d.curso)) errores.push('curso');
     if (['online', 'presencial', 'mixta'].indexOf(d.modalidad) < 0) errores.push('modalidad');
     else if ((limpiar(d.curso) === ABU) !== (d.modalidad === 'mixta')) errores.push('modalidad');
-    var pais = limpiar(d.pais).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-    if (limpiar(d.curso) === ABU && pais && pais !== 'chile') errores.push('pais');
     return errores;
   }
 
@@ -28,7 +26,7 @@
         'Correo: ' + limpiar(d.correo),
         'País: ' + (limpiar(d.pais) || 'No indicado'),
         'Curso: ' + limpiar(d.curso),
-        'Modalidad: ' + ({ presencial: 'Presencial (Santiago)', mixta: 'Mixta (1.ª clase presencial, lugar a confirmar; resto online)' }[d.modalidad] || 'Online en vivo'),
+        'Modalidad: ' + ({ presencial: 'Presencial (Santiago)', mixta: 'Mixta (1.ª clase presencial en Santiago, lugar por confirmar; resto online)' }[d.modalidad] || 'Online en vivo'),
         'Comentario: ' + (limpiar(d.comentario) || '—')
       ].join('\n')
     };
@@ -69,8 +67,7 @@
   var estado = document.getElementById('form-estado');
   var btnWa = document.getElementById('btn-whatsapp');
   if (btnWa && WHATSAPP) btnWa.hidden = false;
-  var etiquetas = { nombre: 'tu nombre', correo: 'tu correo', curso: 'el curso', modalidad: 'la modalidad',
-    pais: 'el país (Abu aprende IA por ahora es solo en Chile)' };
+  var etiquetas = { nombre: 'tu nombre', correo: 'tu correo', curso: 'el curso', modalidad: 'la modalidad' };
 
   function datos() {
     var f = new FormData(form);
