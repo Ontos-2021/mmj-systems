@@ -1,0 +1,86 @@
+(function () {
+  'use strict';
+  var DESTINO = 'clientes@mmjsystems.cl';
+  var WHATSAPP = '56996391961'; // Solo dígitos con código de país. Vacío = sin botón.
+
+  function limpiar(v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, 300); }
+
+  function validar(d) {
+    var errores = [];
+    if (limpiar(d.nombre).length < 2) errores.push('nombre');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(limpiar(d.correo))) errores.push('correo');
+    if (!limpiar(d.curso)) errores.push('curso');
+    if (d.modalidad !== 'online' && d.modalidad !== 'presencial') errores.push('modalidad');
+    return errores;
+  }
+
+  function construirMensaje(d) {
+    return {
+      asunto: 'Preinscripción IA desde Cero: ' + limpiar(d.curso),
+      cuerpo: [
+        'Hola, quiero preinscribirme.', '',
+        'Nombre: ' + limpiar(d.nombre),
+        'Correo: ' + limpiar(d.correo),
+        'País: ' + (limpiar(d.pais) || 'No indicado'),
+        'Curso: ' + limpiar(d.curso),
+        'Modalidad: ' + (d.modalidad === 'presencial' ? 'Presencial (Santiago)' : 'Online en vivo'),
+        'Comentario: ' + (limpiar(d.comentario) || '—')
+      ].join('\n')
+    };
+  }
+
+  function mailtoUrl(d) {
+    var m = construirMensaje(d);
+    return 'mailto:' + DESTINO + '?subject=' + encodeURIComponent(m.asunto) + '&body=' + encodeURIComponent(m.cuerpo);
+  }
+
+  function whatsappUrl(d) {
+    if (!WHATSAPP) return '';
+    var m = construirMensaje(d);
+    return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(m.asunto + '\n\n' + m.cuerpo);
+  }
+
+  var api = { validar: validar, construirMensaje: construirMensaje, mailtoUrl: mailtoUrl, whatsappUrl: whatsappUrl };
+  if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
+
+  document.documentElement.classList.remove('no-js');
+  var form = document.getElementById('preinscripcion');
+  if (!form) return;
+  var estado = document.getElementById('form-estado');
+  var btnWa = document.getElementById('btn-whatsapp');
+  if (btnWa && WHATSAPP) btnWa.hidden = false;
+  var etiquetas = { nombre: 'tu nombre', correo: 'tu correo', curso: 'el curso', modalidad: 'la modalidad' };
+
+  function datos() {
+    var f = new FormData(form);
+    return { nombre: f.get('nombre'), correo: f.get('correo'), pais: f.get('pais'),
+      curso: f.get('curso'), modalidad: f.get('modalidad'), comentario: f.get('comentario') };
+  }
+
+  function enviar(canal) {
+    var d = datos();
+    var err = validar(d);
+    if (err.length) {
+      estado.textContent = 'Revisa ' + err.map(function (e) { return etiquetas[e]; }).join(', ') + '.';
+      var campo = form.querySelector('[name="' + err[0] + '"]');
+      if (campo) campo.focus();
+      return;
+    }
+    if (canal === 'wa') {
+      estado.textContent = 'Abriendo WhatsApp con tu mensaje listo…';
+      window.open(whatsappUrl(d), '_blank', 'noopener');
+    } else {
+      estado.textContent = 'Abrimos tu correo con el mensaje listo: solo tienes que enviarlo. Si no se abre, escríbenos a ' + DESTINO + '.';
+      window.location.href = mailtoUrl(d);
+    }
+  }
+
+  form.addEventListener('submit', function (e) { e.preventDefault(); enviar('mail'); });
+  if (btnWa) btnWa.addEventListener('click', function () { enviar('wa'); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-elegir]'), function (b) {
+    b.addEventListener('click', function () {
+      form.querySelector('[name="curso"]').value = b.getAttribute('data-elegir');
+      document.getElementById('inscripcion').scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+})();
