@@ -95,9 +95,13 @@
     var curso = form.querySelector('[name="curso"]').value;
     var marcada = form.querySelector('[name="modalidad"]:checked');
     var nueva = modalidadPara(curso, marcada ? marcada.value : 'online');
+    Array.prototype.forEach.call(form.querySelectorAll('[name="modalidad"]'), function (r) {
+      r.disabled = (nueva === 'mixta') !== (r.value === 'mixta');
+    });
     var radio = form.querySelector('[name="modalidad"][value="' + nueva + '"]');
     if (radio) radio.checked = true;
   }
+  sincronizarModalidad();
   form.querySelector('[name="curso"]').addEventListener('change', sincronizarModalidad);
   Array.prototype.forEach.call(document.querySelectorAll('[data-abrir]'), function (a) {
     a.addEventListener('click', function () {
