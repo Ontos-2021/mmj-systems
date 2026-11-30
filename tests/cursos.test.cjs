@@ -47,7 +47,7 @@ test('avisoPais: avisa sin bloquear si Abu viene de fuera de Chile; acepta varia
   assert.deepStrictEqual(c.validar({ ...abu, pais: 'España' }), []);
   assert.strictEqual(c.avisoPais({ ...ok, pais: 'España' }), '');
 });
-test('estadoModalidades: Abu deshabilita online y presencial; otro curso deshabilita mixta', () => {
+test('estadoModalidades: Abu deshabilita online; otro curso deshabilita mixta', () => {
   assert.deepStrictEqual(c.estadoModalidades('Abu aprende IA', 'presencial'),
     { marcada: 'mixta', deshabilitadas: ['online'] });
   assert.deepStrictEqual(c.estadoModalidades('IA para el trabajo', 'mixta'),
