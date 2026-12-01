@@ -215,18 +215,6 @@
   window.addEventListener('resize', pedir);
   pintar();
 
-  // Aparición de bloques al entrar en pantalla
-  var aparecen = document.querySelectorAll('.aparece');
-  if ('IntersectionObserver' in window && !reducir) {
-    var io = new IntersectionObserver(function (entradas) {
-      entradas.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    Array.prototype.forEach.call(aparecen, function (el) { io.observe(el); });
-  } else {
-    Array.prototype.forEach.call(aparecen, function (el) { el.classList.add('visto'); });
-  }
   // La barra fija se oculta con el formulario a la vista, también con movimiento reducido.
   if ('IntersectionObserver' in window && seccionForm) {
     new IntersectionObserver(function (es) { formVisible = es[0].isIntersecting; alScroll(); }, { threshold: 0.05 })

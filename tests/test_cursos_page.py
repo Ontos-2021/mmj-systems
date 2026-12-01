@@ -119,6 +119,9 @@ class PaginaCursos(unittest.TestCase):
         self.assertIsNone(re.search(r"\.aparece\{[^}]*opacity:0", css))
         self.assertNotIn('loading="lazy"', HTML)
         self.assertNotIn("will-change", HTML)
+        js = (Path(__file__).resolve().parent.parent / "cursos" / "cursos.js").read_text(encoding="utf-8")
+        for fuente in (HTML, js):
+            self.assertNotIn("aparece", fuente)
 
     def test_sin_recursos_externos(self):
         for t, a in P.tags:
