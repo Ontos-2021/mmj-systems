@@ -155,6 +155,7 @@
     .banda{position:relative;min-height:clamp(22rem,60vw,36rem);display:flex;align-items:center;color:var(--white);overflow:hidden;background:var(--coffee)}
     .banda .fondo{position:absolute;inset:-15% 0;will-change:transform}
     .banda .fondo img{width:100%;height:100%;object-fit:cover}
+    @media(max-width:699px){.banda .fondo img{object-position:60% 50%}}
     .banda::after{content:"";position:absolute;inset:0;background:rgba(23,17,13,.62)}
     .banda .wrap{position:relative;z-index:1}
     .banda blockquote{margin:0;max-width:44rem;font:700 clamp(1.7rem,3.8vw,2.9rem)/1.15 var(--display);letter-spacing:-.02em}
