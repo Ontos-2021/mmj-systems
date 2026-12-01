@@ -111,6 +111,15 @@ class PaginaCursos(unittest.TestCase):
         ids = {a.get("id") for t, a in P.tags if t == "article"}
         self.assertTrue({d[1:] for d in destinos} <= ids)
 
+    def test_contenido_visible_sin_scroll(self):
+        # Las capturas de página completa (Safari en iPhone, vistas previas) no hacen scroll:
+        # nada puede depender del scroll para verse (decisión 30-11, tras el PDF de José).
+        import re
+        css = HTML.replace(" ", "")
+        self.assertIsNone(re.search(r"\.aparece\{[^}]*opacity:0", css))
+        self.assertNotIn('loading="lazy"', HTML)
+        self.assertNotIn("will-change", HTML)
+
     def test_sin_recursos_externos(self):
         for t, a in P.tags:
             self.assertFalse((a.get("src") or "").startswith("http"), a)

@@ -70,7 +70,7 @@
 
     /* Portada con parallax */
     .hero{position:relative;min-height:min(100svh,58rem);display:flex;align-items:flex-end;color:var(--white);overflow:hidden;background:var(--coffee)}
-    .hero .fondo{position:absolute;inset:-12% 0 -12%;will-change:transform}
+    .hero .fondo{position:absolute;inset:-12% 0 -12%}
     .hero .fondo img{width:100%;height:100%;object-fit:cover;object-position:60% 40%}
     .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,17,13,.88) 0%,rgba(23,17,13,.62) 45%,rgba(23,17,13,.15) 100%),linear-gradient(0deg,rgba(23,17,13,.7) 0%,rgba(23,17,13,0) 45%)}
     .hero .wrap{position:relative;z-index:1;width:100%;padding-top:calc(var(--header) + 4rem);padding-bottom:clamp(3rem,8vw,5.5rem)}
@@ -110,7 +110,7 @@
     .curso-fila:first-of-type{border-top:0;padding-top:0}
     @media(min-width:900px){.curso-fila{grid-template-columns:1fr 1fr;align-items:start}.curso-fila.inversa .foto{order:2}.curso-fila .foto{position:sticky;top:calc(var(--header) + 2rem)}}
     .foto{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3.3;background:var(--paper-deep)}
-    .foto img{position:absolute;inset:-9% 0;width:100%;height:118%;object-fit:cover;will-change:transform}
+    .foto img{position:absolute;inset:-9% 0;width:100%;height:118%;object-fit:cover}
     .contenido{display:grid;gap:1.25rem}
     .etiqueta{font:600 .78rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--clay)}
     .contenido h3{font-size:clamp(1.85rem,3.4vw,2.6rem)}
@@ -153,7 +153,7 @@
 
     /* Banda con parallax */
     .banda{position:relative;min-height:clamp(22rem,60vw,36rem);display:flex;align-items:center;color:var(--white);overflow:hidden;background:var(--coffee)}
-    .banda .fondo{position:absolute;inset:-15% 0;will-change:transform}
+    .banda .fondo{position:absolute;inset:-15% 0}
     .banda .fondo img{width:100%;height:100%;object-fit:cover}
     @media(max-width:699px){.banda .fondo img{object-position:60% 50%}}
     .banda::after{content:"";position:absolute;inset:0;background:rgba(23,17,13,.62)}
@@ -175,7 +175,7 @@
     .modalidad p{color:var(--ink-soft);font-size:.98rem}
     .modalidad .n{font:700 .8rem/1 var(--sans);letter-spacing:.14em;color:var(--clay)}
     .foto-ancha{margin-top:1rem;border-radius:var(--r);overflow:hidden;aspect-ratio:21/9;position:relative;background:var(--paper-deep)}
-    .foto-ancha img{position:absolute;inset:-10% 0;width:100%;height:120%;object-fit:cover;will-change:transform}
+    .foto-ancha img{position:absolute;inset:-10% 0;width:100%;height:120%;object-fit:cover}
 
     /* Cómo funciona */
     .pasos{counter-reset:p;list-style:none;margin:0;padding:0;display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
@@ -239,12 +239,9 @@
     @media(min-width:900px){.barra-movil{display:none}}
     @media(max-width:899px){footer{padding-bottom:calc(5.5rem + env(safe-area-inset-bottom))}header.top.solido .btn.sm{display:none}}
 
-    /* Aparición al hacer scroll (solo con JS) */
-    html:not(.no-js) .aparece{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
-    html:not(.no-js) .aparece.visto{opacity:1;transform:none}
+    /* Sin aparición al hacer scroll: las capturas de página completa no hacen scroll y quedaban en blanco */
     @media (prefers-reduced-motion:reduce){
       html{scroll-behavior:auto}
-      html:not(.no-js) .aparece{opacity:1;transform:none;transition:none}
       .hero .fondo,.banda .fondo,.foto img,.foto-ancha img{transform:none!important}
       .perfil img{transition:none}
     }
@@ -294,19 +291,19 @@
       </div>
       <div class="perfiles">
         <a class="perfil aparece" href="#curso-abu" data-abrir="curso-abu">
-          <img src="/assets/cursos-abu.webp" width="1600" height="1195" alt="Una mujer mayor se ríe mientras usa un computador junto a una instructora" loading="lazy">
+          <img src="/assets/cursos-abu.webp" width="1600" height="1195" alt="Una mujer mayor se ríe mientras usa un computador junto a una instructora">
           <span class="txt"><span class="caso">Me cuesta la tecnología y quiero perderle el miedo</span><span class="curso">Abu aprende IA · personas grandes</span></span>
         </a>
         <a class="perfil aparece" href="#curso-dia">
-          <img src="/assets/cursos-dia.webp" width="1400" height="1045" alt="Una mujer le habla a su celular sentada en la mesa de su cocina" loading="lazy">
+          <img src="/assets/cursos-dia.webp" width="1400" height="1045" alt="Una mujer le habla a su celular sentada en la mesa de su cocina">
           <span class="txt"><span class="caso">Quiero usarla en mi vida diaria</span><span class="curso">IA para el día a día</span></span>
         </a>
         <a class="perfil aparece" href="#curso-trabajo">
-          <img src="/assets/cursos-trabajo.webp" width="1400" height="1045" alt="Dos compañeros de oficina revisan una planilla en un notebook" loading="lazy">
+          <img src="/assets/cursos-trabajo.webp" width="1400" height="1045" alt="Dos compañeros de oficina revisan una planilla en un notebook">
           <span class="txt"><span class="caso">Quiero hacer mi trabajo más rápido</span><span class="curso">IA para el trabajo</span></span>
         </a>
         <a class="perfil aparece" href="#curso-emprender">
-          <img src="/assets/cursos-emprender.webp" width="1400" height="1045" alt="La dueña de una pastelería fotografía uno de sus productos con el celular" loading="lazy">
+          <img src="/assets/cursos-emprender.webp" width="1400" height="1045" alt="La dueña de una pastelería fotografía uno de sus productos con el celular">
           <span class="txt"><span class="caso">Tengo, o quiero tener, un negocio</span><span class="curso">IA para emprender</span></span>
         </a>
       </div>
@@ -315,7 +312,7 @@
 
     <section id="abu" class="bloque" aria-labelledby="titulo-abu"><div class="wrap">
       <article class="curso-fila" id="curso-abu" data-curso="Abu aprende IA">
-        <div class="foto aparece"><img src="/assets/cursos-abu.webp" width="1600" height="1195" alt="Una abuela aprende a usar el computador acompañada por una instructora en un living" loading="lazy" data-parallax="0.08"></div>
+        <div class="foto aparece"><img src="/assets/cursos-abu.webp" width="1600" height="1195" alt="Una abuela aprende a usar el computador acompañada por una instructora en un living" data-parallax="0.08"></div>
         <div class="contenido aparece">
           <span class="etiqueta">Para personas grandes · nuevo</span>
           <h2 id="titulo-abu">Abu aprende IA</h2>
@@ -352,7 +349,7 @@
       </div>
 
       <article class="curso-fila" id="curso-dia" data-curso="IA para el día a día">
-        <div class="foto aparece"><img src="/assets/cursos-dia.webp" width="1400" height="1045" alt="Una mujer conversa con la IA desde su celular en la cocina, con un cuaderno y una taza de té" loading="lazy" data-parallax="0.08"></div>
+        <div class="foto aparece"><img src="/assets/cursos-dia.webp" width="1400" height="1045" alt="Una mujer conversa con la IA desde su celular en la cocina, con un cuaderno y una taza de té" data-parallax="0.08"></div>
         <div class="contenido aparece">
           <span class="etiqueta">Para tu vida diaria</span>
           <h3>IA para el día a día</h3>
@@ -380,7 +377,7 @@
       </article>
 
       <article class="curso-fila inversa" id="curso-trabajo" data-curso="IA para el trabajo">
-        <div class="foto aparece"><img src="/assets/cursos-trabajo.webp" width="1400" height="1045" alt="Un hombre y una compañera trabajan juntos en una planilla en una oficina" loading="lazy" data-parallax="0.08"></div>
+        <div class="foto aparece"><img src="/assets/cursos-trabajo.webp" width="1400" height="1045" alt="Un hombre y una compañera trabajan juntos en una planilla en una oficina" data-parallax="0.08"></div>
         <div class="contenido aparece">
           <span class="etiqueta">Para tu trabajo</span>
           <h3>IA para el trabajo</h3>
@@ -409,7 +406,7 @@
       </article>
 
       <article class="curso-fila" id="curso-emprender" data-curso="IA para emprender">
-        <div class="foto aparece"><img src="/assets/cursos-emprender.webp" width="1400" height="1045" alt="Una emprendedora fotografía una torta en su pastelería para publicarla en redes" loading="lazy" data-parallax="0.08"></div>
+        <div class="foto aparece"><img src="/assets/cursos-emprender.webp" width="1400" height="1045" alt="Una emprendedora fotografía una torta en su pastelería para publicarla en redes" data-parallax="0.08"></div>
         <div class="contenido aparece">
           <span class="etiqueta">Para tu negocio</span>
           <h3>IA para emprender</h3>
@@ -448,7 +445,7 @@
     </div></section>
 
     <section class="banda" aria-label="Cómo son las clases">
-      <div class="fondo" data-parallax="0.22"><img src="/assets/cursos-clase-online.webp" width="1600" height="900" alt="" loading="lazy"></div>
+      <div class="fondo" data-parallax="0.22"><img src="/assets/cursos-clase-online.webp" width="1600" height="900" alt=""></div>
       <div class="wrap"><blockquote class="aparece">Aprendes haciendo. <span>Cada clase termina con algo resuelto de tu propia vida o trabajo.</span></blockquote></div>
     </section>
 
@@ -461,7 +458,7 @@
         <div class="modalidad"><span class="n">01</span><h3>Online en vivo</h3><p>Clases por videollamada con un instructor, hasta 20 personas. Desde cualquier país hispanohablante: publicamos el horario de Chile y, al confirmar tu cupo, te enviamos el de tu país. Incluye la grabación de cada clase.</p></div>
         <div class="modalidad"><span class="n">02</span><h3>Mixta · Abu aprende IA</h3><p>Solo en Santiago. La primera clase es presencial, con grupo pequeño; el lugar está por confirmar. Las demás son online en vivo. Necesitas computador.</p></div>
       </div>
-      <div class="foto-ancha aparece"><img src="/assets/cursos-online.webp" width="1600" height="1062" alt="Una persona sigue una clase online en vivo desde su casa, con un cuaderno de apuntes" loading="lazy" data-parallax="0.06"></div>
+      <div class="foto-ancha aparece"><img src="/assets/cursos-online.webp" width="1600" height="1062" alt="Una persona sigue una clase online en vivo desde su casa, con un cuaderno de apuntes" data-parallax="0.06"></div>
     </div></section>
 
     <section class="bloque" id="como" style="padding-top:0"><div class="wrap">
