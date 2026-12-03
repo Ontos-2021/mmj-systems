@@ -105,6 +105,15 @@ class PaginaCursos(unittest.TestCase):
         for frase in ("testimonio", "nuestros alumnos", "alumnos felices"):
             self.assertNotIn(frase, HTML.lower())
 
+    def test_voz_de_any_autorizada(self):
+        # Any autorizó nombre, foto generada con IA y su texto (José, 03-12-2026)
+        self.assertIn('id="any"', HTML)
+        self.assertTrue(find("img", src="/assets/cursos-any.webp"))
+        self.assertIn("creada con inteligencia artificial a partir de sus fotos", HTML)
+        self.assertIn("más vigente que nunca", HTML)
+        # el texto citado no agrega cosas que ella no dijo
+        self.assertNotIn("todos los días", HTML.lower())
+
     def test_selector_por_perfil_lleva_a_cada_curso(self):
         destinos = {a.get("href") for t, a in P.tags if t == "a" and "perfil" in (a.get("class") or "")}
         self.assertEqual(destinos, {"#curso-abu", "#curso-dia", "#curso-trabajo", "#curso-emprender"})
