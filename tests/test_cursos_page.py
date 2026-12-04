@@ -106,8 +106,11 @@ class PaginaCursos(unittest.TestCase):
             self.assertNotIn(frase, HTML.lower())
 
     def test_voz_de_any_autorizada(self):
-        # Any autorizó nombre, foto generada con IA y su texto (José, 03-12-2026)
+        # Ana María (Any) aprobó por WhatsApp foto, texto y firma (José, 04-12-2026);
+        # en público aparece como «Ana María», no con su apodo
         self.assertIn('id="any"', HTML)
+        self.assertIn("Ana María, capacitadora de Abu aprende IA", HTML)
+        self.assertNotRegex(HTML, r"\bAny\b")
         self.assertTrue(find("img", src="/assets/cursos-any.webp"))
         self.assertIn("creada con inteligencia artificial a partir de sus fotos", HTML)
         self.assertIn("más vigente que nunca", HTML)
