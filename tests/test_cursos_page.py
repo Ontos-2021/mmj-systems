@@ -111,8 +111,11 @@ class PaginaCursos(unittest.TestCase):
         self.assertIn('id="any"', HTML)
         self.assertIn("Ana María, capacitadora de Abu aprende IA", HTML)
         self.assertNotRegex(HTML, r"\bAny\b")
-        self.assertTrue(find("img", src="/assets/cursos-any.webp"))
-        self.assertIn("creada con inteligencia artificial a partir de sus fotos", HTML)
+        # Cada uno con su propia foto, no juntos en una sola imagen (José, 09-12-2026)
+        self.assertTrue(find("img", src="/assets/cursos-ana-maria.webp"))
+        self.assertTrue(find("img", src="/assets/cursos-jose.webp"))
+        self.assertIn("<strong>José Mercado</strong>Fundador de MMJ Systems", HTML)
+        self.assertIn("Retratos creados o editados con inteligencia artificial", HTML)
         self.assertIn("más vigente que nunca", HTML)
         # el texto citado no agrega cosas que ella no dijo
         self.assertNotIn("todos los días", HTML.lower())

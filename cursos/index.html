@@ -136,9 +136,12 @@
     #abu .curso-fila{border-top:0;padding:0}
     #abu .voz{display:grid;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;margin-top:clamp(3rem,7vw,5rem);padding-top:clamp(2.5rem,6vw,4rem);border-top:1px solid var(--line-on-dark)}
     @media(min-width:900px){#abu .voz{grid-template-columns:1fr 1.1fr}}
-    #abu .voz figure{margin:0}
-    #abu .voz figure img{width:100%;border-radius:var(--r);aspect-ratio:3/2;object-fit:cover}
-    #abu .voz figcaption{margin-top:.6rem;font-size:.85rem;color:var(--on-dark)}
+    #abu .voz .equipo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.9rem,2.5vw,1.5rem)}
+    #abu .voz figure{margin:0;min-width:0}
+    #abu .voz figure img{width:100%;height:auto;border-radius:var(--r);aspect-ratio:1/1;object-fit:cover}
+    #abu .voz figcaption{margin-top:.7rem;font-size:.9rem;line-height:1.35;color:var(--on-dark)}
+    #abu .voz figcaption strong{display:block;color:var(--white);font-size:1.05rem}
+    #abu .voz .nota-ia{grid-column:1/-1;margin:0;font-size:.8rem;color:var(--on-dark)}
     #abu .voz h3{color:var(--white);font-size:clamp(1.6rem,3.4vw,2.4rem);margin:.6rem 0 1.2rem}
     #abu .voz blockquote{margin:0;font-size:1.12rem;line-height:1.65;color:var(--on-dark);border-left:3px solid var(--clay-light);padding-left:1.2rem}
     #abu .voz blockquote p+p{margin-top:.8rem}
@@ -349,12 +352,19 @@
         </div>
       </article>
       <div class="voz" id="any">
-        <figure>
-          <img src="/assets/cursos-any.webp" width="1200" height="800" alt="Retrato de Ana María generado con inteligencia artificial: sonríe frente a su notebook en un living">
-          <figcaption>Imagen de Ana María creada con inteligencia artificial a partir de sus fotos, con su autorización.</figcaption>
-        </figure>
+        <div class="equipo">
+          <figure>
+            <img src="/assets/cursos-ana-maria.webp" width="590" height="590" alt="Retrato de Ana María, capacitadora de Abu aprende IA, sonriendo frente a un fondo gris">
+            <figcaption><strong>Ana María</strong>Capacitadora de Abu aprende IA</figcaption>
+          </figure>
+          <figure>
+            <img src="/assets/cursos-jose.webp" width="800" height="800" alt="Retrato de José Mercado, fundador de MMJ Systems, frente a un fondo gris">
+            <figcaption><strong>José Mercado</strong>Fundador de MMJ Systems</figcaption>
+          </figure>
+          <p class="nota-ia">Retratos creados o editados con inteligencia artificial a partir de fotos reales, con autorización.</p>
+        </div>
         <div>
-          <span class="etiqueta">Quién te acompaña</span>
+          <span class="etiqueta">Quién hace las clases</span>
           <h3>A ella también le daba miedo</h3>
           <blockquote>
             <p>«Me daba miedo equivocarme, perder el tiempo, no poder seguir el ritmo de aprendizaje y mi lentitud para asimilar la información.</p>
