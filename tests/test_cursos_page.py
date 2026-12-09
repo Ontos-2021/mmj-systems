@@ -114,8 +114,10 @@ class PaginaCursos(unittest.TestCase):
         # Cada uno con su propia foto, no juntos en una sola imagen (José, 09-12-2026)
         self.assertTrue(find("img", src="/assets/cursos-ana-maria.webp"))
         self.assertTrue(find("img", src="/assets/cursos-jose.webp"))
-        self.assertIn("<strong>José Mercado</strong>Fundador de MMJ Systems", HTML)
-        self.assertIn("Retratos creados o editados con inteligencia artificial", HTML)
+        self.assertIn("<strong>José Mercado</strong> Fundador de MMJ Systems", HTML)
+        self.assertIn("Foto de José Mercado con el fondo editado con inteligencia artificial.", HTML)
+        # la foto de Ana María es real: la nota no la etiqueta como IA (Veedor R11)
+        self.assertNotIn("Retratos creados", HTML)
         self.assertIn("más vigente que nunca", HTML)
         # el texto citado no agrega cosas que ella no dijo
         self.assertNotIn("todos los días", HTML.lower())
