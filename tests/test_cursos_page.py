@@ -101,7 +101,7 @@ class PaginaCursos(unittest.TestCase):
 
     def test_fotos_declaradas_ilustrativas(self):
         # Las fotos son generadas: no se presentan como alumnos reales ni hay testimonios
-        self.assertIn("Fotografías ilustrativas", HTML)
+        self.assertIn("Fotografías ilustrativas, salvo las del equipo.", HTML)
         for frase in ("testimonio", "nuestros alumnos", "alumnos felices"):
             self.assertNotIn(frase, HTML.lower())
 
