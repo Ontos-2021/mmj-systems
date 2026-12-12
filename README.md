@@ -61,8 +61,7 @@ del navegador.
 - Las tres páginas tienen títulos, descripciones y canónicas propios, y se
   incluyen en `sitemap.xml`. El contenido está disponible sin JavaScript.
 - La portada declara `Organization` y `WebSite`; la página jurídica, `Service`;
-  la guía, `Article`. No se declaran precios ni datos de contacto no verificados,
-  salvo en el vertical de escuelas (ver abajo).
+  la guía, `Article`. No se declaran precios ni datos de contacto no verificados.
 - En Nginx, `www.mmjsystems.cl` redirige al dominio canónico y los demás hosts de
   vista previa reciben `X-Robots-Tag: noindex, nofollow`. El proxy debe preservar
   el encabezado `Host`; no bloquees el rastreo del HTML en `robots.txt`, para que
@@ -72,29 +71,12 @@ del navegador.
   impresiones, clics y consultas por página, filtrando Chile. No requiere
   instalar píxeles ni cookies.
 
-## Vertical escuelas
+## Vertical escuelas (dado de baja)
 
-- `escuelas/index.html` — «Planilla Aguinaldo Express» para sostenedores. Se
-  sirve en `https://escuelas.mmjsystems.cl/` (Coolify, bloque `server` propio en
-  `nginx.conf`) y también en `https://mmjsystems.cl/escuelas/` (GitHub Pages).
-  La canónica es el subdominio. Usa rutas desde la raíz (`/styles.css`,
-  `/assets/…`) para funcionar en ambos hosts.
-- Precio público ($5.990 IVA incluido por RBD) aprobado por José el 27-11-2026.
-  Se paga al recibir la planilla, con un link de pago de Mercado Pago que va en
-  la respuesta por correo (no se publica en la página).
-- Sin formulario: el contacto es por correo a clientes@mmjsystems.cl, para no
-  tocar los orígenes permitidos de `contact-api/`.
-- Infraestructura del subdominio:
-  - **DNS (Cloudflare):** registro `A escuelas → 46.62.144.39`, solo DNS, sin proxy.
-  - **Coolify:** la app «MMJ Systems Web» tiene el dominio `https://escuelas.mmjsystems.cl`
-    junto al de vista previa. El certificado lo emite Traefik (Let's Encrypt).
-  - **Publicar un cambio:** hacer push a `main` (GitHub Pages se actualiza solo) y
-    después lanzar un deploy de esa app en Coolify, porque no se despliega sola.
-  - **Si el candado no aparece** tras crear un registro DNS nuevo: Cloudflare guarda
-    hasta 30 minutos que el nombre no existía. Esperar y volver a lanzar el deploy.
-- La operación del servicio (convertidor, bandeja de pedidos, borradores y la
-  atención con Hermes) vive en un repositorio privado aparte, no en este repo
-  público, porque maneja datos personales de trabajadores.
+- El 11-12-2026 se dio de baja «Planilla Aguinaldo Express»: no llegaron pedidos.
+- `escuelas.mmjsystems.cl` y `/escuelas` redirigen (308) a la portada. Mientras el
+  dominio siga en Coolify, el certificado se mantiene; quitar el registro DNS
+  `A escuelas` y el dominio en Coolify es un paso aparte.
 
 ## Publicar
 
