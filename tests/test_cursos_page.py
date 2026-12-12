@@ -107,9 +107,9 @@ class PaginaCursos(unittest.TestCase):
 
     def test_voz_de_any_autorizada(self):
         # Ana María (Any) aprobó por WhatsApp foto, texto y firma (José, 04-12-2026);
-        # en público aparece como «Ana María», no con su apodo
+        # en público aparece como «Ana María Mercado», no con su apodo
         self.assertIn('id="any"', HTML)
-        self.assertIn("Ana María, capacitadora de Abu aprende IA", HTML)
+        self.assertIn("Ana María Mercado, capacitadora de Abu aprende IA", HTML)
         self.assertNotRegex(HTML, r"\bAny\b")
         # Cada uno con su propia foto, no juntos en una sola imagen (José, 09-12-2026)
         self.assertTrue(find("img", src="/assets/cursos-ana-maria.webp"))
