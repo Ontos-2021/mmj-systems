@@ -101,7 +101,14 @@ class PaginaCursos(unittest.TestCase):
 
     def test_fotos_declaradas_ilustrativas(self):
         # Las fotos son generadas: no se presentan como alumnos reales ni hay testimonios
-        self.assertIn("Fotografías ilustrativas, salvo las del equipo.", HTML)
+        self.assertIn('Las escenas de portada, de Abu y de las clases online son ilustraciones generadas con IA. No muestran alumnos reales.', HTML)
+        self.assertNotIn('Fotografías ilustrativas, salvo las del equipo.', HTML)
+        for nombre in ('hero', 'abu', 'online'):
+            fotos = find('img', src=f'/assets/cursos-{nombre}.webp')
+            self.assertTrue(fotos)
+            for foto in fotos:
+                self.assertTrue(foto['alt'].startswith('Ilustración: '), foto['alt'])
+                self.assertNotRegex(foto['alt'].lower(), 'ejecutiva|instructor|profesional con experiencia')
         for frase in ("testimonio", "nuestros alumnos", "alumnos felices"):
             self.assertNotIn(frase, HTML.lower())
 
