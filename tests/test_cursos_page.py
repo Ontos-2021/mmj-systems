@@ -115,6 +115,14 @@ class PaginaCursos(unittest.TestCase):
         self.assertNotIn('reserva hoy', texto)
         self.assertIn('>Preinscribirme</a>', HTML)
 
+    def test_sin_promesas_sin_respaldo(self):
+        texto = HTML.lower()
+        self.assertNotIn('grabaci', texto)
+        self.assertNotIn('usd', texto)
+        self.assertNotIn('dólares', texto)
+        self.assertNotIn('fuera de chile</span>', texto)
+        self.assertIn('socio fundador de mmj systems', texto)
+
     def test_parallax_respeta_movimiento_reducido(self):
         self.assertTrue([a for t, a in P.tags if "data-parallax" in a])
         self.assertIn("prefers-reduced-motion:reduce", HTML.replace(" ", ""))
@@ -141,7 +149,7 @@ class PaginaCursos(unittest.TestCase):
         # Cada uno con su propia foto, no juntos en una sola imagen (José, 09-12-2026)
         self.assertTrue(find("img", src="/assets/cursos-ana-maria.webp"))
         self.assertTrue(find("img", src="/assets/cursos-jose.webp"))
-        self.assertIn("<strong>José Mercado</strong> Fundador de MMJ Systems", HTML)
+        self.assertIn("<strong>José Mercado</strong> Socio fundador de MMJ Systems", HTML)
         self.assertIn("Foto de José Mercado con el fondo editado con inteligencia artificial.", HTML)
         # la foto de Ana María es real: la nota no la etiqueta como IA (Veedor R11)
         self.assertNotIn("Retratos creados", HTML)
