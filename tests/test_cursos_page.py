@@ -102,6 +102,11 @@ class PaginaCursos(unittest.TestCase):
         self.assertTrue(find('meta', property='og:image:width', content='1200'))
         self.assertTrue(find('meta', property='og:image:height', content='630'))
 
+    def test_preinscripcion_no_es_envio(self):
+        self.assertIn('Revisa el mensaje y envíalo desde WhatsApp o tu correo.', HTML)
+        self.assertIn('La preinscripción no asegura el cupo. Lo confirmas con el pago cuando acordemos grupo y horario.', HTML)
+        self.assertNotIn('Reserva tu cupo hoy y decide cuando tengas las fechas.', HTML)
+
     def test_parallax_respeta_movimiento_reducido(self):
         self.assertTrue([a for t, a in P.tags if "data-parallax" in a])
         self.assertIn("prefers-reduced-motion:reduce", HTML.replace(" ", ""))
