@@ -95,6 +95,13 @@ class PaginaCursos(unittest.TestCase):
             self.assertTrue((raiz / a["src"].lstrip("/")).is_file(), a["src"])
         self.assertTrue((raiz / "assets/cursos-og.jpg").is_file())
 
+    def test_vista_social_cursos(self):
+        texto = 'IA desde Cero: cursos en vivo para principiantes de MMJ Systems.'
+        self.assertTrue(find('meta', property='og:image:alt', content=texto))
+        self.assertTrue(find('meta', property='og:image', content='https://mmjsystems.cl/assets/cursos-og.jpg'))
+        self.assertTrue(find('meta', property='og:image:width', content='1200'))
+        self.assertTrue(find('meta', property='og:image:height', content='630'))
+
     def test_parallax_respeta_movimiento_reducido(self):
         self.assertTrue([a for t, a in P.tags if "data-parallax" in a])
         self.assertIn("prefers-reduced-motion:reduce", HTML.replace(" ", ""))
