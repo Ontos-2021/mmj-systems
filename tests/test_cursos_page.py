@@ -107,6 +107,14 @@ class PaginaCursos(unittest.TestCase):
         self.assertIn('La preinscripción no asegura el cupo. Lo confirmas con el pago cuando acordemos grupo y horario.', HTML)
         self.assertNotIn('Reserva tu cupo hoy y decide cuando tengas las fechas.', HTML)
 
+    def test_sin_reservar_cupo_ambiguo(self):
+        texto = HTML.lower()
+        self.assertNotIn('reservar cupo', texto)
+        self.assertNotIn('reservar mi cupo', texto)
+        self.assertNotIn('reserva tu cupo', texto)
+        self.assertNotIn('reserva hoy', texto)
+        self.assertIn('>Preinscribirme</a>', HTML)
+
     def test_parallax_respeta_movimiento_reducido(self):
         self.assertTrue([a for t, a in P.tags if "data-parallax" in a])
         self.assertIn("prefers-reduced-motion:reduce", HTML.replace(" ", ""))
