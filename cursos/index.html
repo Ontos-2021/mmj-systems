@@ -258,6 +258,13 @@
       .hero .fondo,.banda .fondo,.foto img,.foto-ancha img{transform:none!important}
       .perfil img{transition:none}
     }
+    /* Mantener el contenido dentro de la pantalla al agrandar el texto. */
+    body{overflow-wrap:anywhere}
+    .wrap *{min-width:0}
+    .btn{max-width:100%;white-space:normal;text-align:center}
+    input,select,textarea{font-size:max(16px,1rem)}
+    .barra-movil .btn{flex-shrink:1}
+    @media(max-width:559px){.franja ul,.perfiles,.listas,.modalidades,.pasos{grid-template-columns:minmax(0,1fr)}}
   </style>
 </head>
 <body>
