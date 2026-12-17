@@ -119,6 +119,8 @@ class PaginaCursos(unittest.TestCase):
         texto = HTML.lower()
         self.assertNotIn('grabaci', texto)
         self.assertNotIn('usd', texto)
+        self.assertIn('si faltas a la clase presencial de abu aprende ia', texto)
+        self.assertNotIn('si faltas a una clase', texto)
         self.assertNotIn('dólares', texto)
         self.assertNotIn('fuera de chile</span>', texto)
         self.assertIn('socio fundador de mmj systems', texto)
