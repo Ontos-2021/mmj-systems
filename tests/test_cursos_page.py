@@ -96,7 +96,7 @@ class PaginaCursos(unittest.TestCase):
         self.assertTrue((raiz / "assets/cursos-og.jpg").is_file())
 
     def test_vista_social_cursos(self):
-        texto = 'IA desde Cero: cursos en vivo para principiantes de MMJ Systems.'
+        texto = 'Ilustración: una mujer de pelo canoso y blazer revisa su computador en una oficina.'
         self.assertTrue(find('meta', property='og:image:alt', content=texto))
         self.assertTrue(find('meta', property='og:image', content='https://mmjsystems.cl/assets/cursos-og.jpg'))
         self.assertTrue(find('meta', property='og:image:width', content='1200'))
@@ -125,15 +125,30 @@ class PaginaCursos(unittest.TestCase):
         self.assertNotIn('fuera de chile</span>', texto)
         self.assertIn('socio fundador de mmj systems', texto)
 
+    def test_secciones_con_foto_y_sin_iconos(self):
+        # Pedido de José 18-12: cada parte de los cursos lleva una foto relacionada, nunca íconos ni SVG.
+        import re
+        self.assertNotIn('<svg', HTML)
+        for nombre in ('mod-online', 'mod-mixta', 'paso-1', 'paso-2', 'paso-3', 'taller', 'empresas',
+                       'preguntas', 'det-dia', 'det-trabajo', 'det-emprender'):
+            fotos = find('img', src=f'/assets/cursos-{nombre}.webp')
+            self.assertEqual(len(fotos), 1, nombre)
+            self.assertTrue(fotos[0]['alt'].startswith('Ilustración: '), nombre)
+        self.assertTrue(find('img', src='/assets/cursos-cierre.webp', alt=''))
+        css = HTML.replace(' ', '')
+        for clase in ('.kicker', '.etiqueta'):
+            regla = re.search(re.escape(clase) + r'\{[^}]*\}', css).group(0)
+            self.assertNotIn('uppercase', regla, clase)
+
     def test_parallax_respeta_movimiento_reducido(self):
         self.assertTrue([a for t, a in P.tags if "data-parallax" in a])
         self.assertIn("prefers-reduced-motion:reduce", HTML.replace(" ", ""))
 
     def test_fotos_declaradas_ilustrativas(self):
         # Las fotos son generadas: no se presentan como alumnos reales ni hay testimonios
-        self.assertIn('Las escenas de portada, de Abu y de las clases online son ilustraciones generadas con IA. No muestran alumnos reales.', HTML)
+        self.assertIn('Las escenas de alumnos y clases son ilustraciones generadas con IA. No muestran alumnos reales.', HTML)
         self.assertNotIn('Fotografías ilustrativas, salvo las del equipo.', HTML)
-        for nombre in ('hero', 'abu', 'online'):
+        for nombre in ('hero', 'abu', 'online', 'dia', 'trabajo', 'emprender'):
             fotos = find('img', src=f'/assets/cursos-{nombre}.webp')
             self.assertTrue(fotos)
             for foto in fotos:
