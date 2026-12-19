@@ -95,6 +95,11 @@ class PaginaCursos(unittest.TestCase):
             self.assertTrue((raiz / a["src"].lstrip("/")).is_file(), a["src"])
         self.assertTrue((raiz / "assets/cursos-og.jpg").is_file())
 
+    def test_canonica_en_dominio_principal(self):
+        # El subdominio cursos.mmjsystems.cl no tiene DNS: la dirección canónica es la del dominio principal (José, 18-12).
+        self.assertTrue(find('link', rel='canonical', href='https://mmjsystems.cl/cursos/'))
+        self.assertNotIn('cursos.mmjsystems.cl', HTML)
+
     def test_vista_social_cursos(self):
         texto = 'Ilustración: una mujer de pelo canoso y blazer revisa su computador en una oficina.'
         self.assertTrue(find('meta', property='og:image:alt', content=texto))
