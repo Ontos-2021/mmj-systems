@@ -36,9 +36,9 @@ function mount(d,w){
   const y=w.scrollY,p=progressAt(y,start,end);
   for(const [el,a,b] of photos)if(y>a&&y<b)el.style.setProperty('--photo-offset',(y-a)/(b-a)-.5);
   if(!end||p===goal&&p===q)return;
-  if(p!==goal)goal=p,due=now+80;
+  if(p!==goal)Math.abs(p-goal)<.1||(q=p),goal=p,due=now+80;
   const dt=now-prev<50?now-prev:17;prev=now;
-  q=Math.abs(p-q)<.1&&p%1&&due>now?q+(p-q)*dt/(due-now+dt):p;
+  q=due>now?q+(p-q)*dt/(due-now+dt):p;
   const zoom=1-Math.max(0,1-vw*.47/bw)*ease(q*dy,0,bw*.46),
    s=poseAt(q,(vw<768?24:64)*640/bw),lens=1.32-.26*ease(q,.06,.55)+.12*s.finish;
   const ops={

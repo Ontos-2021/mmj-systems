@@ -295,6 +295,7 @@ function montarPortada(reloj, scrollY) {
     foto: () => ({
       traslado: svg.style.getPropertyValue('translate'),
       piezaX: Number(/^translate\((\S+) /.exec(partes.tile.getAttribute('transform'))?.[1]),
+      brazoX: Number(/^translate\((\S+) /.exec(partes.wrist.getAttribute('transform'))?.[1]),
       estado: {
         estilo: svg.style.cssText,
         partes: Object.fromEntries(PARTES.map(parte => [parte, partes[parte].getAttribute('transform')]))
@@ -333,5 +334,24 @@ test('un paso de rueda mueve la escena con el scroll y desliza la pieza en vario
   const ultimo = cuadros.at(-1);
   assert.deepEqual(ultimo.estado, destino.estado, 'el último cuadro no deja la pose exacta');
   assert.ok(ultimo.ms <= 150 + 1e-9, `los cuadros siguen hasta los ${ultimo.ms.toFixed(1)} ms (máximo 150)`);
+  assert.equal(escena.pendientes, 0, 'queda un cuadro pedido al terminar');
+});
+
+test('el scroll rápido y continuo nunca da un paso de brazo mayor que sin suavizado', t => {
+  const reloj = relojDeCuadros(t);
+  // 60 px por cuadro (unos 3600 px/s, rueda rápida o AvPág) durante 25 cuadros y luego quieto.
+  const ys = Array.from({ length: 26 }, (_, i) => 100 + 60 * i);
+  const directo = ys.map(y => montarPortada(reloj, y).foto().brazoX);
+  const pasoDirecto = Math.max(...directo.slice(1).map((x, i) => Math.abs(x - directo[i])));
+  assert.ok(pasoDirecto > 5, 'configuración: el scroll no mueve el brazo');
+  const escena = montarPortada(reloj, ys[0]);
+  const xs = [escena.foto().brazoX];
+  for (const y of ys.slice(1)) { escena.desplazar(y); reloj.cuadro(); xs.push(escena.foto().brazoX); }
+  for (let n = 0; escena.pendientes && n < 60; n++) { reloj.cuadro(); xs.push(escena.foto().brazoX); }
+  const pasos = xs.slice(1).map((x, i) => Math.abs(x - xs[i]));
+  const peor = Math.max(...pasos);
+  assert.ok(peor <= pasoDirecto + 1e-6, `paso máximo del brazo ${peor.toFixed(1)} frente a ${pasoDirecto.toFixed(1)} ` +
+    `sin suavizado; pasos: ${pasos.map(x => x.toFixed(0)).join(' ')}`);
+  assert.equal(xs.at(-1), directo.at(-1), 'no termina en la pose exacta');
   assert.equal(escena.pendientes, 0, 'queda un cuadro pedido al terminar');
 });
