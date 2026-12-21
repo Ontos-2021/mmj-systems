@@ -60,12 +60,17 @@ class PortadaPageTest(unittest.TestCase):
         self.assertIn('portada.js', {(s or '').split('?')[0] for s in sources})
         self.assertIn('main.js', sources)
 
-    def test_ia_local_es_evidencia_interna_y_no_una_garantia(self):
-        item = self.text.partition('>E-05</span>')[2].partition('</details>')[0]
-        self.assertIn('IA local y privacidad', item)
-        self.assertIn('>Interno</span>', item)
-        self.assertIn('operación interna de MMJ', ' '.join(item.split()))
-        self.assertNotIn('nunca sale', item)
+    def test_evidencia_breve_conserva_el_estado_de_cada_trabajo(self):
+        item = ' '.join(self.text.partition('id="evidencia"')[2].partition('</section>')[0].split())
+        for state in ('Proyecto interno', 'piloto avanzado', 'Experiencia previa de José', 'sin implementación formal'):
+            self.assertIn(state, item)
+        self.assertNotIn('nunca sale', self.text)
+
+    def test_condiciones_comerciales_siguen_a_la_vista(self):
+        text = ' '.join(self.text.split())
+        self.assertIn('La primera conversación es gratis.', text)
+        self.assertIn('El diagnóstico es pagado', text)
+        self.assertIn('ni soporte 24/7', text)
 
     def test_ejemplo_distingue_actores_y_compara_cantidades(self):
         self.assertIn('Ejemplo ficticio', self.text)
