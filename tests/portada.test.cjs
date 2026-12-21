@@ -71,10 +71,10 @@ test('la escena permanece quieta con movimiento reducido, ahorro de datos o poca
   const { canMove } = portada();
   const defaults = { reduced: false, saveData: false, height: 900 };
   assert.equal(canMove(defaults), true);
-  for (const overrides of [{ reduced: true }, { saveData: true }, { height: 479 }]) {
+  for (const overrides of [{ reduced: true }, { saveData: true }, { height: 279 }]) {
     assert.equal(canMove({ ...defaults, ...overrides }), false);
   }
-  assert.equal(canMove({ ...defaults, height: 480 }), true);
+  assert.equal(canMove({ ...defaults, height: 280 }), true);
 });
 
 test('las capas se separan sin saltos y dejan la marca libre al final', () => {

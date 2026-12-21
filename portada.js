@@ -15,7 +15,7 @@ const base={x:758,y:198},poseAt=(p,span=24)=>{
   signal:ease(p,.11,.51),charge:ease(p,.11,.19)-ease(p,.47,.53),
   dark:ease(p,.68,.88),finish:ease(p,.79,1)};
 };
-const canMove=({reduced,saveData,height})=>!reduced&&!saveData&&height>=480;
+const canMove=({reduced,saveData,height})=>!reduced&&!saveData&&height>=280;
 // Resorte crítico (ms): sigue a p sin rebote, igual a cualquier frecuencia de pantalla.
 const TAU=40,follow=(q,v,p,dt)=>{
  const x=q-p,c=v+x/TAU,k=Math.exp(-dt/TAU);

@@ -226,6 +226,26 @@ html:has(> .b1-home) { scroll-padding-top: 4.5rem; }
 @media (max-width: 25rem) and (max-height: 41rem) {
   .b1-machine { width: min(100% + 2 * var(--gutter), 46svh); }
 }
+/* Teléfono acostado: texto y máquina lado a lado, los dos dentro de la pantalla. */
+@media (orientation: landscape) and (min-width: 30rem) and (max-height: 30rem) {
+  .b1-opening {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-height: calc(100svh - var(--header-height));
+  }
+  .b1-copy { padding-block: .75rem; }
+  .b1 h1 { font-size: clamp(1.5rem, 3.9vw, 2.25rem); margin-bottom: .5em; }
+  .b1-pillars { gap: 1rem; margin-bottom: .9rem; }
+  .b1-pillars > div { padding-top: .5rem; }
+  .b1-pillars h2 { font-size: .9375rem; min-height: 0; margin-bottom: .25rem; }
+  .b1-pillars p { font-size: .8125rem; line-height: 1.35; }
+  .b1-cta { padding-block: .5rem; }
+  .b1-machine { margin-inline: 0 calc(-1 * var(--gutter)); width: min(100% + var(--gutter), 90svh); }
+  .b1 h3 { font-size: clamp(1.35rem, 3.4vw, 2rem); }
+  .b1 .b1-label { margin-bottom: .75rem; }
+  .b1-steps li, .b1-verdict { width: 48%; padding-block: 1.5rem; }
+  .b1-steps li { min-height: 80svh; }
+  .b1-readout, .b1-steps .b1-draft { margin-top: 1rem; }
+}
 /* Al ampliar la letra cambia el ancho disponible en rem, no el viewport. */
 @container (width < 42rem) {
   .b1-home .site-nav { flex-wrap: wrap; gap: .2rem 1rem; }
