@@ -69,7 +69,9 @@ class PortadaPageTest(unittest.TestCase):
     def test_condiciones_comerciales_siguen_a_la_vista(self):
         text = ' '.join(self.text.split())
         self.assertIn('La primera conversación es gratis.', text)
-        self.assertIn('El diagnóstico es pagado', text)
+        self.assertIn('El diagnóstico es pagado y sabes el precio antes de contratarlo.', text)
+        self.assertIn('se cotizan aparte, por etapas', text)
+        self.assertIn('No prometemos plazos sin estimar', text)
         self.assertIn('ni soporte 24/7', text)
 
     def test_ejemplo_distingue_actores_y_compara_cantidades(self):
