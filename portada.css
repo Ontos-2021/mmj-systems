@@ -94,9 +94,11 @@ html:has(> .b1-home) { scroll-padding-top: 4.5rem; }
 }
 .b1-cta:hover { background: var(--clay-dark); }
 
-/* Una sola ilustración. El SVG viaja en la columna libre; su caja no mueve el texto. */
+/* Una sola ilustración. El SVG viaja en la columna libre; su caja no mueve el texto.
+   --track alarga la figura por fuera de la grilla (margen negativo) para que sticky
+   sostenga el SVG sin depender de JS en cada cuadro. */
 .b1-machine {
-  margin: 0 calc(-1 * var(--gutter)) 0 0;
+  margin: 0 calc(-1 * var(--gutter)) calc(-1 * var(--track, 0px)) 0;
   width: min(100% + var(--gutter), 113svh);
   justify-self: end;
   position: relative;
@@ -104,6 +106,10 @@ html:has(> .b1-home) { scroll-padding-top: 4.5rem; }
   pointer-events: none;
 }
 .b1-machine svg { display: block; width: 100%; height: auto; }
+.b1-machine svg[style] { position: sticky; top: var(--hold); }
+.b1-machine::after { content: ''; display: block; height: var(--track, 0px); }
+/* Regla de medir para portada.js: alto de pantalla estable. */
+.b1-machine::before { content: ''; position: absolute; height: 100svh; visibility: hidden; }
 .b1-machine :is(svg, svg *) { transition: none !important; }
 .b1-silkscreen { color: #6a7964; opacity: calc(.64 * (1 - var(--lock, 0))); }
 .b1-tracks, .b1-detail { opacity: calc(1 - var(--lock, 0)); }

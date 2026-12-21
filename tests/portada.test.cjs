@@ -100,6 +100,7 @@ test('desplazar agrupa por cuadro, sin volver a medir la página', () => {
   const events = new Map();
   const frames = [];
   const box = {
+    style: {},
     getBoundingClientRect() {
       reads++;
       return { top: 100, width: 600, height: 500 };
@@ -109,6 +110,7 @@ test('desplazar agrupa por cuadro, sin volver a medir la página', () => {
   const svg = {
     parentElement: box,
     style: styles,
+    getBoundingClientRect: box.getBoundingClientRect,
     querySelectorAll: () => 'camera lens near far upper lower wrist left right tile'.split(' ')
       .map(part => ({ dataset: { part }, setAttribute() {} }))
   };
@@ -117,6 +119,7 @@ test('desplazar agrupa por cuadro, sin volver a medir la página', () => {
     get innerWidth() { reads++; return 1440; },
     get innerHeight() { reads++; return 900; },
     navigator: {},
+    getComputedStyle() { reads++; return { height: '900px' }; },
     matchMedia: () => ({ matches: false }),
     requestAnimationFrame: cb => frames.push(cb),
     cancelAnimationFrame() {},
@@ -150,17 +153,19 @@ test('las cuatro fotos siguen la ventana en ambos sentidos aun después del enca
   const quiet = { matches: false, addEventListener(_, cb) { this.change = cb; } };
   const win = {
     innerWidth: 1440, innerHeight: 900, scrollY: 0, navigator: {},
+    getComputedStyle: () => ({ height: '900px' }),
     matchMedia: query => query.includes('prefers-reduced-motion') ? quiet : { matches: false },
     addEventListener(type, cb) { events.set(type, cb); },
     removeEventListener(type) { events.delete(type); },
     requestAnimationFrame: cb => frames.push(cb), cancelAnimationFrame() {}
   };
   const box = (top, height) => ({
+    style: {}, removeAttribute() {},
     getBoundingClientRect: () => ({ top: top - win.scrollY, height, width: 540 })
   });
   const parts = 'camera lens near far upper lower wrist left right tile'.split(' ');
   const svg = {
-    parentElement: box(100, 500), style: {}, removeAttribute() {},
+    ...box(100, 500), parentElement: box(100, 500),
     querySelectorAll: () => parts.map(part => ({
       dataset: { part }, setAttribute() {}, removeAttribute() {}
     }))
@@ -228,8 +233,8 @@ function relojDeCuadros(t) {
         cancelar: n => { pedidos.delete(n); }
       };
     },
-    cuadro() {
-      ahora += 1000 / 60;
+    cuadro(hz = 60) {
+      ahora += 1000 / hz;
       for (const pedidos of colas) {
         const lote = [...pedidos.values()];
         pedidos.clear();
@@ -269,7 +274,9 @@ function montarPortada(reloj, scrollY) {
     getBoundingClientRect: () => ({ top: top - win.scrollY, height, width })
   });
   const partes = Object.fromEntries(PARTES.map(part => [part, nodo({ dataset: { part } })]));
-  const svg = nodo({ parentElement: caja(100, 500, 600), querySelectorAll: () => Object.values(partes) });
+  const figura = caja(100, 500, 600);
+  const svg = Object.assign(caja(100, 500, 600),
+    { parentElement: figura, querySelectorAll: () => Object.values(partes) });
   const internos = new Map([['[data-b1-stage]', svg], ['.b1-verdict', caja(2100, 500, 600)]]);
   const b1 = nodo({ querySelector: selector => internos.get(selector) ?? null });
   const doc = {
@@ -278,7 +285,8 @@ function montarPortada(reloj, scrollY) {
     querySelectorAll: () => []
   };
   const win = {
-    scrollY, innerWidth: 1440, innerHeight: 900, navigator: {},
+    scrollY, innerWidth: 1440, innerHeight: 900, svh: 900, navigator: {},
+    getComputedStyle: () => ({ height: `${win.svh}px` }),
     performance: { now: () => reloj.ahora },
     matchMedia: () => ({ matches: false, addEventListener() {} }),
     requestAnimationFrame: raf.pedir, cancelAnimationFrame: raf.cancelar,
@@ -292,7 +300,15 @@ function montarPortada(reloj, scrollY) {
     get pendientes() { return raf.pendientes; },
     get pico() { return raf.pico; },
     desplazar(y) { win.scrollY = y; emitir('scroll'); },
+    // Lo que hace el navegador con position: sticky, más lo que agrega el script.
+    enPantalla() {
+      const px = nombre => parseFloat(figura.style.getPropertyValue(nombre));
+      const libre = 100 - win.scrollY;
+      const sosten = Math.min(px('--track'), Math.max(0, px('--hold') - libre));
+      return libre + sosten + parseFloat(svg.style.getPropertyValue('translate').split(' ')[1]);
+    },
     foto: () => ({
+      figura: figura.style.cssText,
       traslado: svg.style.getPropertyValue('translate'),
       piezaX: Number(/^translate\((\S+) /.exec(partes.tile.getAttribute('transform'))?.[1]),
       brazoX: Number(/^translate\((\S+) /.exec(partes.wrist.getAttribute('transform'))?.[1]),
@@ -333,7 +349,11 @@ test('un paso de rueda mueve la escena con el scroll y desliza la pieza en vario
   assert.equal(vuelta, -1, `la pieza se pasa o retrocede en el cuadro ${vuelta + 1}`);
   const ultimo = cuadros.at(-1);
   assert.deepEqual(ultimo.estado, destino.estado, 'el último cuadro no deja la pose exacta');
-  assert.ok(ultimo.ms <= 150 + 1e-9, `los cuadros siguen hasta los ${ultimo.ms.toFixed(1)} ms (máximo 150)`);
+  // El límite anterior (150 ms) describía la rampa lineal de 80 ms, que frenaba en seco.
+  // El resorte llega casi igual de rápido y usa el resto para frenar sin que se note.
+  const casi = cuadros.find((c, i) => avance[i] >= .9);
+  assert.ok(casi.ms <= 200, `el 90 % del paso tarda ${casi.ms.toFixed(1)} ms (máximo 200)`);
+  assert.ok(ultimo.ms <= 400, `los cuadros siguen hasta los ${ultimo.ms.toFixed(1)} ms (máximo 400)`);
   assert.equal(escena.pendientes, 0, 'queda un cuadro pedido al terminar');
 });
 
@@ -342,7 +362,9 @@ test('el scroll rápido y continuo nunca da un paso de brazo mayor que sin suavi
   // 60 px por cuadro (unos 3600 px/s, rueda rápida o AvPág) durante 25 cuadros y luego quieto.
   const ys = Array.from({ length: 26 }, (_, i) => 100 + 60 * i);
   const directo = ys.map(y => montarPortada(reloj, y).foto().brazoX);
-  const pasoDirecto = Math.max(...directo.slice(1).map((x, i) => Math.abs(x - directo[i])));
+  // El peor paso de 60 px sin suavizado, empiece donde empiece (no solo en los múltiplos de 60).
+  const curva = Array.from({ length: 301 }, (_, i) => montarPortada(reloj, 100 + 5 * i).foto().brazoX);
+  const pasoDirecto = Math.max(...curva.slice(12).map((x, i) => Math.abs(x - curva[i])));
   assert.ok(pasoDirecto > 5, 'configuración: el scroll no mueve el brazo');
   const escena = montarPortada(reloj, ys[0]);
   const xs = [escena.foto().brazoX];
@@ -354,4 +376,63 @@ test('el scroll rápido y continuo nunca da un paso de brazo mayor que sin suavi
     `sin suavizado; pasos: ${pasos.map(x => x.toFixed(0)).join(' ')}`);
   assert.equal(xs.at(-1), directo.at(-1), 'no termina en la pose exacta');
   assert.equal(escena.pendientes, 0, 'queda un cuadro pedido al terminar');
+});
+
+test('la máquina la sostiene el navegador: al desplazar, el script casi no la mueve', t => {
+  const reloj = relojDeCuadros(t);
+  const escena = montarPortada(reloj, 0);
+  const { figura } = escena.foto();
+  // Recorrido de siempre con esta geometría: de 0 a 1864 px de scroll baja 2000 px.
+  const esperado = y => 100 - y + Math.min(1, y / 1864) * 2000;
+  const traslado = () => parseFloat(escena.foto().traslado.split(' ')[1]);
+  for (let y = 100, antes = traslado(); y <= 2400; y += 100) {
+    escena.desplazar(y);
+    reloj.cuadro();
+    // Un cuadro tarde, el error visible es lo que mueve el script en ese paso.
+    assert.ok(Math.abs(traslado() - antes) <= 10, `el script corrige ${Math.abs(traslado() - antes).toFixed(1)} px en ${y}`);
+    assert.ok(Math.abs(escena.enPantalla() - esperado(y)) < .01, `fuera del recorrido en ${y}`);
+    antes = traslado();
+  }
+  assert.equal(escena.foto().figura, figura, 'desplazar no cambia la maquetación');
+});
+
+test('con pasos de rueda irregulares el brazo no frena en seco, a 60 y a 120 Hz', t => {
+  const reloj = relojDeCuadros(t);
+  const pausas = [4, 11, 7, 13, 4, 12, 8, 5]; // en sesentavos de segundo
+  const finales = [60, 120].map(hz => {
+    const escena = montarPortada(reloj, 700);
+    const xs = [escena.foto().brazoX];
+    let y = 700;
+    for (const pausa of pausas) {
+      escena.desplazar(y += 40);
+      for (let n = 0; n < pausa * hz / 60; n++) { reloj.cuadro(hz); xs.push(escena.foto().brazoX); }
+    }
+    const pasos = xs.slice(1).map((x, i) => xs[i] - x);
+    assert.ok(pasos.every(paso => paso > 0), `el brazo se detiene entre pasos a ${hz} Hz`);
+    const pasoDeRueda = (xs[0] - xs.at(-1)) / pausas.length;
+    const tiron = Math.max(...pasos.slice(1).map((paso, i) => Math.abs(paso - pasos[i])));
+    assert.ok(tiron < pasoDeRueda * .2, `tirón de ${tiron.toFixed(1)} a ${hz} Hz con pasos de ${pasoDeRueda.toFixed(1)}`);
+    return xs.at(-1);
+  });
+  assert.ok(Math.abs(finales[0] - finales[1]) < 1, `la pose depende de los Hz: ${finales}`);
+});
+
+test('esconder la barra del navegador móvil no mueve la máquina ni corta el brazo', t => {
+  const reloj = relojDeCuadros(t);
+  const escena = montarPortada(reloj, 800);
+  escena.desplazar(860);
+  reloj.cuadro();
+  const antes = escena.foto();
+  escena.ventana.innerHeight += 56;
+  escena.emitir('resize');
+  assert.deepEqual(escena.foto(), antes);
+  assert.equal(escena.pendientes, 1, 'el suavizado sigue con un solo cuadro pedido');
+  // Un cambio real de tamaño sí vuelve a medir y muestra la pose exacta.
+  escena.ventana.svh = 700;
+  escena.emitir('resize');
+  assert.notEqual(escena.foto().figura, antes.figura);
+  while (escena.pendientes) reloj.cuadro();
+  const exacta = escena.foto();
+  escena.emitir('pageshow');
+  assert.deepEqual(escena.foto(), exacta);
 });
