@@ -204,3 +204,134 @@ test('sin escenario de portada no se toca el navegador', () => {
   const win = new Proxy({}, { get() { assert.fail('la página ajena no se debe tocar'); } });
   assert.doesNotThrow(() => mount(doc, win));
 });
+
+// Arnés para montar la portada real con DOM y cuadros simulados. Las cajas usan
+// coordenadas de documento y responden al scroll. El reloj avanza a 60 Hz y sus
+// marcas coinciden con performance.now(), el de la ventana y el global. Un reloj
+// por prueba; cada montaje es una ventana con su propia cola de cuadros.
+const PARTES = 'camera lens near far upper lower wrist left right tile'.split(' ');
+
+function relojDeCuadros(t) {
+  let ahora = 1000;
+  const colas = new Set();
+  t.mock.method(performance, 'now', () => ahora);
+  return {
+    get ahora() { return ahora; },
+    cola() {
+      const pedidos = new Map();
+      let id = 0, pico = 0;
+      colas.add(pedidos);
+      return {
+        get pendientes() { return pedidos.size; },
+        get pico() { return pico; },
+        pedir: cb => { pedidos.set(++id, cb); pico = Math.max(pico, pedidos.size); return id; },
+        cancelar: n => { pedidos.delete(n); }
+      };
+    },
+    cuadro() {
+      ahora += 1000 / 60;
+      for (const pedidos of colas) {
+        const lote = [...pedidos.values()];
+        pedidos.clear();
+        for (const cb of lote) cb(ahora);
+      }
+    }
+  };
+}
+
+function nodo(extra = {}) {
+  const atributos = new Map(), reglas = new Map();
+  const style = {
+    get cssText() { return [...reglas].map(regla => regla.join(':')).join(';'); },
+    set cssText(texto) {
+      reglas.clear();
+      for (const regla of String(texto).split(';')) {
+        const i = regla.indexOf(':');
+        if (i > 0) reglas.set(regla.slice(0, i).trim(), regla.slice(i + 1).trim());
+      }
+    },
+    setProperty: (nombre, valor) => { reglas.set(nombre, String(valor)); },
+    getPropertyValue: nombre => reglas.get(nombre) ?? ''
+  };
+  return {
+    dataset: {}, style,
+    getAttribute: nombre => atributos.get(nombre) ?? null,
+    setAttribute: (nombre, valor) => { atributos.set(nombre, String(valor)); },
+    removeAttribute: nombre => { if (nombre === 'style') style.cssText = ''; atributos.delete(nombre); },
+    toggleAttribute: (nombre, si) => { if (si) atributos.set(nombre, ''); else atributos.delete(nombre); },
+    ...extra
+  };
+}
+
+function montarPortada(reloj, scrollY) {
+  const raf = reloj.cola(), oyentes = new Map();
+  const caja = (top, height, width) => nodo({
+    getBoundingClientRect: () => ({ top: top - win.scrollY, height, width })
+  });
+  const partes = Object.fromEntries(PARTES.map(part => [part, nodo({ dataset: { part } })]));
+  const svg = nodo({ parentElement: caja(100, 500, 600), querySelectorAll: () => Object.values(partes) });
+  const internos = new Map([['[data-b1-stage]', svg], ['.b1-verdict', caja(2100, 500, 600)]]);
+  const b1 = nodo({ querySelector: selector => internos.get(selector) ?? null });
+  const doc = {
+    documentElement: nodo(),
+    querySelector: selector => (selector === '[data-portada]' ? b1 : null),
+    querySelectorAll: () => []
+  };
+  const win = {
+    scrollY, innerWidth: 1440, innerHeight: 900, navigator: {},
+    performance: { now: () => reloj.ahora },
+    matchMedia: () => ({ matches: false, addEventListener() {} }),
+    requestAnimationFrame: raf.pedir, cancelAnimationFrame: raf.cancelar,
+    addEventListener: (tipo, cb) => { oyentes.set(tipo, (oyentes.get(tipo) ?? new Set()).add(cb)); },
+    removeEventListener: (tipo, cb) => { oyentes.get(tipo)?.delete(cb); }
+  };
+  const emitir = tipo => { for (const cb of [...(oyentes.get(tipo) ?? [])]) cb({ type: tipo }); };
+  portada().mount(doc, win);
+  return {
+    ventana: win, emitir,
+    get pendientes() { return raf.pendientes; },
+    get pico() { return raf.pico; },
+    desplazar(y) { win.scrollY = y; emitir('scroll'); },
+    foto: () => ({
+      traslado: svg.style.getPropertyValue('translate'),
+      piezaX: Number(/^translate\((\S+) /.exec(partes.tile.getAttribute('transform'))?.[1]),
+      estado: {
+        estilo: svg.style.cssText,
+        partes: Object.fromEntries(PARTES.map(parte => [parte, partes[parte].getAttribute('transform')]))
+      }
+    })
+  };
+}
+
+test('un paso de rueda mueve la escena con el scroll y desliza la pieza en varios cuadros', t => {
+  const reloj = relojDeCuadros(t);
+  // Con esta geometría (la de las pruebas anteriores), a 800 px la pieza va por la
+  // mitad de su tramo en X y 40 px de rueda son cerca del 2 % del recorrido.
+  const escena = montarPortada(reloj, 800);
+  const destino = montarPortada(reloj, 840).foto(); // la página abierta ya en el destino
+  const antes = escena.foto();
+  assert.ok(antes.piezaX - destino.piezaX > 5, 'configuración: el paso de rueda no mueve la pieza en X');
+  assert.notEqual(antes.traslado, destino.traslado, 'configuración: el paso de rueda no mueve la escena');
+
+  const evento = reloj.ahora;
+  escena.desplazar(840);
+  const cuadros = []; // sin más eventos: solo pasan cuadros
+  while (escena.pendientes && cuadros.length < 60) {
+    reloj.cuadro();
+    cuadros.push({ ms: reloj.ahora - evento, ...escena.foto() });
+  }
+  assert.ok(escena.pico <= 1, `hubo ${escena.pico} cuadros pedidos a la vez`);
+  assert.ok(cuadros.length > 0, 'el paso de rueda no pide ningún cuadro');
+  assert.deepEqual(cuadros.map(c => c.traslado), cuadros.map(() => destino.traslado),
+    'la escena se desfasa del scroll');
+  const avance = cuadros.map(c => (antes.piezaX - c.piezaX) / (antes.piezaX - destino.piezaX));
+  const intermedios = avance.filter(a => a > 0 && a < 1).length;
+  assert.ok(intermedios >= 2, `la pieza salta de x=${antes.piezaX.toFixed(1)} a x=${destino.piezaX.toFixed(1)} ` +
+    `con ${intermedios} cuadros intermedios (mínimo 2); avance por cuadro: ${avance.map(a => a.toFixed(2)).join(' ')}`);
+  const vuelta = avance.findIndex((a, i) => !(a >= (avance[i - 1] ?? 0) && a <= 1));
+  assert.equal(vuelta, -1, `la pieza se pasa o retrocede en el cuadro ${vuelta + 1}`);
+  const ultimo = cuadros.at(-1);
+  assert.deepEqual(ultimo.estado, destino.estado, 'el último cuadro no deja la pose exacta');
+  assert.ok(ultimo.ms <= 150 + 1e-9, `los cuadros siguen hasta los ${ultimo.ms.toFixed(1)} ms (máximo 150)`);
+  assert.equal(escena.pendientes, 0, 'queda un cuadro pedido al terminar');
+});
