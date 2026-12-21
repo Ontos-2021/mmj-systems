@@ -12,7 +12,7 @@
     <meta name="author" content="MMJ Systems">
     <link rel="canonical" href="https://mmjsystems.cl/">
     <meta name="color-scheme" content="light">
-    <meta name="theme-color" content="#30241D">
+    <meta name="theme-color" content="#faf5e9">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://mmjsystems.cl/">
     <meta property="og:site_name" content="MMJ Systems">
@@ -75,10 +75,11 @@
       }
     </script>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="portada.css">
     <script src="main.js" defer></script>
-    <script src="story.js" defer></script>
+    <script src="portada.js" defer></script>
   </head>
-  <body>
+  <body class="b1-home">
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
     <header class="site-header">
@@ -87,6 +88,7 @@
           <img class="brand-mark" src="assets/convergencia-iii.svg" alt="" width="48" height="48">
           <span>MMJ Systems</span>
         </a>
+        <a class="b1-menu" href="#navigation">Menú</a>
         <button
           class="menu-button"
           type="button"
@@ -101,125 +103,183 @@
           <a href="#evidencia">Evidencia</a>
           <a href="#empezar">Diagnóstico</a>
           <a href="estudios-juridicos/" data-carry-campaign>Estudios jurídicos</a>
-          <a class="nav-contact" href="#contacto">Conversemos</a>
+          <a class="nav-contact" href="#contacto">Revisemos un proceso</a>
         </nav>
       </div>
     </header>
 
     <main id="contenido">
-      <section
-        class="hero hero-depth story-hero ruled-section"
-        id="inicio"
-        aria-labelledby="hero-title"
-        data-scroll-story
-      >
-        <div class="depth-backdrop" aria-hidden="true">
-          <div class="depth-scene">
-            <picture class="depth-plate">
-              <source media="(max-width: 48rem)" srcset="assets/profundidad/fondo-movil.webp">
-              <img src="assets/profundidad/fondo.webp" alt="" width="1600" height="900" fetchpriority="low" decoding="async">
-            </picture>
-            <svg class="depth-rails" viewBox="0 0 1440 820" preserveAspectRatio="xMaxYMid slice" focusable="false">
+      <section id="inicio" class="b1" data-portada aria-labelledby="hero-title">
+        <div class="b1-opening shell">
+          <div class="b1-copy">
+            <h1 id="hero-title">Automatiza tareas <em>sin perder el control.</em></h1>
+            <div class="b1-pillars">
+              <div>
+                <h2 data-b1-pillar>Software a medida</h2>
+                <p>Conectamos los sistemas que ya usa tu equipo.</p>
+              </div>
+              <div>
+                <h2 data-b1-pillar>Agentes de IA gobernados</h2>
+                <p>Tu equipo fija permisos y revisa borradores.</p>
+              </div>
+            </div>
+            <a class="b1-cta" href="#contacto">Revisemos un proceso <span aria-hidden="true">→</span></a>
+          </div>
+          <figure class="b1-machine" aria-hidden="true">
+            <svg data-b1-stage viewBox="0 64 640 560" xmlns="http://www.w3.org/2000/svg" focusable="false">
               <defs>
-                <linearGradient id="depth-rail-color" gradientUnits="userSpaceOnUse" x1="475" y1="820" x2="1440" y2="380">
-                  <stop offset="0" stop-color="#e28b6d" stop-opacity="0"/>
-                  <stop offset=".48" stop-color="#e28b6d" stop-opacity=".46"/>
-                  <stop offset="1" stop-color="#e7d9ca" stop-opacity=".23"/>
+                <linearGradient id="b1-steel" gradientUnits="userSpaceOnUse" x2="0" y1="-14" y2="14">
+                  <stop stop-color="#71877c"/><stop offset=".2" stop-color="#fffdf7"/><stop offset=".53" stop-color="#e8e4ce"/><stop offset=".72" stop-color="#aeb8a4"/><stop offset="1" stop-color="#39594d"/>
                 </linearGradient>
+                <linearGradient id="b1-clay" x2=".83" y2="1">
+                  <stop stop-color="#bf5d3e"/><stop offset=".4" stop-color="#a64327"/><stop offset="1" stop-color="#883720"/>
+                </linearGradient>
+                <linearGradient id="b1-edge">
+                  <stop offset=".10" stop-color="white" stop-opacity="0"/><stop offset=".25" stop-color="white"/>
+                </linearGradient>
+                <linearGradient id="b1-ends" x2="0" y2="1">
+                  <stop stop-color="white" stop-opacity="0"/><stop offset=".13" stop-color="white"/>
+                  <stop offset=".87" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+                </linearGradient>
+                <radialGradient id="b1-bearing" cx=".36" cy=".24" r=".8">
+                  <stop stop-color="#fff9e7"/><stop offset=".58" stop-color="#e0d9bf"/><stop offset="1" stop-color="#658472"/>
+                </radialGradient>
+                <radialGradient id="b1-contact">
+                  <stop stop-color="#071f1d" stop-opacity=".47"/><stop offset="1" stop-color="#071f1d" stop-opacity="0"/>
+                </radialGradient>
+                <pattern id="b1-grid" width="14" height="14" patternUnits="userSpaceOnUse">
+                  <circle cx="7" cy="7" r=".85" fill="currentColor" opacity=".26"/>
+                </pattern>
+                <mask id="b1-entry" maskUnits="userSpaceOnUse" x="0" y="64" width="640" height="560">
+                  <rect y="64" width="640" height="560" fill="url(#b1-edge)"/>
+                </mask>
+                <mask id="b1-board-mask" maskUnits="userSpaceOnUse" x="0" y="64" width="640" height="560">
+                  <rect y="64" width="640" height="560" fill="url(#b1-ends)"/>
+                </mask>
+                <!-- Geometría de Convergencia III; el inserto se dibuja aparte. -->
+                <path id="b1-mark" d="M9 14h24l13 13h9v10h-9L33 50H9v-8h22l6-6H9v-8h28l-6-6H9z" transform="translate(40 88) scale(8)"/>
+                <g id="b1-rails" fill="none">
+                  <path id="b1-channel-a" pathLength="1" d="M0 232H296L408 344"/>
+                  <path id="b1-channel-b" pathLength="1" d="M0 344H408"/>
+                  <path id="b1-channel-c" pathLength="1" d="M0 456H296L408 344"/>
+                </g>
+                <g id="b1-rod">
+                  <path d="M0 0H178" stroke="#102b29" stroke-width="38"/>
+                  <path d="M0 0H178" stroke="url(#b1-steel)" stroke-width="29"/>
+                  <path d="M22 -8H156M22 8H156" stroke="#274a40" stroke-width="2"/>
+                  <path d="M24 -5H154" stroke="#fffdf7" stroke-width="2"/>
+                </g>
+                <g id="b1-joint">
+                  <circle r="28" fill="url(#b1-bearing)" stroke="#102b29" stroke-width="5"/>
+                  <circle r="19" fill="#122e29" stroke="#507969" stroke-width="2"/>
+                  <circle r="11" fill="url(#b1-bearing)"/><circle r="5" fill="#274a40"/>
+                  <path d="M-3 0H3" stroke="#fffdf7" stroke-width="1.8"/>
+                </g>
+                <g id="b1-finger" fill="none" stroke-linejoin="round">
+                  <path d="M20 24H41V85H37" stroke="#102b29" stroke-width="10"/>
+                  <path d="M20 24H41V81" stroke="#d4d8bf" stroke-width="3"/>
+                </g>
               </defs>
-              <g fill="none" stroke="url(#depth-rail-color)" stroke-linejoin="round">
-                <path d="M492 916 760 648h244l218-218h78" vector-effect="non-scaling-stroke"/>
-                <path d="M636 916 846 706h208l246-276" vector-effect="non-scaling-stroke"/>
-                <path d="M780 916 937 759h94l269-329" vector-effect="non-scaling-stroke"/>
-                <path d="M1300 430h240" vector-effect="non-scaling-stroke"/>
+              <g data-part="camera">
+                <g mask="url(#b1-entry)" class="b1-silkscreen">
+                  <g mask="url(#b1-board-mask)">
+                  <g data-part="far">
+                  <rect width="640" height="710" fill="url(#b1-grid)"/>
+                  <g fill="none" stroke="currentColor" stroke-width="1.2">
+                    <path d="M139 0v77l52 52h94M163 0v66l49 49h92M187 0v54l47 47h87M211 0v42l47 47h79M235 0v32l44 44h76M259 0v21l41 42h73M283 0v13l37 37h67"/>
+                    <path d="M180 560v-28l30-30h98m-100 58v-15l29-29h88m-89 44 30-30h75m-75 30 17-17h74m-14 17h42l32-32v-47m-3 79 30-30v-63m23 93 17-17v-90"/>
+                    <path d="M640 224h-80l-56 56h-56m192-40h-73l-54 54h-65m192-38h-66l-52 52h-74m192-36h-59l-50 50h-83m192 164h-61l-63-63h-68m192 45h-53l-63-63h-76m192 45h-45l-63-63h-84m192 45h-37l-63-63h-92"/>
+                    <path d="M32 149h61l31 31h219m-308-47h66l33 33h207m-304 338h65l26-26h113m-202 42h69l24-24h111"/>
+                    <circle cx="285" cy="129" r="4"/><circle cx="304" cy="115" r="4"/><circle cx="321" cy="101" r="4"/>
+                    <circle cx="337" cy="89" r="4"/><circle cx="355" cy="76" r="4"/><circle cx="373" cy="63" r="4"/>
+                    <circle cx="387" cy="50" r="4"/><circle cx="32" cy="149" r="4"/><circle cx="35" cy="133" r="4"/>
+                  </g>
+                  </g>
+                  <g data-part="near">
+                  <g id="b1-chip" transform="translate(492 519)" stroke="currentColor">
+                    <path d="M-14 6h14m-14 10h14m-14 10h14m49-20h14m-14 10h14m-14 10h14M8-10V0m11-10V0m11-10V0m11-10V0M8 38v10m11-10v10m11-10v10m11-10v10" stroke-width="3"/>
+                    <rect width="48" height="38" rx="2" fill="#294e42" stroke-width="2"/>
+                    <path d="M8 7h33M8 7v22" fill="none" stroke="#e5e8cf" stroke-opacity=".6"/>
+                    <circle cx="37" cy="27" r="3" fill="#cedeb4" stroke="none"/>
+                  </g>
+                    <use href="#b1-chip" x="-398" y="-424"/>
+                  </g>
+                  </g>
+                </g>
+                <g data-part="lens">
+                  <g class="b1-tracks" mask="url(#b1-entry)">
+                    <g fill="none" stroke="currentColor" stroke-width="1.2">
+                      <path d="M438 298v-25l119-119h132M449 298v-20l108-108h132M460 298v-15l97-97h132M471 298v-10l86-86h132"/>
+                      <path d="M438 390v25l119 119h132M449 390v20l108 108h132M460 390v15l97 97h132M471 390v10l86 86h132"/>
+                    </g>
+                    <use href="#b1-rails" stroke="#0f2c24" stroke-width="42" y="5" opacity=".18"/>
+                    <use href="#b1-rails" stroke="#a59670" stroke-width="41"/>
+                    <use href="#b1-rails" stroke="#faf5e9" stroke-width="37"/>
+                    <use href="#b1-rails" stroke="currentColor" stroke-width="32"/>
+                    <use href="#b1-rails" stroke="#e9dbab" stroke-width="1.8" opacity=".8"/>
+                    <g data-part="pulse" class="b1-pulse" stroke-linecap="round">
+                      <use href="#b1-rails" stroke="#ffe299" stroke-dasharray=".07 1" stroke-width="14" opacity=".18"/>
+                      <use href="#b1-rails" stroke="#ffdf98" stroke-dasharray=".07 1" stroke-width="6"/>
+                      <use href="#b1-rails" stroke="#fff9db" stroke-dasharray=".008 1" stroke-dashoffset="-.064" stroke-width="11"/>
+                    </g>
+                    <rect x="406" y="302" width="76" height="84" rx="3" stroke="currentColor" stroke-width="5" fill="#faf5e9"/>
+                    <path d="M411 381v-74h66" fill="none" stroke="#cec6ae" stroke-width="3"/>
+                  </g>
+                  <use class="b1-copper" href="#b1-mark"/>
+                  <g class="b1-arm">
+                    <g data-part="upper"><use href="#b1-rod"/></g>
+                    <g data-part="lower"><use href="#b1-rod"/><use href="#b1-joint"/></g>
+                    <g data-part="wrist">
+                      <path d="M-36 24H36" stroke="#102b29" stroke-width="12"/>
+                      <use data-part="left" href="#b1-finger"/>
+                      <use data-part="right" href="#b1-finger"/>
+                      <use href="#b1-joint" transform="scale(.84)"/>
+                    </g>
+                  </g>
+                  <g data-b1-piece data-part="tile" transform="translate(444 344)">
+                    <ellipse class="b1-detail" cx="6" cy="31" rx="64" ry="34" fill="url(#b1-contact)"/>
+                    <rect x="-36" y="-40" width="72" height="80" fill="url(#b1-clay)" stroke="#faf5e9" stroke-width="2" vector-effect="non-scaling-stroke" shape-rendering="crispEdges"/>
+                    <path class="b1-detail" d="M-29 33v-66h58" stroke="#f6c89f" stroke-width="1.4" fill="none"/>
+                  </g>
+                </g>
               </g>
             </svg>
-          </div>
-        </div>
-        <div class="shell story-layout">
-          <div class="hero-copy">
-            <p class="kicker">Automatización de procesos · Chile</p>
-            <h1 id="hero-title">
-              Automatizamos el trabajo que todavía depende de
-              <span>correos y planillas.</span>
-            </h1>
-            <p class="hero-lead">
-              Integramos los sistemas que tu empresa ya usa y construimos lo
-              que falta para dejar de copiar datos y perseguir aprobaciones.
-            </p>
-            <div class="actions">
-              <a class="button button-primary" href="#contacto">Revisemos un proceso</a>
-              <a class="text-link" href="#empezar">Qué incluye el diagnóstico</a>
-            </div>
-            <p class="hero-context">
-              Conversación de 20–30 minutos con
-              <a href="#responsabilidad">José Mercado</a>
-              <span aria-hidden="true">·</span> sin costo
-            </p>
-          </div>
-
-          <figure class="story-stage">
-            <div class="story-stage-rail">
-              <span>Flujo ilustrativo</span>
-              <span data-story-count aria-hidden="true">01 / 03</span>
-            </div>
-            <div
-              class="story-frame"
-              data-story-frame
-              data-desktop="assets/recorrido/recorrido.mp4"
-              data-mobile="assets/recorrido/recorrido-movil.mp4"
-            >
-              <picture>
-                <source media="(max-width: 56rem)" srcset="assets/recorrido/portada-movil.webp">
-                <img
-                  src="assets/recorrido/portada.webp"
-                  alt=""
-                  width="1280"
-                  height="720"
-                  fetchpriority="high"
-                  decoding="async"
-                >
-              </picture>
-            </div>
-            <div class="story-progress" aria-hidden="true"></div>
-            <figcaption class="story-stage-footer">
-              <a class="text-link story-start" href="#recorrido">Ver el recorrido <span aria-hidden="true">↓</span></a>
-              <button class="story-toggle" type="button" aria-pressed="false" hidden>Vista estática</button>
-            </figcaption>
           </figure>
-
-          <div class="story-content" id="recorrido" tabindex="-1">
-            <h2 class="story-section-title">De solicitud a tarea</h2>
-            <ol class="story-chapters" role="list">
-              <li class="story-chapter">
-                <div class="story-chapter-copy">
-                  <p class="story-step"><span aria-hidden="true">01</span> Entrada</p>
-                  <h3>La información llega por separado.</h3>
-                  <p>Llega una solicitud de compra por correo. Las reglas para aprobarla están en una planilla.</p>
-                </div>
+        </div>
+        <section id="recorrido" class="b1-example" aria-labelledby="b1-example-title">
+          <div class="shell b1-example-intro">
+            <ol class="b1-steps" role="list">
+              <li data-b1-phase="software">
+                <h2 class="b1-label" id="b1-example-title">Ejemplo ficticio · Compras</h2>
+                <h3>El software conecta <em>el correo y la orden.</em></h3>
+                <p>Cuando llega el pedido de Bodega, el sistema busca la orden de compra.</p>
+                <dl class="b1-readout">
+                  <div><dt>Correo de Bodega</dt><dd data-pedido="12">12 cajas</dd></div>
+                  <div><dt>Orden de compra</dt><dd data-orden="10">10 cajas</dd></div>
+                </dl>
               </li>
-              <li class="story-chapter">
-                <div class="story-chapter-copy">
-                  <p class="story-step"><span aria-hidden="true">02</span> Validación</p>
-                  <h3>El sistema conecta las dos fuentes.</h3>
-                  <p>Contrasta la solicitud con las reglas de aprobación. Si falta un dato, la deja para revisión en vez de aprobarla a ciegas.</p>
-                </div>
-              </li>
-              <li class="story-chapter">
-                <div class="story-chapter-copy">
-                  <p class="story-step"><span aria-hidden="true">03</span> Asignación</p>
-                  <h3>Queda una tarea con responsable.</h3>
-                  <p>El equipo sabe qué revisar y no tiene que buscar la solicitud en la bandeja.</p>
-                  <dl class="story-task">
-                    <div><dt>Tarea</dt><dd>Revisar solicitud de compra</dd></div>
-                    <div><dt>Responsable</dt><dd>Equipo de compras</dd></div>
-                    <div><dt>Estado</dt><dd>Pendiente de revisión</dd></div>
-                  </dl>
-                </div>
+              <li data-b1-phase="agente">
+                <p class="b1-label">Ejemplo ficticio · Borrador</p>
+                <h3>El agente detecta <em>la diferencia.</em></h3>
+                <p>El correo pide <span data-diferencia="2">2 cajas más</span>. El agente prepara esta consulta para Bodega:</p>
+                <p class="b1-draft">«¿Son 10 o 12 cajas?»</p>
               </li>
             </ol>
           </div>
-        </div>
+          <div class="b1-decision" data-b1-phase="compras">
+            <div class="shell">
+              <div class="b1-verdict">
+                <p class="b1-label">Ejemplo ficticio · Decisión humana</p>
+                <h3>Compras decide si se envía.</h3>
+                <p>El agente solo puede redactar. Compras revisa el borrador antes de enviarlo.</p>
+                <dl class="b1-readout">
+                  <div><dt>Estado</dt><dd>Pendiente de revisión</dd></div>
+                  <div><dt>Registro</dt><dd>Correo y orden comparados</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </section>
       </section>
 
       <aside class="proof-strip" aria-label="Experiencia demostrable">
@@ -508,24 +568,20 @@
               <summary>
                 <span class="evidence-number">E-05</span>
                 <span class="evidence-head">
-                  <span class="status">Capacidad demostrada</span>
+                  <span class="status">Interno</span>
                   <span class="evidence-title">IA local y privacidad</span>
                 </span>
                 <span class="evidence-lead">
-                  Embeddings locales, OCR y reconocimiento de voz operados
-                  cuando el contenido debe permanecer dentro de la organización.
+                  Lectura de documentos y transcripción de voz en equipos propios.
                 </span>
               </summary>
               <div class="evidence-body">
                 <p>
-                  Embeddings, OCR y reconocimiento de voz corriendo en hardware
-                  propio: el contenido sensible nunca sale de la organización.
-                  La calidad se mide contra muestras reales antes de prometer
-                  resultados.
+                  En la operación interna de MMJ probamos embeddings, lectura
+                  de documentos (OCR) y reconocimiento de voz en equipos propios.
                 </p>
                 <p class="evidence-state">
-                  Estado: capacidad demostrada en operación interna. Sin
-                  benchmark sobre tus datos, no hay promesa de calidad.
+                  Estado: uso interno. La calidad se evalúa con muestras de cada proceso.
                 </p>
               </div>
             </details>
