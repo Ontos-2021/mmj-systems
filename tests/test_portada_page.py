@@ -57,7 +57,7 @@ class PortadaPageTest(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         self.assertTrue(set('contenido inicio recorrido problema capacidades evidencia proceso empezar preguntas responsabilidad contacto'.split()) <= set(ids))
         sources = {attrs.get('src') for tag, attrs in self.page.nodes if tag == 'script'}
-        self.assertIn('portada.js', sources)
+        self.assertIn('portada.js', {(s or '').split('?')[0] for s in sources})
         self.assertIn('main.js', sources)
 
     def test_ia_local_es_evidencia_interna_y_no_una_garantia(self):
