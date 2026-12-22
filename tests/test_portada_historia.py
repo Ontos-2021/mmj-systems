@@ -37,3 +37,11 @@ class HistoriaTest(unittest.TestCase):
         self.assertIn('Miramos con tu equipo dónde se traba el trabajo', metodo)
         self.assertIn('El plan es tuyo, aunque no sigas con MMJ.', metodo)
         self.assertIn('La pieza de arcilla marca dónde decide una persona.', metodo)
+
+    def test_jose_cuenta_por_que_existe_mmj(self):
+        equipo = tramo(self.html, 'id="responsabilidad"', 'id="preguntas"')
+        self.assertEqual(equipo.count('<blockquote'), 1)
+        self.assertIn('donde aprendí a escuchar primero', equipo)
+        self.assertIn('Armé MMJ con Rubén y David para tener otra mirada y apoyo de ingeniería en las operaciones.', equipo)
+        self.assertIn('Socio fundador · Desarrollador de software', equipo)
+        self.assertNotIn('Buenos Aires', self.html)
