@@ -38,7 +38,7 @@ const year = document.querySelector("[data-year]");
 if (year) year.textContent = String(new Date().getFullYear());
 
 const CONTACT_ENDPOINT = "https://api.mmjsystems.cl/contacto";
-const CONTACT_EMAIL = "contacto.mmjsystems@gmail.com";
+const CONTACT_EMAIL = "clientes@mmjsystems.cl";
 const CONTACT_CHANNELS = new Set(["linkedin", "email", "referido", "google", "meta", "whatsapp"]);
 const CONTACT_MESSAGES = new Set(["ahorro-tiempo", "pendientes-sin-responsable"]);
 const params = new URLSearchParams(location.search);
