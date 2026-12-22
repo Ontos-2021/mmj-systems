@@ -20,3 +20,10 @@ class HistoriaTest(unittest.TestCase):
         self.assertIn('Bodega pide 12 cajas. <em>La orden dice 10.</em>', ejemplo)
         self.assertIn('Preparan borradores. Tu equipo revisa y decide.', self.html)
         self.assertIn('Automatiza tareas <em>sin perder el control.</em>', self.html)
+
+    def test_las_soluciones_siguen_el_ejemplo(self):
+        soluciones = tramo(self.html, 'id="capacidades"', 'id="evidencia"')
+        self.assertIn('Lo que hay detrás del ejemplo', soluciones)
+        self.assertIn('Un pedido deja de ser un correo más: queda claro quién responde.', soluciones)
+        self.assertIn('Conectamos el correo con la orden, la planilla o el sistema, cuando es viable.', soluciones)
+        self.assertIn('En el ejemplo decide Compras.', soluciones)
