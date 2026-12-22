@@ -24,6 +24,17 @@ class EstudiosJuridicosPageTest(unittest.TestCase):
         self.assertIn('"name": "Automatización de documentos para estudios jurídicos"', self.html)
         self.assertNotIn('Del correo a un pendiente con', self.html)
 
+    def test_ejemplo_ficticio(self):
+        self.assertIn('Ejemplo ficticio', self.texto)
+        for documento, estado in (
+            ('Escritura', 'Recibida'),
+            ('Dominio vigente', 'Por revisar'),
+            ('Gravámenes', 'Falta pedir'),
+        ):
+            with self.subTest(documento=documento):
+                self.assertIn(f'<dt>{documento}</dt><dd>{estado}</dd>', self.html)
+        self.assertIn('Pedido preparado. El estudio decide si se envía.', self.texto)
+
 
 if __name__ == '__main__':
     unittest.main()
