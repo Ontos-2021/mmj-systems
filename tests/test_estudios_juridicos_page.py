@@ -71,6 +71,11 @@ class EstudiosJuridicosPageTest(unittest.TestCase):
             with self.subTest(patron=patron):
                 self.assertIsNone(re.search(patron, self.texto, re.IGNORECASE))
 
+    def test_guia_describe_el_ejemplo_actual(self):
+        guia = texto_de('guias/automatizar-correos-y-planillas/index.html')
+        self.assertIn('donde el equipo revisa cada documento antes de pedir lo que falta.', guia)
+        self.assertNotIn('confirma la causa y el responsable antes de registrar', guia)
+
 
 if __name__ == '__main__':
     unittest.main()

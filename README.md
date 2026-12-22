@@ -22,7 +22,7 @@ solo envía mensajes en los dominios de producción.
 ## Estructura
 
 - `index.html` — contenido y estructura semántica.
-- `estudios-juridicos/index.html` — automatización de un flujo de correo jurídico.
+- `estudios-juridicos/index.html` — documentos al día en cada caso de un estudio jurídico.
 - `guias/automatizar-correos-y-planillas/index.html` — guía para elegir, probar y medir un flujo.
 - `styles.css` — sistema visual y responsive.
 - `main.js` — menú móvil y envío del formulario.
