@@ -45,6 +45,16 @@ class EstudiosJuridicosPageTest(unittest.TestCase):
                 self.assertIn(f'<h3>{paso}</h3>', self.html)
         self.assertIn('La propuesta no incluye envíos automáticos a clientes', self.texto)
 
+    def test_diagnostico_y_preguntas(self):
+        self.assertIn('Reconstruimos el recorrido de los documentos.', self.texto)
+        self.assertIn('No es un caso de éxito ni una medición de ahorro en un estudio.', self.texto)
+        for pregunta in (
+            '¿En qué se diferencia de un software jurídico?',
+            '¿Y si lo que se acumula son los correos?',
+        ):
+            with self.subTest(pregunta=pregunta):
+                self.assertIn(f'<summary>{pregunta}</summary>', self.html)
+
 
 if __name__ == '__main__':
     unittest.main()
