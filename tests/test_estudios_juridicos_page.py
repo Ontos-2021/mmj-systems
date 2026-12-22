@@ -35,6 +35,16 @@ class EstudiosJuridicosPageTest(unittest.TestCase):
                 self.assertIn(f'<dt>{documento}</dt><dd>{estado}</dd>', self.html)
         self.assertIn('Pedido preparado. El estudio decide si se envía.', self.texto)
 
+    def test_como_funciona(self):
+        for paso in (
+            'Definir la lista de cada tipo de caso',
+            'Anotar lo que va llegando',
+            'Preparar el pedido de lo que falta',
+        ):
+            with self.subTest(paso=paso):
+                self.assertIn(f'<h3>{paso}</h3>', self.html)
+        self.assertIn('La propuesta no incluye envíos automáticos a clientes', self.texto)
+
 
 if __name__ == '__main__':
     unittest.main()
