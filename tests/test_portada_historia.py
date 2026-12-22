@@ -45,3 +45,13 @@ class HistoriaTest(unittest.TestCase):
         self.assertIn('Armé MMJ con Rubén y David para tener otra mirada y apoyo de ingeniería en las operaciones.', equipo)
         self.assertIn('Socio fundador · Desarrollador de software', equipo)
         self.assertNotIn('Buenos Aires', self.html)
+
+    def test_el_cierre_vuelve_a_la_operacion_del_visitante(self):
+        contacto = tramo(self.html, 'id="contacto"', '</section>')
+        self.assertIn('¿Qué se atasca en tu operación?', contacto)
+        self.assertIn('¿Un pedido que no calza?', contacto)
+        self.assertIn('La primera conversación es sin costo.', contacto)
+
+    def test_la_descripcion_social_cuenta_el_ejemplo(self):
+        frase = 'Un pedido dice 12 cajas y la orden dice 10. El software junta los datos, el agente redacta la consulta y tu equipo decide.'
+        self.assertEqual(self.html.count(frase), 2)
