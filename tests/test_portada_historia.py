@@ -27,3 +27,13 @@ class HistoriaTest(unittest.TestCase):
         self.assertIn('Un pedido deja de ser un correo más: queda claro quién responde.', soluciones)
         self.assertIn('Conectamos el correo con la orden, la planilla o el sistema, cuando es viable.', soluciones)
         self.assertIn('En el ejemplo decide Compras.', soluciones)
+
+    def test_separa_el_ejemplo_del_trabajo_hecho(self):
+        evidencia = tramo(self.html, 'id="evidencia"', 'id="proceso"')
+        self.assertIn('Las cajas son un ejemplo. Esto es real.', evidencia)
+
+    def test_el_metodo_parte_con_las_personas_y_explica_la_pieza(self):
+        metodo = tramo(self.html, 'id="proceso"', 'id="responsabilidad"')
+        self.assertIn('Miramos con tu equipo dónde se traba el trabajo', metodo)
+        self.assertIn('El plan es tuyo, aunque no sigas con MMJ.', metodo)
+        self.assertIn('La pieza de arcilla marca dónde decide una persona.', metodo)
