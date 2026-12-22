@@ -55,6 +55,22 @@ class EstudiosJuridicosPageTest(unittest.TestCase):
             with self.subTest(pregunta=pregunta):
                 self.assertIn(f'<summary>{pregunta}</summary>', self.html)
 
+    def test_contacto(self):
+        self.assertIn('¿Qué documentos les cuesta más reunir?', self.texto)
+        self.assertIn('data-contact-source="Estudios jurídicos"', self.html)
+        self.assertIn(
+            'mailto:clientes@mmjsystems.cl?subject=Documentos%20para%20un%20estudio%20jur%C3%ADdico',
+            self.html,
+        )
+        for ancla in ('contenido', 'ejemplo', 'flujo', 'diagnostico', 'privacidad', 'contacto'):
+            with self.subTest(ancla=ancla):
+                self.assertEqual(self.html.count(f'id="{ancla}"'), 1)
+
+    def test_sin_promesas_prohibidas(self):
+        for patron in (r'24/7', r'garantiz', r'\bUF\b', r'\$\s?\d', r'\d\s?%', r'\b(podés|tenés|querés)\b'):
+            with self.subTest(patron=patron):
+                self.assertIsNone(re.search(patron, self.texto, re.IGNORECASE))
+
 
 if __name__ == '__main__':
     unittest.main()
