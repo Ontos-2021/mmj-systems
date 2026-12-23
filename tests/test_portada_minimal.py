@@ -54,3 +54,8 @@ class MinimalistaTest(unittest.TestCase):
         self.assertNotIn('<img', s)
         self.assertIn('Las cajas son un ejemplo. <em>Esto es real.</em>', s)
 
+    def test_el_metodo_no_repite_boton_ni_imagen(self):
+        s = self.seccion('proceso')
+        self.assertNotIn('<img', s)
+        self.assertNotIn('b1-cta', s)
+
