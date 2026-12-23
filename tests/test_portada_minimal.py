@@ -49,3 +49,8 @@ class MinimalistaTest(unittest.TestCase):
         for viejo in ('.b1-proof', '.b1-volume', '.b1-lines', '.b1-stages', '--paper-deep'):
             self.assertNotIn(viejo, self.css.partition('@container')[0])
 
+    def test_la_cifra_real_va_sola(self):
+        s = self.seccion('evidencia')
+        self.assertNotIn('<img', s)
+        self.assertIn('Las cajas son un ejemplo. <em>Esto es real.</em>', s)
+

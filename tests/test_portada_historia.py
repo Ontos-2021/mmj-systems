@@ -30,7 +30,7 @@ class HistoriaTest(unittest.TestCase):
 
     def test_separa_el_ejemplo_del_trabajo_hecho(self):
         evidencia = tramo(self.html, 'id="evidencia"', 'id="proceso"')
-        self.assertIn('Las cajas son un ejemplo. Esto es real.', evidencia)
+        self.assertIn('Las cajas son un ejemplo. <em>Esto es real.</em>', evidencia)
 
     def test_el_metodo_parte_con_las_personas(self):
         metodo = tramo(self.html, 'id="proceso"', 'id="responsabilidad"')
