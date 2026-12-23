@@ -1,4 +1,5 @@
 document.documentElement.classList.replace("no-js", "js");
+const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 const menuButton = document.querySelector(".menu-button");
 const navigation = document.querySelector("#navigation");
@@ -12,6 +13,8 @@ if (menuButton && navigation) {
 
   menuButton.addEventListener("click", () => {
     const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+    // Las transiciones se activan al primer uso: al cargar, el panel no debe asomarse.
+    navigation.dataset.animado = "";
     menuButton.setAttribute("aria-expanded", String(!isOpen));
     navigation.toggleAttribute("data-open", !isOpen);
     document.body.style.overflow = !isOpen ? "hidden" : "";
@@ -31,6 +34,35 @@ if (menuButton && navigation) {
       closeMenu();
       menuButton.focus();
     }
+  });
+}
+
+// Las preguntas se abren y cierran animando su altura. Con movimiento reducido (o
+// sin este archivo) queda el comportamiento normal de <details>.
+for (const details of document.querySelectorAll(".faq-list details")) {
+  const summary = details.querySelector("summary");
+  let run = null;
+  summary.addEventListener("click", (event) => {
+    if (calm.matches || !details.animate) return;
+    event.preventDefault();
+    const from = details.offsetHeight;
+    const opening = !details.open || details.hasAttribute("data-cerrando");
+    run?.cancel();
+    details.toggleAttribute("data-cerrando", !opening);
+    if (opening) details.open = true;
+    const closed = summary.offsetHeight + details.offsetHeight - details.clientHeight;
+    const to = opening ? details.offsetHeight : closed;
+    details.style.overflow = "hidden";
+    run = details.animate(
+      { height: [`${from}px`, `${to}px`] },
+      { duration: 300, easing: "cubic-bezier(.25, 1, .5, 1)" },
+    );
+    run.onfinish = () => {
+      if (!opening) details.open = false;
+      details.removeAttribute("data-cerrando");
+      details.style.overflow = "";
+      run = null;
+    };
   });
 }
 

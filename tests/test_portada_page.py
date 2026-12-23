@@ -57,8 +57,7 @@ class PortadaPageTest(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         self.assertTrue(set('contenido inicio recorrido problema capacidades evidencia proceso empezar preguntas responsabilidad contacto'.split()) <= set(ids))
         sources = {attrs.get('src') for tag, attrs in self.page.nodes if tag == 'script'}
-        self.assertIn('portada.js', {(s or '').split('?')[0] for s in sources})
-        self.assertIn('main.js', sources)
+        self.assertLessEqual({'portada.js', 'main.js'}, {(s or '').split('?')[0] for s in sources})
 
     def test_evidencia_breve_conserva_el_estado_de_cada_trabajo(self):
         item = ' '.join(self.text.partition('id="evidencia"')[2].partition('</section>')[0].split())

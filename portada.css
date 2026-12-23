@@ -13,8 +13,8 @@
 .b1-home .site-header {
   --focus: var(--b1-mineral);
   color: var(--b1-petrol);
-  background: var(--b1-ivory);
-  border-color: #ded7c8;
+  --barra: var(--b1-ivory);
+  --barra-linea: #ded7c8;
 }
 .b1-home .site-header .brand { font: 600 1.125rem/1.1 var(--sans); letter-spacing: -.03em; gap: .35rem; }
 .b1-home .site-header .brand-mark { width: 2.4rem; height: 2.4rem; border-radius: 0; }
@@ -24,7 +24,7 @@
 }
 .b1-home .site-nav .nav-contact { border: 0; padding-inline: 0; }
 .b1-home .nav-contact::after, .b1-cta span { content: '→'; margin-left: 1em; }
-.b1-home .site-nav a:hover { color: var(--b1-mineral); }
+@media (min-width: 48.01rem) { .b1-home .site-nav .nav-contact::before { display: block; } }
 .b1-home .menu-button { color: var(--b1-petrol); border: 0; padding-inline: 0; }
 html:has(> .b1-home) { scroll-padding-top: 4.5rem; }
 .b1-home [id]:is(main, section) { scroll-margin-top: 4px; }
@@ -92,7 +92,10 @@ html:has(> .b1-home) { scroll-padding-top: 4.5rem; }
   font: 600 1rem/1.25 var(--sans);
   text-decoration: none;
 }
-.b1-cta:hover { background: var(--clay-dark); }
+@media (hover: hover) {
+  .b1-home .site-nav a:hover { color: var(--b1-mineral); background: none; }
+  .b1-cta:hover { background: var(--clay-dark); }
+}
 
 /* Una sola ilustración. El SVG viaja en la columna libre; su caja no mueve el texto.
    --track alarga la figura por fuera de la grilla (margen negativo) para que sticky
@@ -190,12 +193,7 @@ html:has(> .b1-home) { scroll-padding-top: 4.5rem; }
 @media (max-width: 48rem) {
   .b1-home { --header-height: 3.5rem; }
   .b1-home .header-inner { gap: 0 .4rem; }
-  .js .b1-home .site-nav[data-open] {
-    grid-auto-rows: max-content;
-    background: var(--b1-ivory);
-    animation: none;
-  }
-  .js .b1-home .site-nav[data-open] a { color: var(--b1-petrol); font: 600 1.15rem/1.3 var(--sans); }
+  .js .b1-home .site-nav[data-open] a { color: var(--b1-petrol); }
   /* Menú accesible sin depender de la carga del script. */
   .no-js .b1-menu { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
   .no-js .b1-home .site-nav:not(:target) { display: none; }
