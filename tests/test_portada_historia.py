@@ -32,11 +32,10 @@ class HistoriaTest(unittest.TestCase):
         evidencia = tramo(self.html, 'id="evidencia"', 'id="proceso"')
         self.assertIn('Las cajas son un ejemplo. Esto es real.', evidencia)
 
-    def test_el_metodo_parte_con_las_personas_y_explica_la_pieza(self):
+    def test_el_metodo_parte_con_las_personas(self):
         metodo = tramo(self.html, 'id="proceso"', 'id="responsabilidad"')
         self.assertIn('Miramos con tu equipo dónde se traba el trabajo', metodo)
         self.assertIn('El plan es tuyo, aunque no sigas con MMJ.', metodo)
-        self.assertIn('La pieza de arcilla marca dónde decide una persona.', metodo)
 
     def test_jose_cuenta_por_que_existe_mmj(self):
         equipo = tramo(self.html, 'id="responsabilidad"', 'id="preguntas"')

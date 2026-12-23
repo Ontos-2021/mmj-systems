@@ -40,3 +40,12 @@ class MinimalistaTest(unittest.TestCase):
         self.assertEqual(self.html.count('Ejemplo ficticio'), 1)
         self.assertNotIn('Pendiente de revisión', self.html)
 
+    def test_soluciones_es_una_lista_con_una_imagen(self):
+        s = self.seccion('capacidades')
+        self.assertEqual((s.count('<img'), s.count('<li>')), (1, 3))
+        self.assertIn('La pieza de arcilla marca dónde decide una persona.', s)
+
+    def test_un_solo_fondo_debajo_del_ejemplo(self):
+        for viejo in ('.b1-proof', '.b1-volume', '.b1-lines', '.b1-stages', '--paper-deep'):
+            self.assertNotIn(viejo, self.css.partition('@container')[0])
+
