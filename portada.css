@@ -374,13 +374,19 @@ html:has(> .b1-home) { scroll-padding-top: 4.5rem; }
     mask: linear-gradient(#000 60%, transparent);
   }
 }
-/* Acercamiento leve al bajar. Nunca oculta la imagen: sin soporte, queda quieta. */
-@media (prefers-reduced-motion: no-preference) {
+/* El papel se mueve apenas detrás de su ventana. Sin soporte, la imagen queda quieta. */
+@media screen and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .b1-shot img { animation: b1-acercar linear both; animation-timeline: view(); }
+    .b1-shot img, .b1-volume img { animation: b1-fondo linear forwards; animation-timeline: view(); }
+    /* Las cintas del cierre terminan de llegar desde el borde de la página. */
+    .b1-closing img { animation: b1-llegar ease-out forwards; animation-timeline: view(); animation-range: entry 0% cover 45%; }
   }
 }
-@keyframes b1-acercar { from { transform: scale(1.06); } to { transform: none; } }
+@keyframes b1-fondo {
+  from { transform: scale(1.1) translateY(-3.5%); }
+  to { transform: scale(1.1) translateY(3.5%); }
+}
+@keyframes b1-llegar { from { transform: translateX(-7%); } }
 
 @media (max-width: 48rem) {
   .b1-lines li, .b1-split, .b1-faq { grid-template-columns: minmax(0, 1fr); }

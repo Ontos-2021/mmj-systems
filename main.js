@@ -66,6 +66,15 @@ for (const details of document.querySelectorAll(".faq-list details")) {
   });
 }
 
+// Las fotos esperan a que cargue lo primero, no al scroll: así también salen en un PDF
+// o una captura de la página completa.
+const loadPhotos = () => {
+  if (navigator.connection?.saveData) return;
+  for (const photo of document.querySelectorAll('img[loading="lazy"]')) photo.loading = "eager";
+};
+if (document.readyState === "complete") loadPhotos();
+else window.addEventListener("load", () => setTimeout(loadPhotos, 600), { once: true });
+
 const year = document.querySelector("[data-year]");
 if (year) year.textContent = String(new Date().getFullYear());
 

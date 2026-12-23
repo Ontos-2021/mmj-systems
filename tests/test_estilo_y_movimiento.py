@@ -16,15 +16,18 @@ def leer(ruta):
     return re.sub(r'/\*.*?\*/', '', (RAIZ / ruta).read_text(encoding='utf-8'), flags=re.S)
 
 
+def fin_de_bloque(css, i):
+    """Posición tras la llave que cierra el bloque que se abre después de i."""
+    fin, nivel = css.index('{', i) + 1, 1
+    while nivel:
+        nivel += {'{': 1, '}': -1}.get(css[fin], 0)
+        fin += 1
+    return fin
+
+
 def quitar_bloques(css, apertura):
-    """CSS sin los bloques que parten con esa regla, contando llaves."""
     while (i := css.find(apertura)) >= 0:
-        fin = css.index('{', i) + 1
-        nivel = 1
-        while nivel:
-            nivel += {'{': 1, '}': -1}.get(css[fin], 0)
-            fin += 1
-        css = css[:i] + css[fin:]
+        css = css[:i] + css[fin_de_bloque(css, i):]
     return css
 
 
@@ -84,6 +87,44 @@ class ControlesTest(unittest.TestCase):
         for archivo, usadas in versiones.items():
             self.assertEqual(len(usadas), 1, archivo)
             self.assertNotIn('', usadas, archivo)
+
+
+class MovimientoTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.css = leer('styles.css') + leer('portada.css')
+        cls.cuadros = {m[1]: cls.css[m.end():fin_de_bloque(cls.css, m.end())]
+                       for m in re.finditer(r'@keyframes ([\w-]+)', cls.css)}
+
+    def test_lo_ligado_al_scroll_nunca_se_oculta(self):
+        ligadas = [r for r in re.findall(r'{([^{}]*)}', self.css) if 'animation-timeline' in r]
+        self.assertGreaterEqual(len(ligadas), 3)
+        for regla in ligadas:
+            nombre, relleno = re.search(r'animation: ([\w-]+) [\w-]+ (\w+)', regla).groups()
+            # Sin scroll (PDF, captura completa) cada bloque se ve en su lugar definitivo.
+            self.assertEqual(relleno, 'both' if nombre == 'afinar' else 'forwards')
+            self.assertIn('transform', self.cuadros[nombre])
+            for oculta in ('opacity', 'visibility', 'clip-path', 'display', 'scale(0'):
+                self.assertNotIn(oculta, self.cuadros[nombre], nombre)
+
+    def test_el_movimiento_de_pagina_es_opcional(self):
+        optativo = self.css
+        for apertura in ('@media (prefers-reduced-motion: no-preference)',
+                         '@media screen and (prefers-reduced-motion: no-preference)'):
+            optativo = quitar_bloques(optativo, apertura)
+        self.assertNotIn('animation-timeline', optativo)
+        self.assertNotIn('@view-transition', optativo)
+        reducido = self.css.partition('@media (prefers-reduced-motion: reduce)')[2]
+        for freno in ('animation-duration: 0.01ms !important', 'transition-duration: 0.01ms !important'):
+            self.assertIn(freno, reducido)
+
+    def test_la_apertura_termina_antes_de_700_ms_y_no_traslada_la_maquina(self):
+        for regla in re.findall(r'-copy\) > [^{]*{([^{}]*)}', self.css):
+            demora = re.search(r'animation-delay: (\d+)ms', regla)
+            self.assertLess(450 + int(demora[1] if demora else 0), 700)
+        maquina = re.search(r'\.b1-machine {\s*animation: ([\w-]+) (\d+)ms', self.css)
+        self.assertLess(int(maquina[2]), 700)
+        self.assertNotIn('transform', self.cuadros[maquina[1]])
 
 
 if __name__ == '__main__':

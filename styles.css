@@ -2121,6 +2121,85 @@ a,
   }
 }
 
+/* Movimiento de página. La apertura entra una sola vez y termina sola (630 ms). Lo que
+   depende del scroll solo se traslada: sin desplazar, todo está a la vista. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  .site-header {
+    view-transition-name: encabezado;
+  }
+  ::view-transition-old(root) {
+    animation: salir var(--rapido) ease-in both;
+  }
+  ::view-transition-new(root) {
+    animation: entrar var(--medio) var(--curva) both;
+  }
+  :is(.b1-copy, .hero-copy) > * {
+    animation: entrar 450ms var(--curva) backwards;
+  }
+  :is(.b1-copy, .hero-copy) > :nth-child(2) {
+    animation-delay: 60ms;
+  }
+  :is(.b1-copy, .hero-copy) > :nth-child(3) {
+    animation-delay: 120ms;
+  }
+  :is(.b1-copy, .hero-copy) > :nth-child(n + 4) {
+    animation-delay: 180ms;
+  }
+  /* Sin transform: la máquina se sostiene con sticky. */
+  .b1-machine {
+    animation: aparecer 630ms var(--curva) backwards;
+  }
+  @supports (animation-timeline: view()) {
+    .b1-lines li > div:first-child,
+    .b1-title,
+    .b1-figure,
+    .b1-cases li,
+    .b1-origin,
+    .b1-team li,
+    .contact h2,
+    .intro-grid,
+    .process-list li > div,
+    .capability-list li > div {
+      /* forwards: antes de entrar a pantalla cada bloque está en su lugar definitivo. */
+      animation: asomar ease-out forwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 32%;
+    }
+  }
+}
+@media screen and (min-width: 48.01rem) {
+  :is(.b1-cases, .b1-team) li:nth-child(2) {
+    --desde: 3rem;
+  }
+  :is(.b1-cases, .b1-team) li:nth-child(3) {
+    --desde: 4rem;
+  }
+}
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(0.875rem);
+  }
+}
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes salir {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes asomar {
+  from {
+    transform: translateY(var(--desde, 2rem));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
