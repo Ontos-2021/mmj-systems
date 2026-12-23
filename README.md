@@ -32,7 +32,9 @@ solo envía mensajes en los dominios de producción.
 - `assets/` — logo Convergencia III (variante web de tres entradas), retratos,
   imágenes WebP e imagen para compartir. `logo-mmj.png` se deriva del SVG de
   Convergencia III para los datos estructurados. Se conserva el SVG original.
-- `assets/fonts/` — Manrope e IBM Plex Sans en WOFF2, con sus licencias OFL.
+- `assets/fonts/` — Newsreader (titulares), IBM Plex Sans (texto) y Manrope (solo Cursos)
+  en WOFF2, con sus licencias OFL. Si falta Newsreader, `styles.css` usa una serif del
+  sistema ajustada a sus medidas.
 - `assets/recorrido/` — toma ilustrativa generada con Higgsfield Seedance 2.5,
   en H.264 sin audio, en versiones de escritorio y móvil. Los pósteres WebP
   son el primer fotograma de cada versión. Se descarga solo el video
