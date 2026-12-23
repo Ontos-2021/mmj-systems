@@ -88,6 +88,17 @@ class ControlesTest(unittest.TestCase):
             self.assertEqual(len(usadas), 1, archivo)
             self.assertNotIn('', usadas, archivo)
 
+    def test_las_paginas_comparten_encabezado(self):
+        for pagina, raiz in PAGINAS.items():
+            with self.subTest(pagina=pagina):
+                html = leer(pagina)
+                self.assertIn('<meta name="theme-color" content="#faf5e9">', html)
+                encabezado = html.partition('<header class="site-header">')[2].partition('</header>')[0]
+                for pieza in ('class="brand"', 'class="b1-menu" href="#navigation"', 'class="menu-button"',
+                              'id="navigation"', 'class="nav-contact"'):
+                    self.assertEqual(encabezado.count(pieza), 1, pieza)
+                self.assertIn(f'src="{raiz}main.js?v=', html)
+
 
 class MovimientoTest(unittest.TestCase):
     @classmethod

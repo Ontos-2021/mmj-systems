@@ -1,36 +1,17 @@
-/* Portada. El encabezado y el menú conservan la navegación del sitio. */
+/* Portada. El encabezado, el menú, los controles y la escala vienen de styles.css. */
 .b1-home {
-  --b1-ivory: #faf5e9;
-  --b1-petrol: #102b29;
-  --b1-mineral: #30574b;
+  --b1-ivory: var(--paper-light);
+  --b1-petrol: var(--petrol);
+  --b1-mineral: var(--green);
   --b1-line: #b7ad99;
-  --header-height: 4rem;
   color-scheme: light;
   overflow-wrap: anywhere;
 }
-.b1-home main, .b1-home .site-header { container-type: inline-size; }
-.b1-menu { display: none; }
-.b1-home .site-header {
-  --focus: var(--b1-mineral);
-  color: var(--b1-petrol);
-  --barra: var(--b1-ivory);
-  --barra-linea: #ded7c8;
-}
-.b1-home .site-header .brand { font: 600 1.125rem/1.1 var(--sans); letter-spacing: -.03em; gap: .35rem; }
-.b1-home .site-header .brand-mark { width: 2.4rem; height: 2.4rem; border-radius: 0; }
-.b1-home .site-nav a, .b1-home .site-nav .nav-contact {
-  color: var(--b1-petrol);
-  border-color: var(--b1-line);
-}
-.b1-home .site-nav .nav-contact { border: 0; padding-inline: 0; }
-.b1-home .nav-contact::after, .b1-cta span { content: '→'; margin-left: 1em; }
-@media (min-width: 48.01rem) { .b1-home .site-nav .nav-contact::before { display: block; } }
-.b1-home .menu-button { color: var(--b1-petrol); border: 0; padding-inline: 0; }
+.b1-home main { container-type: inline-size; }
 html:has(> .b1-home) { scroll-padding-top: 4.5rem; }
 .b1-home [id]:is(main, section) { scroll-margin-top: 4px; }
 .b1-home :focus-visible { scroll-margin-block: 12px; }
 .b1-home .contact-alt a:focus-visible { scroll-margin-block-start: max(12px, calc(4.5rem - 60px)); }
-.b1-home .skip-link { --focus: var(--b1-mineral); }
 
 .b1 {
   --focus: var(--b1-mineral);
@@ -93,7 +74,6 @@ html:has(> .b1-home) { scroll-padding-top: 4.5rem; }
   text-decoration: none;
 }
 @media (hover: hover) {
-  .b1-home .site-nav a:hover { color: var(--b1-mineral); background: none; }
   .b1-cta:hover { background: var(--clay-dark); }
 }
 
@@ -190,16 +170,6 @@ html:has(> .b1-home) { scroll-padding-top: 4.5rem; }
   .b1-verdict { min-height: 72svh; }
   .b1-readout div { grid-template-columns: minmax(0, 1fr); gap: .15rem; }
 }
-@media (max-width: 48rem) {
-  .b1-home { --header-height: 3.5rem; }
-  .b1-home .header-inner { gap: 0 .4rem; }
-  .js .b1-home .site-nav[data-open] a { color: var(--b1-petrol); }
-  /* Menú accesible sin depender de la carga del script. */
-  .no-js .b1-menu { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
-  .no-js .b1-home .site-nav:not(:target) { display: none; }
-  .b1-home .site-header .brand { font-size: 1rem; }
-  .b1-home .site-header .brand-mark { width: 2rem; height: 2rem; }
-}
 @media (max-width: 36rem) {
   .b1 { font-size: 1rem; line-height: 1.45; }
   .b1 h1 { font-size: clamp(1.9rem, 10.6vw, 3.6rem); }
@@ -216,6 +186,7 @@ html:has(> .b1-home) { scroll-padding-top: 4.5rem; }
   .b1-pillars { column-gap: 1.25rem; }
 }
 @media (max-width: 22rem) {
+  .b1-team p { -webkit-hyphens: auto; hyphens: auto; }
   .b1-copy { padding-top: 1.25rem; }
   .b1 h1 { font-size: 1.9rem; }
   .b1-pillars p { font-size: .875rem; }
@@ -403,18 +374,11 @@ html:has(> .b1-home) { scroll-padding-top: 4.5rem; }
   .b1-stages li { grid-template-columns: minmax(0, 1fr); }
   .b1-team { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; }
   .b1-team li:first-child { grid-column: 1 / -1; }
-  .b1-team p { font-size: var(--t-rotulo); -webkit-hyphens: auto; hyphens: auto; }
+  .b1-team p { font-size: var(--t-rotulo); }
 }
 
 /* Al ampliar la letra cambia el ancho disponible en rem, no el viewport. */
-@container (width < 42rem) {
-  .b1-home .site-nav { flex-wrap: wrap; gap: .2rem 1rem; }
-}
 @container (width < 19rem) {
-  .b1-home .site-header .brand-mark { width: 1.4rem; height: 1.4rem; }
-  .b1-home .header-inner { grid-template-columns: minmax(0, 1fr) auto; padding-inline: .5rem; }
-  .b1-home .menu-mark { display: none; }
-  .b1-home .site-nav .nav-contact::after { display: none; }
   .b1-home .b1-steps li, .b1-verdict { width: 100%; min-height: 0; }
   /* Medir el ancho de main, no la media página que deja el circuito. */
   .b1-pillars { grid-template-columns: minmax(0, 1fr); }
