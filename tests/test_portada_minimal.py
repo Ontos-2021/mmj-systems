@@ -59,3 +59,22 @@ class MinimalistaTest(unittest.TestCase):
         self.assertNotIn('<img', s)
         self.assertNotIn('b1-cta', s)
 
+    def test_los_titulos_cuentan_la_historia_solos(self):
+        lector = Titulos()
+        lector.feed(self.html)
+        titulos = [' '.join(t.split()) for t in lector.lista]
+        relato = [
+            'Automatiza tareas sin perder el control.',
+            'Bodega pide 12 cajas. La orden dice 10.',
+            'El agente detecta la diferencia.',
+            'Compras decide si se envía.',
+            'Lo que hay detrás del ejemplo',
+            'Las cajas son un ejemplo. Esto es real.',
+            'Primero entendemos. Después construimos.',
+            'Hablas con quien construye.',
+            'Antes de partir',
+            '¿Qué se atasca en tu operación?',
+        ]
+        self.assertEqual([t for t in titulos if t in relato], relato)
+        self.assertIn('class="b1-split"', self.seccion('responsabilidad'))
+
