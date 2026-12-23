@@ -54,6 +54,18 @@ class MinimalistaTest(unittest.TestCase):
         self.assertNotIn('<img', s)
         self.assertIn('Las cajas son un ejemplo. <em>Esto es real.</em>', s)
 
+    def test_la_cifra_no_desborda_al_ampliar_la_letra(self):
+        regla = re.search(r'\.b1-figure strong \{.*?\}', self.css, re.S)[0]
+        self.assertRegex(regla, r'clamp\(min\([\d.]+rem, \d+vw\)')
+
+    def test_el_equipo_no_corta_palabras_en_tablet(self):
+        self.assertRegex(self.css, r'@media \(max-width: 68rem\) \{\s*\.b1-team \{ grid-template-columns: minmax\(0, 1fr\)')
+
+    def test_todo_el_texto_se_imprime_en_negro(self):
+        impresion = self.css.partition('@media print')[2]
+        self.assertIn('.b1-home main * { color: #000 !important; transition: none !important; }', impresion)
+        self.assertIn('.b1-home .contact { background: #fff; }', impresion)
+
     def test_el_metodo_no_repite_boton_ni_imagen(self):
         s = self.seccion('proceso')
         self.assertNotIn('<img', s)

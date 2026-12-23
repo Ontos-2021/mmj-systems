@@ -269,7 +269,7 @@ html:has(> .b1-home) { scroll-padding-top: 4.5rem; }
 .b1-figure strong {
   display: block;
   margin: .14em 0 .08em -.03em;
-  font: 400 clamp(5rem, 19vw, 17rem)/.76 var(--serif);
+  font: 400 clamp(min(5rem, 24vw), 19vw, 17rem)/.76 var(--serif);
   letter-spacing: -.04em;
   white-space: nowrap;
   color: var(--b1-petrol);
@@ -327,7 +327,9 @@ html:has(> .b1-home) { scroll-padding-top: 4.5rem; }
   .b1-cases { gap: 1.5rem; }
   /* El título va antes que la foto. */
   .b1-split > .b1-photo { order: 1; }
-  /* En teléfono cada persona ocupa una fila: retrato chico y texto al lado. */
+}
+/* Hasta tablet cada persona ocupa una fila: en tres columnas se cortan las palabras largas. */
+@media (max-width: 68rem) {
   .b1-team { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   .b1-team li { display: grid; grid-template-columns: 6rem minmax(0, 1fr); column-gap: 1.1rem; align-content: center; }
   .b1-team img { grid-row: 1 / span 4; aspect-ratio: 1; }
@@ -352,6 +354,8 @@ html:has(> .b1-home) { scroll-padding-top: 4.5rem; }
   .b1, .b1-decision, .b1-band { color: #000; background: #fff; }
   .b1-band { padding-block: 1rem; }
   .b1-band :is(p, em, strong) { color: #000; }
+  .b1-home main * { color: #000 !important; transition: none !important; }
+  .b1-home .contact { background: #fff; }
   .b1-photo, .b1-closing { display: none; }
   .b1-title { font-size: 20pt; }
   .b1-figure strong { font-size: 48pt; }
