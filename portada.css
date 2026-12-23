@@ -214,14 +214,15 @@ html:has(> .b1-home) { scroll-padding-top: 4.5rem; }
   .b1-steps li { min-height: 80svh; }
   .b1-readout, .b1-steps .b1-draft { margin-top: 1rem; }
 }
-/* Debajo de la apertura: un solo fondo. El verde oscuro queda para la decisión del
-   ejemplo y la arcilla para lo que hace una persona: el botón y el contacto. */
+/* Debajo de la apertura: un solo fondo claro. El verde oscuro queda para la decisión del
+   ejemplo y la cifra real; la arcilla, para lo que hace una persona: el botón y el contacto. */
 .b1-band {
+  --b1-aire: clamp(4rem, 8.5vw, 8rem);
   --focus: var(--b1-mineral);
-  padding-block: clamp(4rem, 8.5vw, 8rem);
+  padding-block: var(--b1-aire);
   background: var(--b1-ivory);
 }
-.b1-band + .b1-band { padding-top: 0; }
+.b1-band + .b1-band:not(.b1-proof, .b1-proof + *) { padding-top: 0; }
 .b1-band p { margin: 0; line-height: 1.5; color: var(--ink-soft); }
 .b1-band :is(ul, ol) { list-style: none; margin: 0; padding: 0; }
 .b1-title, .b1-home .contact h2 {
@@ -248,12 +249,12 @@ html:has(> .b1-home) { scroll-padding-top: 4.5rem; }
 
 .b1-photo { margin: 0; }
 .b1-shot { overflow: clip; }
-.b1-shot img, .b1-closing img { display: block; width: 100%; height: auto; }
+.b1-shot img, .b1-volume img, .b1-closing img { display: block; width: 100%; height: auto; }
 .b1-photo figcaption { margin-top: .75rem; font-size: var(--t-nota); line-height: 1.45; color: var(--ink-soft); }
 /* El papel se mueve apenas detrás de su ventana. Sin soporte, la imagen queda quieta. */
 @media screen and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .b1-shot img { animation: b1-fondo linear forwards; animation-timeline: view(); }
+    .b1-shot img, .b1-volume img { animation: b1-fondo linear forwards; animation-timeline: view(); }
     /* Las cintas del cierre terminan de llegar desde el borde de la página. */
     .b1-closing img { animation: b1-llegar ease-out forwards; animation-timeline: view(); animation-range: entry 0% cover 45%; }
   }
@@ -282,6 +283,23 @@ html:has(> .b1-home) { scroll-padding-top: 4.5rem; }
 .b1-band .b1-cases { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
 .b1-cases li { padding-top: 1.1rem; border-top: 1px solid var(--b1-line); }
 .b1-band .b1-state { margin-top: .6rem; font-size: var(--t-nota); color: var(--b1-mineral); }
+
+/* La cifra real va sobre el verde, con las cintas de papel detrás. */
+.b1-proof { --focus: var(--b1-ivory); --b1-line: #688780; position: relative; overflow: clip; color: var(--b1-ivory); background: var(--b1-petrol); }
+.b1-proof .shell { position: relative; }
+.b1-proof p { color: #d5ded3; }
+.b1-proof :is(.b1-title em, .b1-state) { color: #b9dccd; }
+.b1-proof .b1-figure strong { color: var(--b1-ivory); }
+.b1-volume { position: absolute; inset: 0 0 auto; height: min(100%, 38rem); }
+.b1-volume img {
+  height: 100%;
+  object-fit: cover;
+  object-position: 80% center;
+  -webkit-mask: linear-gradient(90deg, transparent 48%, #000 82%), linear-gradient(#000 60%, transparent);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, transparent 48%, #000 82%), linear-gradient(#000 60%, transparent);
+  mask-composite: intersect;
+}
 
 .b1-band .b1-terms { padding-top: 1.5rem; }
 .b1-terms strong { color: var(--ink); }
@@ -325,8 +343,20 @@ html:has(> .b1-home) { scroll-padding-top: 4.5rem; }
 @media (max-width: 48rem) {
   .b1-split, .b1-faq, .b1-cases { grid-template-columns: minmax(0, 1fr); }
   .b1-cases { gap: 1.5rem; }
+  /* Apilados, los casos llegan juntos: con escalón, una línea pisa el texto de arriba. */
+  .b1-cases li:nth-child(n) { animation-name: none; }
   /* El título va antes que la foto. */
   .b1-split > .b1-photo { order: 1; }
+  .b1-volume { display: block; position: static; height: auto; margin: calc(-1 * var(--b1-aire)) 0 -2.5rem; }
+  .b1-volume img {
+    height: auto;
+    -webkit-mask: linear-gradient(#000 60%, transparent);
+    mask: linear-gradient(#000 60%, transparent);
+  }
+}
+/* En tablet la foto se apaga antes de llegar a los casos. */
+@media (min-width: 48.01rem) and (max-width: 68rem) {
+  .b1-volume { height: min(100%, 27rem); }
 }
 /* Hasta tablet cada persona ocupa una fila: en tres columnas se cortan las palabras largas. */
 @media (max-width: 68rem) {
@@ -356,7 +386,7 @@ html:has(> .b1-home) { scroll-padding-top: 4.5rem; }
   .b1-band :is(p, em, strong) { color: #000; }
   .b1-home main * { color: #000 !important; transition: none !important; }
   .b1-home .contact { background: #fff; }
-  .b1-photo, .b1-closing { display: none; }
+  .b1-photo, .b1-volume, .b1-closing { display: none; }
   .b1-title { font-size: 20pt; }
   .b1-figure strong { font-size: 48pt; }
   .b1 .b1-label, .b1 em { color: #000; }

@@ -45,13 +45,16 @@ class MinimalistaTest(unittest.TestCase):
         self.assertEqual((s.count('<img'), s.count('<li>')), (1, 3))
         self.assertIn('La pieza de arcilla marca dónde decide una persona.', s)
 
-    def test_un_solo_fondo_debajo_del_ejemplo(self):
-        for viejo in ('.b1-proof', '.b1-volume', '.b1-lines', '.b1-stages', '--paper-deep'):
+    def test_solo_la_cifra_real_cambia_de_fondo(self):
+        for viejo in ('.b1-lines', '.b1-stages', '--paper-deep'):
             self.assertNotIn(viejo, self.css.partition('@container')[0])
+        self.assertEqual(self.html.count('b1-band b1-proof'), 1)
 
-    def test_la_cifra_real_va_sola(self):
+    def test_la_cifra_real_va_sobre_la_foto_verde(self):
         s = self.seccion('evidencia')
-        self.assertNotIn('<img', s)
+        self.assertIn('class="b1-band b1-proof"', s)
+        self.assertIn('assets/papel/volumen.webp', s)
+        self.assertIn('assets/papel/volumen-movil.webp', s)
         self.assertIn('Las cajas son un ejemplo. <em>Esto es real.</em>', s)
 
     def test_la_cifra_no_desborda_al_ampliar_la_letra(self):
