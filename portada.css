@@ -341,7 +341,7 @@ html:has(> .b1-home) { scroll-padding-top: 4.5rem; }
   .b1-pillars { grid-template-columns: minmax(0, 1fr); }
   .b1-home .b1-pillars h2 { min-height: 0; }
   .b1-home .b1-cta { padding-inline: .5rem; }
-  .b1-home :is(.b1-cases, .b1-team, .b1-stages li) { grid-template-columns: minmax(0, 1fr); }
+  .b1-home .b1-team li { grid-template-columns: 3.5rem minmax(0, 1fr); }
 }
 @media (forced-colors: active) {
   .b1-cta { border: 1px solid ButtonText; }
@@ -351,9 +351,9 @@ html:has(> .b1-home) { scroll-padding-top: 4.5rem; }
   .b1-cta, .b1-machine, .b1-decision::before { display: none; }
   .b1, .b1-decision, .b1-band { color: #000; background: #fff; }
   .b1-band { padding-block: 1rem; }
-  .b1-band :is(p, em, strong, .b1-label) { color: #000; }
-  .b1-photo, .b1-shot, .b1-volume, .b1-closing { display: none; }
-  .b1-title, .b1-lines h3 { font-size: 20pt; }
+  .b1-band :is(p, em, strong) { color: #000; }
+  .b1-photo, .b1-closing { display: none; }
+  .b1-title { font-size: 20pt; }
   .b1-figure strong { font-size: 48pt; }
   .b1 .b1-label, .b1 em { color: #000; }
   .b1-opening, .b1-steps li, .b1-verdict { display: block; width: 100%; min-height: 0; padding-block: 0 1rem; }

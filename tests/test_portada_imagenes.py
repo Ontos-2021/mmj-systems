@@ -6,11 +6,6 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 PAPEL = {
     'correos': (900, 600, 70),
-    'datos': (900, 600, 70),
-    'equipo': (900, 600, 70),
-    'volumen': (2000, 858, 160),
-    'volumen-movil': (900, 900, 90),
-    'proceso': (1000, 1250, 130),
     'cierre': (1000, 1000, 100),
 }
 ORIGEN_IA = b'trainedAlgorithmicMedia'
