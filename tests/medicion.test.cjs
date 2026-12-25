@@ -18,7 +18,8 @@ function setup(origin='https://mmjsystems.cl', enabled=true, referrer='', query=
   const env = {document,location,URL,URLSearchParams, listeners,
     addEventListener(type, listener){listeners[type]=listener},localStorage:{getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)}};
   env.window=env;
-  vm.runInNewContext(enabled?code.replace('const ID = "";', 'const ID = "G-TEST123456";'):code, env);
+  const fixture = code.replace(/const ID = "[^"]*";/, `const ID = "${enabled ? 'G-TEST123456' : ''}";`);
+  vm.runInNewContext(enabled === 'published' ? code : fixture, env);
   return {env,links,tags,buttons,saved};
 }
 
@@ -29,6 +30,27 @@ test('Campaña admitida, sin perder curso ni ancla, sin copiar datos ni cruzar o
   assert.equal(links[1].href,'https://otro.example/');
   assert.match(env.MMJ.origen,/Canal: tiktok/);
   assert.equal(tags.length,0);
+});
+test('El flujo configurado solo carga una etiqueta tras aceptar y no habilita anuncios',()=>{
+  const {env,tags,buttons}=setup(undefined,'published');
+  assert.equal(env.dataLayer,undefined);
+  assert.equal(tags.filter(t=>t.tag==='script').length,0);
+  const accept=buttons.find(b=>b.textContent==='Aceptar');
+  assert.ok(accept,'Falta la opción de consentimiento en el dominio publicado');
+  accept.onclick();
+  const scripts=tags.filter(t=>t.tag==='script');
+  assert.equal(scripts.length,1);
+  const id=new URL(scripts[0].src).searchParams.get('id');
+  assert.match(id,/^G-[A-Z0-9]{10}$/);
+  assert.notEqual(id,'G-TEST123456');
+  const config=env.dataLayer.find(x=>x[0]==='config');
+  assert.equal(config[1],id);
+  assert.equal(config[2].allow_google_signals,false);
+  assert.equal(config[2].allow_ad_personalization_signals,false);
+  assert.equal(config[2].send_page_view,false);
+  const consent=env.dataLayer.find(x=>x[0]==='consent')[2];
+  for(const k of ['ad_storage','ad_user_data','ad_personalization']) assert.equal(consent[k],'denied');
+  assert.equal(env.dataLayer.filter(x=>x[1]==='page_view'&&x[2].send_to===id).length,1);
 });
 test('Sin ID, en local o sin aceptar no se carga GA4',()=>{
   for(const {env,tags,buttons} of [setup(undefined,false),setup('http://localhost'),setup('https://preview.example'),setup()]) {

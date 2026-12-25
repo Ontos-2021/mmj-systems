@@ -62,12 +62,12 @@ la URL completa. No es atribución de primer contacto ni prueba de una búsqueda
 
 ### Google Analytics 4 opcional
 
-- Inactivo con `ID` vacío. Antes de habilitar: revisar la información de privacidad,
+- Flujo web configurado con consentimiento previo. Revisar la información de privacidad,
   propiedad y flujo web de MMJ. Desactivar medición mejorada completa (en especial
   enlaces y formularios), señales de Google, publicidad y recogida de datos de usuarios.
   No instalar otra etiqueta en paralelo. Probar con un doble local, nunca contactos reales.
-- Tras aprobación configurar el ID público `G-…` en `medicion.js`, versionar el script en
-  las seis páginas y revisar antes de publicar. Solo se admite HTTPS en el dominio raíz.
+- Para desactivar, dejar vacío el ID público en `medicion.js` y ajustar la prueba del flujo
+  publicado. Versionar el script en las seis páginas. Solo se admite HTTPS en el dominio raíz.
   La elección de estadísticas se guarda en localStorage. Sin aceptación no se carga
   Google. Se cambia al pie. Se omiten URL de referencia completa, parámetros libres y fragmentos.
 - Validar en Tiempo real y en la red del navegador: sin consentimiento, cero peticiones;

@@ -1,7 +1,7 @@
 // La atribución del contacto es independiente de las estadísticas opcionales.
 (() => {
   "use strict";
-  const ID = ""; // Inactivo hasta configurar el flujo web y revisar el consentimiento.
+  const ID = "G-BCSW6CKQVB"; // ID público del flujo web. Solo se carga tras aceptar.
   const options = [
     ["source", "Canal", "linkedin email referido google meta whatsapp instagram facebook youtube tiktok"],
     ["medium", "Medio", "social paid_social email cpc organic"],
