@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   var DESTINO = 'clientes@mmjsystems.cl';
-  var WHATSAPP = '56995391961'; // Solo dígitos con código de país. Vacío = sin botón.
+  var WHATSAPP = '56939086367'; // Solo dígitos con código de país. Vacío = sin botón.
 
   var ABU = 'Abu aprende IA';
 

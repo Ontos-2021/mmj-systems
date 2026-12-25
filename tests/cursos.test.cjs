@@ -58,7 +58,7 @@ test('los demás cursos son solo online por ahora (decisión de José 30-11)', (
   assert.match(c.construirMensaje(ok).cuerpo, /Modalidad: Online en vivo/));
 test('WhatsApp va al número de MMJ con el mensaje codificado', () => {
   const u = c.whatsappUrl(ok);
-  assert.ok(u.startsWith('https://wa.me/56995391961?text='));
+  assert.ok(u.startsWith('https://wa.me/56939086367?text='));
   assert.match(decodeURIComponent(u), /Nombre: Ana Pérez/);
 });
 
