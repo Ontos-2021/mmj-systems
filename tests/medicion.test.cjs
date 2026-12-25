@@ -42,7 +42,12 @@ test('El flujo configurado solo carga una etiqueta tras aceptar y no habilita an
   assert.equal(scripts.length,1);
   const id=new URL(scripts[0].src).searchParams.get('id');
   assert.match(id,/^G-[A-Z0-9]{10}$/);
-  assert.notEqual(id,'G-TEST123456');
+  assert.equal(id,'G-BCSW6CKQVB');
+  assert.deepEqual(Array.from(env.dataLayer,x=>x[0]), ['consent','set','js','config','event']);
+  const settings=env.dataLayer[1][1];
+  assert.deepEqual(settings,env.dataLayer[3][2]);
+  assert.equal(settings.page_location,'https://mmjsystems.cl/cursos/');
+  assert.doesNotMatch(JSON.stringify(settings),/privado|email=/);
   const config=env.dataLayer.find(x=>x[0]==='config');
   assert.equal(config[1],id);
   assert.equal(config[2].allow_google_signals,false);

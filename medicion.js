@@ -84,9 +84,12 @@
     window.dataLayer = [];
     tag("consent", "default", {analytics_storage:"granted", ad_storage:"denied",
       ad_user_data:"denied", ad_personalization:"denied"});
+    // Aplicar las restricciones antes de inicializar la etiqueta, no solo al configurar el flujo.
+    const settings = {...campaign, send_page_view:false, allow_google_signals:false,
+      allow_ad_personalization_signals:false, page_referrer:referrer, page_location:location.origin + location.pathname};
+    tag("set", settings);
     tag("js", new Date());
-    tag("config", ID, {...campaign, send_page_view:false, allow_google_signals:false,
-      allow_ad_personalization_signals:false, page_referrer:referrer, page_location:location.origin + location.pathname});
+    tag("config", ID, settings);
     tag("event", "page_view", {send_to:ID});
     const script = document.createElement("script");
     script.async = true;
