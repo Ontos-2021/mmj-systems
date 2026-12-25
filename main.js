@@ -80,23 +80,6 @@ if (year) year.textContent = String(new Date().getFullYear());
 
 const CONTACT_ENDPOINT = "https://api.mmjsystems.cl/contacto";
 const CONTACT_EMAIL = "clientes@mmjsystems.cl";
-const CONTACT_CHANNELS = new Set(["linkedin", "email", "referido", "google", "meta", "whatsapp"]);
-const CONTACT_MESSAGES = new Set(["ahorro-tiempo", "pendientes-sin-responsable"]);
-const params = new URLSearchParams(location.search);
-const channelParam = params.get("utm_source");
-const angleParam = params.get("utm_content");
-const channel = CONTACT_CHANNELS.has(channelParam) ? channelParam : null;
-const angle = CONTACT_MESSAGES.has(angleParam) ? angleParam : null;
-
-if (channel || angle) {
-  for (const link of document.querySelectorAll("a[data-carry-campaign]")) {
-    const destination = new URL(link.href);
-    if (destination.origin !== location.origin) continue;
-    if (channel) destination.searchParams.set("utm_source", channel);
-    if (angle) destination.searchParams.set("utm_content", angle);
-    link.href = destination.href;
-  }
-}
 
 const form = document.querySelector("#contact-form");
 if (form) {
@@ -104,8 +87,7 @@ if (form) {
     && ["mmjsystems.cl", "www.mmjsystems.cl"].includes(location.hostname);
   const attribution = [
     `Página: ${form.dataset.contactSource}`,
-    channel ? `Canal: ${channel}` : "",
-    angle ? `Mensaje de campaña: ${angle}` : "",
+    window.MMJ?.origen,
   ].filter(Boolean).join("\n");
 
   const status = document.querySelector("#form-status");
@@ -141,7 +123,8 @@ if (form) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      if (!response.ok) throw new Error("bad-status");
+      if (!response.ok || (await response.json()).ok !== true) throw new Error("bad-status");
+      if (!payload.sitio) window.MMJ?.evento("generate_lead");
       form.reset();
       say("Mensaje enviado. Te respondemos a la brevedad.");
     } catch {

@@ -6,7 +6,7 @@ Sitio público de MMJ Systems.
 
 Este repositorio contiene el sitio estático (actualmente publicado mediante
 GitHub Pages) y una imagen Nginx para desplegarlo también en Coolify.
-Sin dependencias remotas, sin analítica, sin cookies.
+Por defecto no se carga analítica ni se instalan cookies de estadísticas.
 
 ## Vista local
 
@@ -26,9 +26,8 @@ solo envía mensajes en los dominios de producción.
 - `guias/automatizar-correos-y-planillas/index.html` — guía para elegir, probar y medir un flujo.
 - `styles.css` — sistema visual y responsive.
 - `main.js` — menú móvil y envío del formulario.
-- `story.js` — recorrido de la portada. Vincula los fotogramas a la posición
-  de lectura, con profundidad en el fondo, los carriles y el encuadre de la
-  película. Las imágenes editoriales también tienen parallax, más suave en móvil.
+- `portada.js` y `portada.css` — recorrido y diseño de inicio.
+- `agentes-de-ia/`, `software-a-medida/` — servicios. `cursos/` — formación.
 - `assets/` — logo Convergencia III (variante web de tres entradas), retratos,
   imágenes WebP e imagen para compartir. `logo-mmj.png` se deriva del SVG de
   Convergencia III para los datos estructurados. Se conserva el SVG original.
@@ -51,25 +50,47 @@ ahorro de datos cuando el navegador lo indica, error de video o sin JavaScript).
 
 ## Origen de las consultas
 
-El formulario incluye la página de origen en la notificación. Opcionalmente
-acepta `utm_source` (`linkedin`, `email`, `referido`, `google`, `meta`,
-`whatsapp`) y `utm_content` (`ahorro-tiempo`, `pendientes-sin-responsable`).
-Los enlaces marcados entre Inicio, Estudios jurídicos y la guía conservan solo
-esos valores permitidos. No se usan cookies, rastreadores ni almacenamiento
-del navegador.
+El formulario y los textos preparados en Cursos incluyen solo las etiquetas de
+campaña admitidas en `medicion.js`. Los enlaces `data-carry-campaign` mantienen
+esas etiquetas en el mismo origen, sin almacenamiento de campaña. Ejemplo:
+`/cursos/?curso=abu&utm_source=instagram&utm_medium=social&utm_campaign=cursos&utm_content=abu-ia`.
+No usar nombres, correos ni identificadores de personas en parámetros. No añadir
+UTM al tráfico orgánico o enlaces de navegación sin campaña.
+Si el navegador lo permite, el mensaje incluye la sección interna anterior o,
+sin canal de campaña, el nombre de un sitio de referencia reconocido. No se guarda
+la URL completa. No es atribución de primer contacto ni prueba de una búsqueda.
+
+### Google Analytics 4 opcional
+
+- Inactivo con `ID` vacío. Antes de habilitar: revisar la información de privacidad,
+  propiedad y flujo web de MMJ. Desactivar medición mejorada completa (en especial
+  enlaces y formularios), señales de Google, publicidad y recogida de datos de usuarios.
+  No instalar otra etiqueta en paralelo. Probar con un doble local, nunca contactos reales.
+- Tras aprobación configurar el ID público `G-…` en `medicion.js`, versionar el script en
+  las seis páginas y revisar antes de publicar. Solo se admite HTTPS en el dominio raíz.
+  La elección de estadísticas se guarda en localStorage. Sin aceptación no se carga
+  Google. Se cambia al pie. Se omiten URL de referencia completa, parámetros libres y fragmentos.
+- Validar en Tiempo real y en la red del navegador: sin consentimiento, cero peticiones;
+  con consentimiento, una `page_view`, `generate_lead` solo si el servidor acepta el
+  formulario sin trampa antispam, `email_click` y `whatsapp_click` solo intención.
+  Marcar únicamente `generate_lead` como evento clave. La aceptación del servidor no
+  prueba recepción ni venta. Conciliar aparte con consultas e inscripciones reales.
+- Pruebas: `python3 -m unittest discover -s tests` y `node --test tests/*.cjs`.
 
 ## SEO y validación tras publicar
 
-- Las tres páginas tienen títulos, descripciones y canónicas propios, y se
+- Confirmar propiedad en Search Console, preferir dominio verificado o el prefijo
+  `https://mmjsystems.cl/`. No modificar DNS ni publicar un token sin autorización.
+- Las seis páginas tienen títulos, descripciones y canónicas propios, y se
   incluyen en `sitemap.xml`. El contenido está disponible sin JavaScript.
-- La portada declara `Organization` y `WebSite`; la página jurídica, `Service`;
+- La portada declara `Organization` y `WebSite`; los servicios, `Service`;
   la guía, `Article`. No se declaran precios ni datos de contacto no verificados.
 - En Nginx, `www.mmjsystems.cl` redirige al dominio canónico y los demás hosts de
   vista previa reciben `X-Robots-Tag: noindex, nofollow`. El proxy debe preservar
   el encabezado `Host`; no bloquees el rastreo del HTML en `robots.txt`, para que
   un buscador pueda leer el `noindex`.
 - Después de una publicación autorizada, verificar `https://mmjsystems.cl/sitemap.xml`,
-  enviarlo en Search Console e inspeccionar las tres URLs. Revisar indexación,
+  enviarlo en Search Console e inspeccionar las seis URLs. Revisar indexación,
   impresiones, clics y consultas por página, filtrando Chile. No requiere
   instalar píxeles ni cookies.
 

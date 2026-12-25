@@ -36,7 +36,7 @@
         'Curso: ' + limpiar(d.curso),
         'Modalidad: ' + ({ mixta: 'Mixta (1.ª clase presencial en Santiago, lugar por confirmar; resto online)' }[d.modalidad] || 'Online en vivo'),
         'Comentario: ' + (limpiar(d.comentario) || '—')
-      ].join('\n')
+      ].join('\n') + (d.origen ? '\n' + d.origen : '')
     };
   }
 
@@ -105,7 +105,8 @@
   function datos() {
     var f = new FormData(form);
     return { nombre: f.get('nombre'), correo: f.get('correo'), pais: f.get('pais'),
-      curso: f.get('curso'), modalidad: f.get('modalidad'), comentario: f.get('comentario') };
+      curso: f.get('curso'), modalidad: f.get('modalidad'), comentario: f.get('comentario'),
+      origen: window.MMJ && window.MMJ.origen };
   }
 
   function enviar(canal) {
@@ -118,6 +119,7 @@
       return;
     }
     var aviso = avisoPais(d);
+    if (window.MMJ) window.MMJ.evento(canal === 'wa' ? 'whatsapp_click' : 'email_click');
     if (canal === 'wa') {
       estado.textContent = 'Abriendo WhatsApp con tu mensaje listo…' + (aviso ? ' ' + aviso : '');
       window.open(whatsappUrl(d), '_blank', 'noopener');

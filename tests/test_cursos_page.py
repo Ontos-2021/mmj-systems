@@ -23,9 +23,9 @@ def find(tag, **attrs):
 
 
 class PaginaCursos(unittest.TestCase):
-    def test_idioma_y_noindex(self):
+    def test_idioma_e_indexacion(self):
         self.assertTrue(find("html", lang="es"))
-        self.assertTrue(find("meta", name="robots", content="noindex, nofollow"))
+        self.assertTrue(find("meta", name="robots", content="index, follow, max-image-preview:large"))
 
     def test_cinco_cursos(self):
         self.assertEqual(len([a for t, a in P.tags if t == "article" and "data-curso" in a]), 5)
@@ -204,7 +204,7 @@ class PaginaCursos(unittest.TestCase):
                 self.assertFalse(a["href"].startswith("http"), a)
 
     def test_script(self):
-        self.assertTrue(find("script", src="/cursos/cursos.js"))
+        self.assertTrue(any(a.get("src", "").startswith("/cursos/cursos.js?v=") for a in find("script")))
 
     def test_sin_promesas_que_no_cumplimos(self):
         for frase in ("certificado oficial", "garantizado", "alumnos satisfechos", "sence"):
